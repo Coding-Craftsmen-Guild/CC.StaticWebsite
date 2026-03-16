@@ -1,0 +1,67 @@
+@import "tailwindcss/theme" layer(theme);
+
+@theme {
+  /* ===== COLORS ===== */
+  --color-background: #f0edf8;
+  --color-background-elevated: #ffffff;
+  --color-brand-primary: #C9A84C;
+  --color-brand-primary-light: #E0C068;
+  --color-brand-secondary: #4A2D9C;
+  --color-brand-secondary-light: #6B47C4;
+  --color-foreground: #0D0A1A;
+  --color-foreground-light: #4A4460;
+
+  /* ===== TYPOGRAPHY ===== */
+  /* Font families */
+  --font-family-sans: var(--font-inter);
+  --font-family-serif: var(--font-sora);
+  
+  /* Font weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Font sizes */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 28px;
+  --font-size-3xl: 32px;
+  --font-size-4xl: 40px;
+  --font-size-5xl: 48px;
+  --font-size-6xl: 72px;
+  --font-size-7xl: 96px;
+  
+  /* Line heights */
+  --line-height-xs: 16px;
+  --line-height-sm: 20px;
+  --line-height-base: 24px;
+  --line-height-lg: 26px;
+  --line-height-xl: 30px;
+  --line-height-2xl: 34px;
+  --line-height-3xl: 40px;
+  --line-height-4xl: 46px;
+  --line-height-5xl: 54px;
+  --line-height-6xl: 78px;
+  --line-height-7xl: 100px;
+  
+  /* Letter spacing */
+  --letter-spacing-tighter: -0.03em;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.2px;
+  --letter-spacing-wider: 0.4px;
+  --letter-spacing-widest: 0.6px;
+}
+
+/* ===== DARK MODE ===== */
+[data-theme="dark"] {
+  --color-background: #150F2E;
+  --color-background-elevated: #1E1640;
+  --color-foreground: #FFFFFF;
+  --color-foreground-light: #A09CBC;
+  /* Brand colors stay the same */
+}

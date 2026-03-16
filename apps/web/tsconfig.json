@@ -7,7 +7,7 @@
       }
     ],
     "paths": {
-      "@*": ["./*"]
+      "@me*": ["./*"]
     }, 
     "strictNullChecks": true
   },

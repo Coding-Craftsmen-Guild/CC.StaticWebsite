@@ -4,14 +4,9 @@
     @apply font-sans text-base font-normal;
   }
 
-  /* Display - Tailwind's text-7xl (96px/100px) with custom letter-spacing */
-  .text-display {
-    @apply font-serif text-7xl font-bold;
-  }
-
   /* H1 - Responsive: text-6xl on desktop, text-4xl on mobile */
   h1 {
-    @apply font-serif text-4xl font-semibold;
+    @apply font-serif text-4xl font-bold;
     @apply md:text-6xl;
   }
 

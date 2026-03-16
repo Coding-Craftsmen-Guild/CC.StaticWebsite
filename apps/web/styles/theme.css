@@ -13,8 +13,8 @@
 
   /* ===== TYPOGRAPHY ===== */
   /* Font families */
-  --font-family-sans: var(--font-inter);
-  --font-family-serif: var(--font-sora);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-sora);
   
   /* Font weights */
   --font-weight-normal: 400;
@@ -23,38 +23,39 @@
   --font-weight-bold: 700;
   
   /* Font sizes */
-  --font-size-xs: 12px;
-  --font-size-sm: 14px;
-  --font-size-base: 16px;
-  --font-size-lg: 18px;
-  --font-size-xl: 22px;
-  --font-size-2xl: 28px;
-  --font-size-3xl: 32px;
-  --font-size-4xl: 40px;
-  --font-size-5xl: 48px;
-  --font-size-6xl: 72px;
-  --font-size-7xl: 96px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --text-5xl: 48px;
+  --text-6xl: 72px;
+  --text-7xl: 96px;
   
   /* Line heights */
-  --line-height-xs: 16px;
-  --line-height-sm: 20px;
-  --line-height-base: 24px;
-  --line-height-lg: 26px;
-  --line-height-xl: 30px;
-  --line-height-2xl: 34px;
-  --line-height-3xl: 40px;
-  --line-height-4xl: 46px;
-  --line-height-5xl: 54px;
-  --line-height-6xl: 78px;
-  --line-height-7xl: 100px;
+  --text-xs--line-height: 16px;
+  --text-sm--line-height: 20px;
+  --text-base--line-height: 24px;
+  --text-lg--line-height: 26px;
+  --text-xl--line-height: 30px;
+  --text-2xl--line-height: 34px;
+  --text-3xl--line-height: 40px;
+  --text-4xl--line-height: 46px;
+  --text-5xl--line-height: 54px;
+  --text-6xl--line-height: 78px;
+  --text-7xl--line-height: 100px;
   
-  /* Letter spacing */
-  --letter-spacing-tighter: -0.03em;
-  --letter-spacing-tight: -0.02em;
-  --letter-spacing-normal: 0;
-  --letter-spacing-wide: 0.2px;
-  --letter-spacing-wider: 0.4px;
-  --letter-spacing-widest: 0.6px;
+  /* ===== SPACING ===== */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 40px;
+  --spacing-xl: 64px;
+  --spacing-2xl: 96px;
+  --spacing-3xl: 128px;
 }
 
 /* ===== DARK MODE ===== */

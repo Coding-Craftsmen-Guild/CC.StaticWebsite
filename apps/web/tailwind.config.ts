@@ -1,7 +1,6 @@
 export default {
   content: [
-    "./app/**/*.{ts,tsx}",
-    "../../packages/ui/**/*.{ts,tsx}"
+    "./app/**/*.{js,ts,jsx,tsx}",
+    "../../packages/ui/src/**/*.{js,ts,jsx,tsx}"
   ],
-  // Everything else is now in theme.css!
 };

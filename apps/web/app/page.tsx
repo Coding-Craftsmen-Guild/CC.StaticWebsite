@@ -7,7 +7,7 @@ export default function Home() {
     <>
       <div className='relative grid grid-cols-12 bg-background overflow-hidden'>
     <Background bgVideo="/imagery/ccg-hero_video.webm" />
-    <div className='col-span-12 md:col-span-8 py-3xl px-xl flex flex-col gap-md z-20'>
+    <div className='col-span-12 py-3xl px-xl min-h-screen flex flex-col justify-center items-center gap-md z-20 text-center'>
       <Tag label="The Coding Craftsman Guild" />
       <h1>We Engineer<br />Digital Excellence.</h1>
     <p>
@@ -26,7 +26,7 @@ export default function Home() {
           <span className="font-inter text-[10px] text-faint tracking-[0.12em]">SCROLL</span>
         </div>
   </div>
-        <div className='relative grid grid-cols-12 bg-background overflow-hidden'>
+        <div className='relative grid grid-cols-12 bg-background-elevated overflow-hidden border-t border-brand-primary/50'>
     <Background bgImage="/imagery/craftsmen.png" />
     <div className='col-span-12 md:col-span-6 py-2xl px-xl flex flex-col gap-md z-20'>
       <Tag label="History" />

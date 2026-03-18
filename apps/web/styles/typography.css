@@ -38,6 +38,10 @@
     letter-spacing: 0.4px;
   }
 
+  p {
+    @apply font-sans text-lg font-normal;
+  }
+
   /* Buttons - text-base with semibold weight and wide letter spacing */
   button {
     @apply font-sans text-base font-semibold;

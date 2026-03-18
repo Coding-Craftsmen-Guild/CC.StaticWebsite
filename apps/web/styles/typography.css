@@ -1,35 +1,35 @@
 @layer base {
   /* Body - Uses Tailwind's text-base (16px/24px) */
   body {
-    @apply font-sans text-base font-normal;
+    @apply text-foreground-light font-sans text-base font-normal;
   }
 
   /* H1 - Responsive: text-6xl on desktop, text-4xl on mobile */
   h1 {
-    @apply font-serif text-4xl font-bold;
+    @apply text-foreground font-serif text-4xl font-bold;
     @apply md:text-6xl;
   }
 
   /* H2 - Responsive: text-5xl on desktop, text-2xl on mobile */
   h2 {
-    @apply font-serif text-2xl font-semibold;
+    @apply text-foreground font-serif text-2xl font-semibold;
     @apply md:text-5xl;
   }
 
   /* H3 - Responsive: text-3xl on desktop, text-xl on mobile */
   h3 {
-    @apply font-serif text-xl font-medium;
+    @apply text-foreground font-serif text-xl font-medium;
     @apply md:text-3xl;
   }
 
   /* H4 - text-xl (22px/30px) */
   h4 {
-    @apply font-serif text-xl font-medium;
+    @apply text-foreground font-serif text-xl font-medium;
   }
 
   /* H5 - text-lg (18px/26px) */
   h5 {
-    @apply font-serif text-lg font-medium;
+    @apply text-foreground font-serif text-lg font-medium;
   }
 
   /* UI Labels - text-sm with medium weight and wide letter spacing */

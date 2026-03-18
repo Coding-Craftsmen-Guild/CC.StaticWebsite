@@ -7,7 +7,9 @@
       }
     ],
     "paths": {
-      "@me*": ["./*"]
+      "@me*": ["./*"],
+      "@repo/ui": ["../../packages/ui/src/index.ts"],
+      "@repo/ui/*": ["../../packages/ui/src/*"]
     }, 
     "strictNullChecks": true
   },

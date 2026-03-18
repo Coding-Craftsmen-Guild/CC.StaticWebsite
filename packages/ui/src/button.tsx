@@ -62,7 +62,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ 
     children, 
     variant = "outlined", 
-    size = "sm", 
+    size = "md", 
     color = "primary", 
     disabled = false,
     className,

@@ -11,7 +11,7 @@ export const Tag = ({ label, className }: TagProps) => {
       "inline-flex items-center gap-xs px-sm py-xs rounded-full border w-fit",
       "text-xs font-semibold uppercase tracking-wider",
       "border-brand-primary/30 text-brand-primary",
-      "bg-brand-primary/10 backdrop-blur-sm shadow-lg",
+      "bg-brand-primary/10 backdrop-blur-sm",
       className
     )}>
       <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-brand-primary" />

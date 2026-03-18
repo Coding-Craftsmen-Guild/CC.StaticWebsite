@@ -4,12 +4,12 @@
   /* ===== COLORS ===== */
   --color-background: #f0edf8;
   --color-background-elevated: #ffffff;
-  --color-brand-secondary: #C9A84C;
+  --color-brand-secondary: #e8b527;
   --color-brand-secondary-light: #E0C068;
   --color-brand-primary: #4A2D9C;
   --color-brand-primary-light: #6B47C4;
   --color-foreground: #0D0A1A;
-  --color-foreground-light: #4A4460;
+  --color-foreground-light: #44414e;
 
   /* ===== TYPOGRAPHY ===== */
   /* Font families */
@@ -73,7 +73,7 @@
   --color-foreground: #FFFFFF;
   --color-foreground-light: #A09CBC;
 
-  --color-brand-primary: #C9A84C;
+  --color-brand-primary: #e8b527;
   --color-brand-primary-light: #E0C068;
   --color-brand-secondary: #4A2D9C;
   --color-brand-secondary-light: #6B47C4;

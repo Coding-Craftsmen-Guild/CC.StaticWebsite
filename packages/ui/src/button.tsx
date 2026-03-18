@@ -19,23 +19,23 @@ export interface ButtonProps {
 }
 
 const getVariantClasses = (variant: ButtonVariant, color: ButtonColor): string => {
-  const baseClasses = "backdrop-blur-sm shadow-lg transition-all duration-200 cursor-pointer";
+  const baseClasses = "backdrop-blur-sm transition-all duration-200 cursor-pointer";
   
   const variantMap = {
     filled: {
-      primary: `${baseClasses} bg-brand-primary text-white border border-brand-primary/30 hover:bg-brand-primary-light hover:border-brand-primary-light/30 shadow-brand-primary/20`,
-      secondary: `${baseClasses} bg-brand-secondary text-white border border-brand-secondary/30 hover:bg-brand-secondary-light hover:border-brand-secondary-light/30 shadow-brand-secondary/20`,
-      neutral: `${baseClasses} bg-foreground text-background border border-foreground/30 hover:bg-foreground-light hover:border-foreground-light/30 shadow-foreground/20`,
+      primary: `${baseClasses} bg-brand-primary text-white border border-brand-primary/30 hover:bg-brand-primary-light hover:border-brand-primary-light/30`,
+      secondary: `${baseClasses} bg-brand-secondary text-white border border-brand-secondary/30 hover:bg-brand-secondary-light hover:border-brand-secondary-light/30`,
+      neutral: `${baseClasses} bg-foreground text-background border border-foreground/30 hover:bg-foreground-light hover:border-foreground-light/30`,
     },
     outlined: {
-      primary: `${baseClasses} bg-brand-primary/10 text-brand-primary border border-brand-primary/30 hover:bg-brand-primary/20 shadow-brand-primary/10`,
-      secondary: `${baseClasses} bg-brand-secondary-light/30 text-foreground border border-brand-secondary/30 hover:bg-brand-secondary-light/50 shadow-brand-secondary/10`,
-      neutral: `${baseClasses} bg-foreground/10 text-foreground border border-foreground/30 hover:bg-foreground/20 shadow-foreground/10`,
+      primary: `${baseClasses} bg-brand-primary/10 text-brand-primary border border-brand-primary/30 hover:bg-brand-primary/20`,
+      secondary: `${baseClasses} bg-brand-secondary-light/30 text-foreground border border-brand-secondary/30 hover:bg-brand-secondary-light/50`,
+      neutral: `${baseClasses} bg-foreground/10 text-foreground border border-foreground/30 hover:bg-foreground/20`,
     },
     ghost: {
-      primary: `${baseClasses} bg-brand-primary/5 text-brand-primary border border-transparent hover:bg-brand-primary/15 hover:border-brand-primary/30 shadow-brand-primary/5`,
-      secondary: `${baseClasses} bg-brand-secondary/5 text-brand-secondary border border-transparent hover:bg-brand-secondary/15 hover:border-brand-secondary/30 shadow-brand-secondary/5`,
-      neutral: `${baseClasses} bg-foreground/5 text-foreground border border-transparent hover:bg-foreground/15 hover:border-foreground/30 shadow-foreground/5`,
+      primary: `${baseClasses} bg-brand-primary/5 text-brand-primary border border-transparent hover:bg-brand-primary/15 hover:border-brand-primary/30`,
+      secondary: `${baseClasses} bg-brand-secondary/5 text-brand-secondary border border-transparent hover:bg-brand-secondary/15 hover:border-brand-secondary/30`,
+      neutral: `${baseClasses} bg-foreground/5 text-foreground border border-transparent hover:bg-foreground/15 hover:border-foreground/30`,
     },
   };
 

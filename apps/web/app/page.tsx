@@ -28,7 +28,7 @@ export default function Home() {
   </div>
         <div className='relative grid grid-cols-12 bg-background overflow-hidden'>
     <Background bgImage="/imagery/craftsmen.png" />
-    <div className='col-span-12 md:col-span-6 py-3xl px-xl flex flex-col gap-md z-20'>
+    <div className='col-span-12 md:col-span-6 py-2xl px-xl flex flex-col gap-md z-20'>
       <Tag label="History" />
       <h2>The beauty of craftsmanship</h2>
     <p>

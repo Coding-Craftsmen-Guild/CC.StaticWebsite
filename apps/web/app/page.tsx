@@ -4,9 +4,10 @@ import { Video } from "lucide-react";
 
 export default function Home() {
   return (
-  <div className='relative grid grid-cols-12 bg-background overflow-hidden'>
+    <>
+      <div className='relative grid grid-cols-12 bg-background overflow-hidden'>
     <Background bgVideo="/imagery/ccg-hero_video.webm" />
-    <div className='col-span-12 md:col-span-8 p-3xl flex flex-col gap-md z-20'>
+    <div className='col-span-12 md:col-span-8 py-3xl px-xl flex flex-col gap-md z-20'>
       <Tag label="The Coding Craftsman Guild" />
       <h1>We Engineer<br />Digital Excellence.</h1>
     <p>
@@ -24,5 +25,20 @@ export default function Home() {
           <div className="w-px h-10" style={{ background: "linear-gradient(to bottom, rgba(201,168,76,0.5), transparent)" }} />
           <span className="font-inter text-[10px] text-faint tracking-[0.12em]">SCROLL</span>
         </div>
-  </div>)
+  </div>
+        <div className='relative grid grid-cols-12 bg-background overflow-hidden'>
+    <Background bgImage="/imagery/craftsmen.png" />
+    <div className='col-span-12 md:col-span-6 py-3xl px-xl flex flex-col gap-md z-20'>
+      <Tag label="History" />
+      <h2>The beauty of craftsmanship</h2>
+    <p>
+    Since ancient times, craftsmen have been revered for their dedication to quality, attention to detail, and mastery of their trade. They create with purpose, infusing their work with passion and skill. In a world of mass production, the craftsman stands as a beacon of individuality and excellence, reminding us of the value of true artistry and the human touch in everything we create.
+    </p>
+        <div className="col-span-12 flex flex-row gap-sm">
+          <Button color="secondary">Learn more about us</Button>
+        </div>
+      </div>
+  </div>
+    </>
+  )
 }

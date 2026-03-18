@@ -8,7 +8,7 @@ export type BackgroundProps = {
 }
 
 const Background: React.FC<BackgroundProps> = ({ bgVideo, bgImage }) => {
-  const className = 'z-10 absolute top-0 left-0 w-auto h-auto min-w-full min-h-full object-cover grayscale opacity-30'
+  const className = 'z-10 absolute top-0 left-0 w-auto h-auto min-w-full min-h-full object-cover grayscale opacity-20'
 
   if (bgVideo) {
     return (

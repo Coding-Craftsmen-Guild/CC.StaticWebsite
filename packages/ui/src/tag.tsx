@@ -10,7 +10,7 @@ export const Tag = ({ label, className }: TagProps) => {
     <div className={twMerge(
       "inline-flex items-center gap-xs px-sm py-xs rounded-full border w-fit",
       "text-xs font-semibold uppercase tracking-wider",
-      "border-brand-primary text-brand-primary",
+      "border-brand-primary/30 text-brand-primary",
       "bg-brand-primary/10 backdrop-blur-sm shadow-lg",
       className
     )}>

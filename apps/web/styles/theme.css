@@ -56,13 +56,20 @@
   --spacing-xl: 64px;
   --spacing-2xl: 96px;
   --spacing-3xl: 128px;
+
+  /* ===== BORDER RADIUS ===== */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
 }
 
 /* ===== DARK MODE ===== */
 [data-theme="dark"] {
   --color-background: #150F2E;
   --color-background-elevated: #1E1640;
-  
+
   --color-foreground: #FFFFFF;
   --color-foreground-light: #A09CBC;
 

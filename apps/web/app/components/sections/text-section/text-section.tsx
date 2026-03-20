@@ -5,7 +5,7 @@ type TextSectionProps = Omit<SectionProps, "children"> & {
   tag: string;
   heading: string;
   paragraph: string;
-  button: ButtonData;
+  button?: ButtonData;
 };
 
 const TextSection: React.FC<TextSectionProps> = ({
@@ -19,7 +19,6 @@ const TextSection: React.FC<TextSectionProps> = ({
   return (
     <Section
       bgColor="background-elevated"
-      border="top"
       py="2xl"
       className="grid grid-cols-12"
       {...sectionProps}
@@ -28,11 +27,13 @@ const TextSection: React.FC<TextSectionProps> = ({
         <Tag label={tag} />
         <h2>{heading}</h2>
         <p>{paragraph}</p>
-        <ButtonsContainer>
-          <Button color={button.color} variant={button.variant}>
-            {button.label}
-          </Button>
-        </ButtonsContainer>
+        {button && (
+          <ButtonsContainer>
+            <Button color={button.color} variant={button.variant}>
+              {button.label}
+            </Button>
+          </ButtonsContainer>
+        )}
       </Section>
     </Section>
   );

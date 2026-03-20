@@ -7,21 +7,23 @@ import { cn } from "../../lib/utils";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 
-interface CarouselProps {
+interface Carousel3DProps {
   children: React.ReactNode[];
   autoplay?: boolean;
+  autoplaySpeed?: number;
+  slidesPerView?: number;
   className?: string;
 }
 
-const Carousel3D: React.FC<CarouselProps> = ({ children, autoplay = true, className }) => {
+const Carousel3D: React.FC<Carousel3DProps> = ({ children, autoplay = true, autoplaySpeed = 3000, slidesPerView = 3, className }) => {
   return (
-    <div className={cn("w-full py-12", className)}>
+    <div className={cn("w-full [&_.swiper-wrapper]:items-center", className)}>
       <Swiper
         modules={[EffectCoverflow, Autoplay]}
         effect="coverflow"
         centeredSlides
         grabCursor
-        slidesPerView={3}
+        slidesPerView={slidesPerView}
         slidesPerGroup={1}
         loop={true}
         spaceBetween={20}
@@ -36,7 +38,7 @@ const Carousel3D: React.FC<CarouselProps> = ({ children, autoplay = true, classN
         autoplay={
           autoplay
             ? {
-                delay: 3000,
+                delay: autoplaySpeed,
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
               }
@@ -45,8 +47,8 @@ const Carousel3D: React.FC<CarouselProps> = ({ children, autoplay = true, classN
         className="w-full"
       >
         {children.map((child, i) => (
-          <SwiperSlide key={i} className="shrink-0 transition-transform duration-300">
-            <div className="relative">{child}</div>
+          <SwiperSlide key={i} className="shrink-0 transition-transform duration-300 flex items-center justify-center">
+            <div className="w-full">{child}</div>
           </SwiperSlide>
         ))}
       </Swiper>
@@ -55,4 +57,4 @@ const Carousel3D: React.FC<CarouselProps> = ({ children, autoplay = true, classN
 };
 
 export { Carousel3D, Carousel3D as Carousel };
-export type { CarouselProps };
+export type { Carousel3DProps as CarouselProps };

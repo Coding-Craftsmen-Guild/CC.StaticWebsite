@@ -18,9 +18,9 @@ export default function Home() {
       <HeroBannerSection {...heroContent} />
       <TextSection {...historyContent} />
       <CardListingSection {...craftsContent} />
-      <PortfolioSection {...portfolioContent} />
-      <PeopleSection {...networkContent} />
       <ReviewsSection {...reviewsContent} />
+      <PeopleSection {...networkContent} />
+      <PortfolioSection {...portfolioContent} />
     </div>
   );
 }

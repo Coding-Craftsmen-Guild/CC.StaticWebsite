@@ -1,0 +1,49 @@
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "../../lib/utils";
+import { Background } from "../background";
+import type { MediaProp } from "../background";
+
+const gridRowContainerVariants = cva("relative overflow-hidden w-full", {
+  variants: {
+    bgColor: {
+      background: "bg-background",
+      "background-elevated": "bg-background-elevated",
+    },
+    border: {
+      none: "",
+      top: "border-t border-brand-primary/50",
+    },
+  },
+  defaultVariants: {
+    bgColor: "background",
+    border: "none",
+  },
+});
+
+interface GridRowContainerProps {
+  bgColor?: VariantProps<typeof gridRowContainerVariants>["bgColor"];
+  border?: VariantProps<typeof gridRowContainerVariants>["border"];
+  media?: MediaProp;
+  className?: string;
+  children: React.ReactNode;
+}
+
+const GridRowContainer: React.FC<GridRowContainerProps> = ({
+  bgColor,
+  border,
+  media,
+  className,
+  children,
+}) => {
+  return (
+    <div className={cn(gridRowContainerVariants({ bgColor, border }), className)}>
+      {media && <Background media={media} />}
+      <div className="max-w-container mx-auto px-sm md:px-md grid grid-cols-12">
+        {children}
+      </div>
+    </div>
+  );
+};
+
+export { GridRowContainer, gridRowContainerVariants };
+export type { GridRowContainerProps };

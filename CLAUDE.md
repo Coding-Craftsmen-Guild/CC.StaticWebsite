@@ -227,46 +227,55 @@ Every component in `packages/ui` must consume theme tokens. Never hardcode value
 
 ### Section Layout Pattern
 
-Every page section uses `Section` from `@repo/ui`. `Section` handles the full-width outer surface (background color or media) and the constrained inner content area. Never use a raw `div` grid wrapper for sections.
+Every page section uses `Container` + `Section` from `@repo/ui`. These are two separate responsibilities:
+
+- **`Container`** — full-width outer surface. Owns `bgColor`, `border`, and `media` (background). Always the outermost page-level element.
+- **`Section`** — constrained inner content area. Owns `max-w-container mx-auto px-sm md:px-md relative z-20` and `py`. Always a direct child of `Container`.
+
+Never use a raw `div` wrapper for sections, and never nest `Section` inside another `Section`.
 
 ```tsx
-// Standard section — bgColor + vertical padding token
-<Section bgColor="background-elevated" border="top" py="2xl" className="flex flex-col gap-md">
-  {children}
-</Section>
+// Standard pattern
+<Container bgColor="background-elevated" border="top">
+  <Section py="2xl" className="flex flex-col gap-md">
+    {children}
+  </Section>
+</Container>
 
-// Section with video background
-<Section bgColor="background" media={{ kind: "video", src: bgVideo }} py="3xl" className="min-h-screen ...">
-  {children}
-</Section>
+// With video background
+<Container bgColor="background" media={{ kind: "video", src: bgVideo }}>
+  <Section py="3xl" className="min-h-screen flex flex-col justify-center items-center gap-md text-center">
+    {children}
+    {/* absolute children are relative to Section (position: relative) */}
+    <div className="absolute bottom-9 ...">SCROLL</div>
+  </Section>
+</Container>
 
-// Section with image background — imageRenderer closure captures src
-<Section
+// With image background — imageRenderer closure captures src
+<Container
   bgColor="background"
+  border="top"
   media={{
     kind: "image",
     imageRenderer: () => (
       <img src={bgImage} alt="" className="w-full h-full object-cover grayscale opacity-30" />
     ),
   }}
-  border="top"
-  py="2xl"
 >
-  {children}
-</Section>
-
-// Section with an absolute overlay outside the constrained div
-<Section ... overlay={<ScrollIndicator />}>
-  {children}
-</Section>
+  <Section py="2xl" className="flex flex-col gap-md">
+    {children}
+  </Section>
+</Container>
 ```
 
-**`bgColor`** — theme color token: `"background"` | `"background-elevated"` | `"brand-primary"` | `"brand-secondary"` | `"brand-primary-light"` | `"brand-secondary-light"` | `"foreground"` | `"foreground-light"`. Default: `"background"`.
-**`border`** — `"none"` (default) | `"top"` (brand-primary/50 top border)
-**`py`** — spacing token for vertical padding: `"xs"` | `"sm"` | `"md"` | `"lg"` | `"xl"` | `"2xl"` | `"3xl"` | `"none"` (default). Default: `"none"`.
-**`media`** — `MediaProp` discriminated union. Either `{ kind: "video"; src: string; thumbnail?: string }` or `{ kind: "image"; imageRenderer: () => React.ReactNode }`. Source is baked into the imageRenderer closure.
-**`className`** — applied to the inner constrained div (`max-w-container mx-auto px-sm md:px-md`).
-**`overlay`** — renders inside the outer wrapper but outside the constrained div — for absolute-positioned elements.
+**`Container` props:**
+- `bgColor` — `"background"` | `"background-elevated"`. Default: `"background"`.
+- `border` — `"none"` (default) | `"top"` (brand-primary/50 top border)
+- `media` — `MediaProp` discriminated union. Either `{ kind: "video"; src: string; thumbnail?: string }` or `{ kind: "image"; imageRenderer: () => React.ReactNode }`. Source is baked into the imageRenderer closure.
+
+**`Section` props:**
+- `py` — spacing token for vertical padding: `"xs"` | `"sm"` | `"md"` | `"lg"` | `"xl"` | `"2xl"` | `"3xl"` | `"none"` (default).
+- `className` — additional classes merged onto the constrained div.
 
 ### Image Renderer Pattern
 
@@ -298,9 +307,10 @@ Export `MediaProp`, `ImageMedia`, `VideoMedia` from `@repo/ui` for typed consume
 | Video | exists | HTML5 video wrapper |
 | Carousel | exists | Alias for Carousel3D — both names exported |
 | Image | exists | Pure delegation — calls required `imageRenderer()` closure, no internal rendering |
-| Background | exists | Absolute media overlay; `media: MediaProp` discriminated union (image/video); used internally by Section |
-| Section | exists | Full-width surface (`bgColor`, `border`) + constrained inner wrapper (`py`, `max-w-container`); `media` prop for backgrounds |
-| GridContainer | removed | Absorbed into Section |
+| Background | exists | Absolute media overlay; `media: MediaProp` discriminated union (image/video); used internally by Container |
+| Container | exists | Full-width outer surface (`bgColor`, `border`, `media`). Always wraps Section. |
+| Section | exists | Constrained inner content wrapper (`max-w-container`, `px-sm md:px-md`, `py`). Always inside Container. |
+| GridContainer | removed | Absorbed into Container/Section split |
 | Input | missing | Text/email/password inputs needed |
 | Textarea | missing | — |
 | Select | missing | — |
@@ -327,6 +337,8 @@ Export `MediaProp`, `ImageMedia`, `VideoMedia` from `@repo/ui` for typed consume
 - Do not compose class names with template literals, string concatenation, or bare `clsx`. Always use `cn()`.
 - Do not create `tailwind.config.ts` — Tailwind v4 config lives in `@theme {}` in `apps/web/styles/theme.css`.
 - Never use `max-w-[1280px]` or any arbitrary max-width — use `max-w-container`.
-- Never wrap page sections in raw `div` grid wrappers — use `Section` from `@repo/ui`.
+- Never wrap page sections in raw `div` grid wrappers — use `Container` + `Section` from `@repo/ui`.
+- Never put `bgColor`, `border`, or `media` on `Section` — those belong on `Container`.
+- Never nest `Section` inside another `Section` — one `Container` contains exactly one `Section`.
 - Never import `Background` from `apps/web/app/components/` — it has been moved to `@repo/ui`.
 - Do not run `pnpm build` on `packages/ui` — it has no build step; the web app transpiles it directly.

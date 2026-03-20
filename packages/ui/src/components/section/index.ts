@@ -1,2 +1,2 @@
-export { Section, sectionVariants, innerVariants } from "./section";
+export { Section, sectionVariants } from "./section";
 export type { SectionProps } from "./section";

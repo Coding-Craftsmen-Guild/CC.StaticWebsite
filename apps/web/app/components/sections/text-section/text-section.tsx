@@ -1,32 +1,28 @@
-import { Button, ButtonsContainer, Section, type SectionProps, Tag } from "@repo/ui";
+import { Button, ButtonsContainer, GridColumnContainer, Section, Tag } from "@repo/ui";
+import type { SectionProps } from "@repo/ui";
 import type { ButtonData } from "../../../data/page-content";
 
-type TextSectionProps = Omit<SectionProps, "children"> & {
+interface TextSectionProps {
   tag: string;
   heading: string;
   paragraph: string;
   button?: ButtonData;
-};
+  py?: SectionProps["py"];
+}
 
 const TextSection: React.FC<TextSectionProps> = ({
   tag,
   heading,
   paragraph,
   button,
-  colSpan,
-  ...sectionProps
+  py = "2xl",
 }) => {
   return (
-    <Section
-      bgColor="background-elevated"
-      py="2xl"
-      className="grid grid-cols-12"
-      {...sectionProps}
-    >
-      <Section colSpan={colSpan} className="flex flex-col gap-md">
+    <Section py={py}>
+      <GridColumnContainer colSpan={12} className="flex flex-col gap-md">
         <Tag label={tag} />
         <h2>{heading}</h2>
-        <p>{paragraph}</p>
+        <p className="whitespace-pre-line">{paragraph}</p>
         {button && (
           <ButtonsContainer>
             <Button color={button.color} variant={button.variant}>
@@ -34,7 +30,7 @@ const TextSection: React.FC<TextSectionProps> = ({
             </Button>
           </ButtonsContainer>
         )}
-      </Section>
+      </GridColumnContainer>
     </Section>
   );
 };

@@ -6,6 +6,7 @@ import pluginReactHooks from "eslint-plugin-react-hooks";
 import pluginReact from "eslint-plugin-react";
 import globals from "globals";
 import pluginNext from "@next/eslint-plugin-next";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 import { config as baseConfig } from "./base.js";
 
 /**
@@ -34,6 +35,7 @@ export const nextJsConfig = [
       },
     },
   },
+  jsxA11y.flatConfigs.recommended,
   {
     plugins: {
       "@next/next": pluginNext,
@@ -52,6 +54,10 @@ export const nextJsConfig = [
       ...pluginReactHooks.configs.recommended.rules,
       // React scope no longer necessary with new JSX transform.
       "react/react-in-jsx-scope": "off",
+      // TypeScript interfaces replace runtime prop-types validation.
+      "react/prop-types": "off",
+      // CLAUDE.md: Never add style={{}} inline styles
+      "react/forbid-dom-props": ["warn", { forbid: ["style"] }],
     },
   },
 ];

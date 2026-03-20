@@ -1,7 +1,8 @@
-export { Button } from "./button";
-export * from "./card";
-export { Code } from "./code";
-export { Tag } from "./tag";
-export { default as Video } from "./video";
-
-export type { TagProps } from "./tag";
+export * from "./components/button";
+export * from "./components/card";
+export * from "./components/tag";
+export * from "./components/avatar";
+export * from "./components/carousel";
+export * from "./components/code";
+export * from "./components/video";
+export { cn } from "./lib/utils";

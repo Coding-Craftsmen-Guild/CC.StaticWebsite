@@ -34,7 +34,7 @@
 
   /* UI Labels - text-sm with medium weight and wide letter spacing */
   label {
-    @apply font-sans text-sm font-medium;
+    @apply font-sans text-sm font-normal;
     letter-spacing: 0.4px;
   }
 

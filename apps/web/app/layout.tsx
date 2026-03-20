@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-<html lang="en" className={`${inter.variable} ${sora.variable}`} data-theme="">
+<html lang="en" className={`${inter.variable} ${sora.variable}`} data-theme="dark">
       <body className={`antialiased`}>
         {children}
       </body>

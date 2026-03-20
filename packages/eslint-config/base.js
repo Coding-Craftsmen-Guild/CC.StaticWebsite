@@ -22,6 +22,23 @@ export const config = [
     },
   },
   {
+    // TypeScript rules derived from CLAUDE.md authoring conventions
+    rules: {
+      // Enforce `import type` for type-only imports (matches export type { Foo } pattern)
+      "@typescript-eslint/consistent-type-imports": [
+        "error",
+        { prefer: "type-imports", fixStyle: "inline-type-imports" },
+      ],
+      // Disallow any — forces explicit types throughout the codebase
+      "@typescript-eslint/no-explicit-any": "error",
+      // Unused variables are always bugs
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
+    },
+  },
+  {
     plugins: {
       onlyWarn,
     },

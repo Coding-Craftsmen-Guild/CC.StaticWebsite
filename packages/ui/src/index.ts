@@ -5,4 +5,8 @@ export * from "./components/avatar";
 export * from "./components/carousel";
 export * from "./components/code";
 export * from "./components/video";
+export * from "./components/image";
+export * from "./components/background";
+export * from "./components/section";
+export * from "./components/buttons-container";
 export { cn } from "./lib/utils";

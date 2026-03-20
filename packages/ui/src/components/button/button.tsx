@@ -27,7 +27,7 @@ const buttonVariants = cva(
       size: {
         xs: "px-xs py-1 text-xs font-medium rounded-sm min-h-[28px]", // no theme token for this size
         sm: "px-sm py-xs text-sm font-medium rounded-md min-h-[36px]", // no theme token for this size
-        md: "px-md py-sm text-base font-semibold rounded-md min-h-[44px]", // no theme token for this size
+        md: "px-md py-xs text-base font-semibold rounded-md min-h-[44px]", // no theme token for this size
         lg: "px-lg py-md text-lg font-semibold rounded-lg min-h-[52px]", // no theme token for this size
         xl: "px-xl py-lg text-xl font-bold rounded-lg min-h-[60px]", // no theme token for this size
       },

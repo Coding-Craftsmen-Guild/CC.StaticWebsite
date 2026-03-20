@@ -32,6 +32,17 @@ pnpm + Turbo monorepo. Two workspace apps, three packages:
 
 ---
 
+## Tailwind Version
+
+This project uses **Tailwind CSS v4+** exclusively. Always write v4-style utilities:
+- `bg-linear-to-r` not `bg-gradient-to-r`
+- `shadow-sm` uses v4 scale values
+- No `tailwind.config.ts` — all theme customization goes in `@theme {}` in CSS
+- Opacity modifiers use slash syntax: `bg-brand-primary/50`, `text-foreground/80`
+- Do not use v3 `JIT`-only syntax or any utilities removed/renamed in v4
+
+---
+
 ## Theme System
 
 Theme defined in `apps/web/styles/theme.css` using Tailwind v4 `@theme {}` block.
@@ -71,6 +82,9 @@ Opacity variants are supported: `brand-primary/30`, `background/80`, etc.
 **Border radius** — use as `rounded-{token}`:
 `none` (0), `sm` (4px), `md` (8px), `lg` (12px), `full` (999px)
 
+**Layout** — special utility classes:
+- `max-w-container` → `1280px` — the standard max-width constraint for all page content. Never use `max-w-[1280px]` or any other arbitrary max-width. New design tokens go in `@theme {}` in `apps/web/styles/theme.css`.
+
 ---
 
 ## Component Authoring Rules
@@ -78,6 +92,16 @@ Opacity variants are supported: `brand-primary/30`, `background/80`, etc.
 **File naming:** lowercase, single-word or hyphenated (`button.tsx`, `card.tsx`).
 **Component naming:** PascalCase (`Button`, `CardIcon`).
 **Props:** Interface named `{Component}Props`, defined before the component. Component declared as `const Name: React.FC<Props>`. All exports collected at the bottom of the file.
+
+**Folder structure:** Every component lives in its own folder. The component logic goes in `{component-name}.tsx`. The folder's `index.ts` is a simple re-export barrel — no logic allowed there.
+
+```
+hero-banner/
+├── hero-banner.tsx   ← component logic
+└── index.ts          ← export { default } from "./hero-banner";
+```
+
+This applies to both `packages/ui/src/components/` and `apps/web/app/components/`.
 
 ```typescript
 interface FooProps {
@@ -201,6 +225,66 @@ Every component in `packages/ui` must consume theme tokens. Never hardcode value
 <div style={{ backgroundColor: "#1E1640", borderRadius: "12px", padding: "24px" }}>
 ```
 
+### Section Layout Pattern
+
+Every page section uses `Section` from `@repo/ui`. `Section` handles the full-width outer surface (background color or media) and the constrained inner content area. Never use a raw `div` grid wrapper for sections.
+
+```tsx
+// Standard section — bgColor + vertical padding token
+<Section bgColor="background-elevated" border="top" py="2xl" className="flex flex-col gap-md">
+  {children}
+</Section>
+
+// Section with video background
+<Section bgColor="background" media={{ kind: "video", src: bgVideo }} py="3xl" className="min-h-screen ...">
+  {children}
+</Section>
+
+// Section with image background — imageRenderer closure captures src
+<Section
+  bgColor="background"
+  media={{
+    kind: "image",
+    imageRenderer: () => (
+      <img src={bgImage} alt="" className="w-full h-full object-cover grayscale opacity-30" />
+    ),
+  }}
+  border="top"
+  py="2xl"
+>
+  {children}
+</Section>
+
+// Section with an absolute overlay outside the constrained div
+<Section ... overlay={<ScrollIndicator />}>
+  {children}
+</Section>
+```
+
+**`bgColor`** — theme color token: `"background"` | `"background-elevated"` | `"brand-primary"` | `"brand-secondary"` | `"brand-primary-light"` | `"brand-secondary-light"` | `"foreground"` | `"foreground-light"`. Default: `"background"`.
+**`border`** — `"none"` (default) | `"top"` (brand-primary/50 top border)
+**`py`** — spacing token for vertical padding: `"xs"` | `"sm"` | `"md"` | `"lg"` | `"xl"` | `"2xl"` | `"3xl"` | `"none"` (default). Default: `"none"`.
+**`media`** — `MediaProp` discriminated union. Either `{ kind: "video"; src: string; thumbnail?: string }` or `{ kind: "image"; imageRenderer: () => React.ReactNode }`. Source is baked into the imageRenderer closure.
+**`className`** — applied to the inner constrained div (`max-w-container mx-auto px-sm md:px-md`).
+**`overlay`** — renders inside the outer wrapper but outside the constrained div — for absolute-positioned elements.
+
+### Image Renderer Pattern
+
+`Image` in `packages/ui` is a pure delegation component — it only calls `imageRenderer()`. The renderer is **required** and must have the image source baked into its closure. `packages/ui` has no dependency on `next/image`; consumers inject their preferred renderer.
+
+```tsx
+// packages/ui Image component:
+// imageRenderer: () => React.ReactNode  ← required, no fallback
+
+// Consumer with next/image:
+imageRenderer: () => <NextImage src={url} alt="" fill className="object-cover" />
+
+// Consumer with plain img:
+imageRenderer: () => <img src={url} alt="" className="w-full h-full object-cover" />
+```
+
+Export `MediaProp`, `ImageMedia`, `VideoMedia` from `@repo/ui` for typed consumers.
+
 ### Current Component Status
 
 | Component | Status | Notes |
@@ -213,6 +297,10 @@ Every component in `packages/ui` must consume theme tokens. Never hardcode value
 | Code | exists | Minimal `<code>` wrapper |
 | Video | exists | HTML5 video wrapper |
 | Carousel | exists | Alias for Carousel3D — both names exported |
+| Image | exists | Pure delegation — calls required `imageRenderer()` closure, no internal rendering |
+| Background | exists | Absolute media overlay; `media: MediaProp` discriminated union (image/video); used internally by Section |
+| Section | exists | Full-width surface (`bgColor`, `border`) + constrained inner wrapper (`py`, `max-w-container`); `media` prop for backgrounds |
+| GridContainer | removed | Absorbed into Section |
 | Input | missing | Text/email/password inputs needed |
 | Textarea | missing | — |
 | Select | missing | — |
@@ -237,5 +325,8 @@ Every component in `packages/ui` must consume theme tokens. Never hardcode value
 - Never add `style={{}}` inline styles unless integrating a third-party library that requires it.
 - Do not use `export *` for single-export components — reserve it for composites.
 - Do not compose class names with template literals, string concatenation, or bare `clsx`. Always use `cn()`.
-- Do not create `tailwind.config.ts` — Tailwind v4 config lives in `@theme {}` in CSS.
+- Do not create `tailwind.config.ts` — Tailwind v4 config lives in `@theme {}` in `apps/web/styles/theme.css`.
+- Never use `max-w-[1280px]` or any arbitrary max-width — use `max-w-container`.
+- Never wrap page sections in raw `div` grid wrappers — use `Section` from `@repo/ui`.
+- Never import `Background` from `apps/web/app/components/` — it has been moved to `@repo/ui`.
 - Do not run `pnpm build` on `packages/ui` — it has no build step; the web app transpiles it directly.

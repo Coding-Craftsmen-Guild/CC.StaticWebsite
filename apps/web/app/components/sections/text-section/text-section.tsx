@@ -22,7 +22,7 @@ const TextSection: React.FC<TextSectionProps> = ({
       <GridColumnContainer colSpan={12} className="flex flex-col gap-md">
         <Tag label={tag} />
         <h2>{heading}</h2>
-        <p className="whitespace-pre-line">{paragraph}</p>
+        <p>{paragraph}</p>
         {button && (
           <ButtonsContainer>
             <Button color={button.color} variant={button.variant}>

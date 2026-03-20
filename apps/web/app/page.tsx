@@ -1,5 +1,6 @@
-import { GridColumnContainer, GridRowContainer } from "@repo/ui";
+import { GridColumnContainer, GridRowContainer, Image } from "@repo/ui";
 import type { MediaProp } from "@repo/ui";
+import NextImage from "next/image";
 import {
   heroContent,
   historyContent,
@@ -43,6 +44,7 @@ const networkMedia: MediaProp = {
 
 export default function Home() {
   const { bgVideo: _hv, ...heroProps } = heroContent;
+  const { image: historyImage, ...historyProps } = historyContent;
   const { bgImage: _ci, ...craftsProps } = craftsContent;
   const { bgImage: _ni, ...networkProps } = networkContent;
 
@@ -54,9 +56,23 @@ export default function Home() {
         </GridColumnContainer>
       </GridRowContainer>
 
-      <GridRowContainer bgColor="background-elevated">
-        <GridColumnContainer colSpan={12}>
-          <TextSection {...historyContent} />
+      <GridRowContainer bgColor="background-elevated" className="gap-md">
+        <GridColumnContainer colSpan={6}>
+          <TextSection {...historyProps} />
+        </GridColumnContainer>
+        <GridColumnContainer colSpan={6} className="flex items-center">
+          <Image
+            imageRenderer={() => (
+              <NextImage
+                src={historyImage}
+                alt=""
+                width={0}
+                height={0}
+                sizes="100vw"
+                className="w-full h-auto rounded-lg"
+              />
+            )}
+          />
         </GridColumnContainer>
       </GridRowContainer>
 

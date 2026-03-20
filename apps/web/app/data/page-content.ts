@@ -75,6 +75,7 @@ export const historyContent = {
     label: "Learn more about us",
     color: "secondary" as ButtonColor,
   } satisfies ButtonData,
+  image: "/imagery/watchmaking.webp",
 };
 
 // ─── Our Crafts ───────────────────────────────────────────────────────────────

@@ -11,7 +11,7 @@ const CardImage: React.FC<CardImageProps> = ({ src, alt = "", className }) => (
     {src ? (
       <img src={src} alt={alt} className="object-cover w-full h-full" />
     ) : (
-      <div className="-z-10 absolute inset-0 flex items-center justify-center bg-linear-to-br from-background to-brand-secondary">
+      <div className="-z-10 absolute inset-0 flex items-center justify-center bg-linear-to-br from-background to-main">
         <img src="/imagery/logo.png" alt={alt} className="h-16 w-16" />
       </div>
     )}

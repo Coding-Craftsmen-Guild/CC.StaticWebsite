@@ -36,10 +36,13 @@ const GridRowContainer: React.FC<GridRowContainerProps> = ({
   children,
 }) => {
   return (
-    <div className={cn(gridRowContainerVariants({ bgColor, border }))}>
+    <div
+      className={cn(gridRowContainerVariants({ bgColor, border }))}
+      {...(media ? { "data-has-background": true } : {})}
+    >
       {media && <Background media={media} />}
       <div className={cn("max-w-container mx-auto px-sm md:px-md grid grid-cols-12", className)}>
-        {children}
+      {children}
       </div>
     </div>
   );

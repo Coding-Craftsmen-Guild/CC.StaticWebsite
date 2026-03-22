@@ -73,7 +73,6 @@ export const historyContent = {
     "Since ancient times, craftsmen have been revered for their dedication to quality, attention to detail, and mastery of their trade. They create with purpose, infusing their work with passion and skill. In a world of mass production, the craftsman stands as a beacon of individuality and excellence, reminding us of the value of true artistry and the human touch in everything we create.",
   button: {
     label: "Learn more about us",
-    color: "secondary" as ButtonColor,
   } satisfies ButtonData,
   image: "/imagery/watchmaking.webp",
 };

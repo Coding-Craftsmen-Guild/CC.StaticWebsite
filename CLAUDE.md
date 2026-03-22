@@ -258,7 +258,7 @@ Never use a raw `div` wrapper for sections, and never nest `Section` inside anot
   media={{
     kind: "image",
     imageRenderer: () => (
-      <img src={bgImage} alt="" className="w-full h-full object-cover grayscale opacity-30" />
+      <img src={bgImage} alt="" className="w-full h-full object-cover" />
     ),
   }}
 >

@@ -1,6 +1,9 @@
 @import "tailwindcss/theme" layer(theme);
 
 @theme {
+  --color-main: #4A2D9C;
+  --color-side: #e8b527;
+
   /* ===== COLORS ===== */
   --color-background: #f0edf8;
   --color-background-elevated: #ffffff;
@@ -66,6 +69,29 @@
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-full: 999px;
+}
+
+@layer utilities {
+    [data-theme="dark"] .background-filter {
+        filter: grayscale(1) opacity(0.3);
+    }
+    
+    .background-filter {
+      filter: brightness(0.6) contrast(1.1);
+    }
+}
+
+[data-has-background] {
+  --color-background: #150F2E;
+  --color-background-elevated: #1E1640;
+
+  --color-foreground: #FFFFFF;
+  --color-foreground-light: #c7c4e1;
+
+  --color-brand-primary: #e8b527;
+  --color-brand-primary-light: #E0C068;
+  --color-brand-secondary: #4A2D9C;
+  --color-brand-secondary-light: #6B47C4;
 }
 
 /* ===== DARK MODE ===== */

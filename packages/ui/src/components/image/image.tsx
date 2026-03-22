@@ -1,9 +1,10 @@
 interface ImageProps {
-  imageRenderer: () => React.ReactNode;
+  imageRenderer: (className?: string) => React.ReactNode;
+  className?: string;
 }
 
-const Image: React.FC<ImageProps> = ({ imageRenderer }) => {
-  return <>{imageRenderer()}</>;
+const Image: React.FC<ImageProps> = ({ imageRenderer, className }) => {
+  return <>{imageRenderer(className)}</>;
 };
 
 export { Image };

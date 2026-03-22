@@ -34,22 +34,22 @@
 
   /* UI Labels - text-sm with medium weight and wide letter spacing */
   label {
-    @apply font-sans text-sm font-normal;
+    @apply text-foreground-light font-sans text-sm font-normal;
     letter-spacing: 0.4px;
   }
 
   p {
-    @apply font-sans text-lg font-normal;
+    @apply text-foreground-light font-sans text-lg font-normal;
   }
 
   /* Buttons - text-base with semibold weight and wide letter spacing */
   button {
-    @apply font-sans text-base font-semibold;
+    @apply text-foreground font-sans text-base font-semibold;
     letter-spacing: 0.2px;
   }
 
   /* Form inputs - text-base */
   input, textarea, select {
-    @apply font-sans text-base font-normal;
+    @apply text-foreground font-sans text-base font-normal;
   }
 }

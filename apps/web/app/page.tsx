@@ -20,24 +20,24 @@ const heroMedia: MediaProp = { kind: "video", src: heroContent.bgVideo };
 
 const craftsMedia: MediaProp = {
   kind: "image",
-  imageRenderer: () => (
+  imageRenderer: (className) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={craftsContent.bgImage}
       alt=""
-      className="w-full h-full object-cover grayscale opacity-30"
+      className={className}
     />
   ),
 };
 
 const networkMedia: MediaProp = {
   kind: "image",
-  imageRenderer: () => (
+  imageRenderer: (className) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={networkContent.bgImage}
       alt=""
-      className="w-full h-full object-cover grayscale opacity-30"
+      className={className}
     />
   ),
 };
@@ -61,15 +61,15 @@ export default function Home() {
           <TextSection {...historyProps} />
         </GridColumnContainer>
         <GridColumnContainer colSpan={6} className="flex items-center">
-          <Image
-            imageRenderer={() => (
+          <Image className="w-full h-auto rounded-lg"
+            imageRenderer={(className) => (
               <NextImage
                 src={historyImage}
                 alt=""
                 width={0}
                 height={0}
                 sizes="100vw"
-                className="w-full h-auto rounded-lg"
+                className={className}
               />
             )}
           />

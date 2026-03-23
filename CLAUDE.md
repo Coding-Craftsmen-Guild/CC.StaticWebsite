@@ -123,6 +123,7 @@ export type { FooProps };
 - Use `cn()` from `../../lib/utils` inside packages/ui, or `@repo/ui` from consumers. See cn() section.
 - No CSS Modules unless absolutely necessary for third-party library overrides.
 - Every component with more than one visual state MUST use CVA (see CVA section below).
+- **Typography is global — never set font families in component classNames.** `typography.css` defines fonts for all semantic HTML elements (`h1`–`h5`, `p`, `label`, `button`, `input`, `textarea`, `select`, etc.). Use the correct HTML element and inherit automatically. Only override `text-{size}` or `text-{color}` when the typography default doesn't fit the context — and keep even those overrides to a minimum.
 
 **`forwardRef` exception:** When a component requires ref forwarding, use `forwardRef` instead of `React.FC<Props>`. Still collect all exports at the bottom of the file.
 
@@ -311,16 +312,15 @@ Export `MediaProp`, `ImageMedia`, `VideoMedia` from `@repo/ui` for typed consume
 | Container | exists | Full-width outer surface (`bgColor`, `border`, `media`). Always wraps Section. |
 | Section | exists | Constrained inner content wrapper (`max-w-container`, `px-sm md:px-md`, `py`). Always inside Container. |
 | GridContainer | removed | Absorbed into Container/Section split |
-| Input | missing | Text/email/password inputs needed |
-| Textarea | missing | — |
-| Select | missing | — |
+| Input | exists | Glass effect (`bg-background-elevated/80 backdrop-blur-sm`); size: sm/md/lg; lives in `form/` folder |
+| Textarea | exists | Same base as Input; no height variant — consumer controls rows/height |
+| Select | exists | Same base as Input + appearance-none + ChevronDown icon overlay; `isEmpty` prop for placeholder styling |
+| FormFieldset | exists | Label + children wrapper (`fieldset` element); lives in `form/` folder |
+| ProfileCard | exists | Compact craftsman card — Avatar + name/role/bio; lives in `profile-card/` folder |
 
 ### Next Components to Build (priority order)
 
-1. `Input` — themed text input with label and error state
-2. `Textarea` — multiline input
-3. `Select` — themed dropdown
-4. `Badge` — status indicator variant (distinct from Tag)
+1. `Badge` — status indicator variant (distinct from Tag)
 
 ---
 
@@ -342,3 +342,4 @@ Export `MediaProp`, `ImageMedia`, `VideoMedia` from `@repo/ui` for typed consume
 - Never nest `Section` inside another `Section` — one `Container` contains exactly one `Section`.
 - Never import `Background` from `apps/web/app/components/` — it has been moved to `@repo/ui`.
 - Do not run `pnpm build` on `packages/ui` — it has no build step; the web app transpiles it directly.
+- Never use `font-sans` or `font-serif` in component classNames — font families belong in `typography.css` only. Use the right HTML element instead.

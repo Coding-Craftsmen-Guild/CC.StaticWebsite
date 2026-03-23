@@ -1,6 +1,7 @@
 import { Button, ButtonsContainer, GridColumnContainer, Section, Tag } from "@repo/ui";
 import type { ButtonData } from "../../../data/page-content";
 import { LucideIcon } from "@menode_modules/lucide-react/dist/lucide-react";
+import React from "react";
 
 interface HeroBannerProps {
   tag: string;
@@ -23,10 +24,10 @@ const HeroBannerSection: React.FC<HeroBannerProps> = ({
         <Tag label={tag} />
         <h1>
           {headingLines.map((line, i) => (
-            <span key={i}>
+            <React.Fragment key={i}>
               {line}
               {i < headingLines.length - 1 && <br />}
-            </span>
+            </React.Fragment>
           ))}
         </h1>
         <p>{paragraph}</p>

@@ -37,7 +37,7 @@ const Tag: React.FC<TagProps> = ({ label, className, variant = "default" }) => {
   return (
     <div className={cn(tagVariants({ variant }), className)}>
       {dotClasses && <span className={dotClasses} />}
-      <span>{label}</span>
+      <>{label}</>
     </div>
   );
 };

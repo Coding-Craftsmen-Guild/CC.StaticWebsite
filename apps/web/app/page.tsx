@@ -8,6 +8,7 @@ import {
   portfolioContent,
   networkContent,
   reviewsContent,
+  contactContent,
 } from "./data/page-content";
 import HeroBannerSection from "./components/sections/hero-banner";
 import TextSection from "./components/sections/text-section";
@@ -15,6 +16,7 @@ import CardListingSection from "./components/sections/card-listing-section";
 import PortfolioSection from "./components/sections/portfolio-section";
 import PeopleSection from "./components/sections/people-section";
 import ReviewsSection from "./components/sections/reviews-section";
+import ContactSection from "./components/sections/contact-section";
 
 const heroMedia: MediaProp = { kind: "video", src: heroContent.bgVideo };
 
@@ -42,11 +44,24 @@ const networkMedia: MediaProp = {
   ),
 };
 
+const contactMedia: MediaProp = {
+  kind: "image",
+  imageRenderer: (className) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={contactContent.bgImage}
+      alt=""
+      className={className}
+    />
+  ),
+};
+
 export default function Home() {
   const { bgVideo: _hv, ...heroProps } = heroContent;
   const { image: historyImage, ...historyProps } = historyContent;
   const { bgImage: _ci, ...craftsProps } = craftsContent;
   const { bgImage: _ni, ...networkProps } = networkContent;
+  const { bgImage: _co, ...contactProps } = contactContent;
 
   return (
     <>
@@ -97,6 +112,12 @@ export default function Home() {
       <GridRowContainer bgColor="background-elevated" border="top">
         <GridColumnContainer colSpan={12}>
           <PortfolioSection {...portfolioContent} />
+        </GridColumnContainer>
+      </GridRowContainer>
+
+      <GridRowContainer bgColor="background" border="top" media={contactMedia}>
+        <GridColumnContainer colSpan={12}>
+          <ContactSection {...contactProps} />
         </GridColumnContainer>
       </GridRowContainer>
     </>

@@ -228,6 +228,29 @@ export const networkContent = {
   bgImage: "/imagery/craftsman.png",
 };
 
+// ─── Contact ──────────────────────────────────────────────────────────────────
+
+export const contactContent = {
+  label: "Connect with the Guild",
+  headline: "Talk to a Craftsman.",
+  text: "Every inquiry is handled directly by a specialist. No account managers. No gatekeeping. Just direct access to expert craftsmen.",
+  submitLabel: "Message a Craftsman",
+  subjectPlaceholder: "What can we help you with?",
+  subjectOptions: [
+    "Software Project",
+    "Cloud Architecture",
+    "AI Integration",
+    "Product Design",
+    "Delivery Consulting",
+    "General Inquiry",
+  ],
+  trustIndicators: [
+    "Direct response within 24 hours",
+    "No commitment required",
+  ],
+  bgImage: "/imagery/violin.webp",
+};
+
 // ─── Reviews ──────────────────────────────────────────────────────────────────
 // NOTE: Mix of real client quotes and placeholder reviews
 // reviewerName/reviewerTitle are intentionally fixed — Maksim responds to all reviews

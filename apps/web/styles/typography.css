@@ -38,6 +38,10 @@
     letter-spacing: 0.4px;
   }
 
+  span {
+    @apply text-foreground-light font-sans text-sm font-normal;
+  }
+
   p {
     @apply text-foreground-light font-sans text-lg font-normal;
   }
@@ -51,5 +55,11 @@
   /* Form inputs - text-base */
   input, textarea, select {
     @apply text-foreground font-sans text-base font-normal;
+  }
+
+  select option,
+  select optgroup {
+    background-color: var(--color-background-elevated);
+    color: var(--color-foreground);
   }
 }

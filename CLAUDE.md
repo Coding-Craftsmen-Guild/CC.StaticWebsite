@@ -252,16 +252,16 @@ Never use a raw `div` wrapper for sections, and never nest `Section` inside anot
   </Section>
 </Container>
 
-// With image background — imageRenderer closure captures src
+// With image background — define component outside JSX for a stable reference.
+// In apps/web, prefer next/image for performance.
+const BgImage = ({ className }: { className?: string }) => (
+  <NextImage src={bgImage} alt="" fill className={cn("object-cover", className)} />
+);
+
 <Container
   bgColor="background"
   border="top"
-  media={{
-    kind: "image",
-    imageRenderer: () => (
-      <img src={bgImage} alt="" className="w-full h-full object-cover" />
-    ),
-  }}
+  media={{ kind: "image", component: BgImage }}
 >
   <Section py="2xl" className="flex flex-col gap-md">
     {children}
@@ -272,25 +272,30 @@ Never use a raw `div` wrapper for sections, and never nest `Section` inside anot
 **`Container` props:**
 - `bgColor` — `"background"` | `"background-elevated"`. Default: `"background"`.
 - `border` — `"none"` (default) | `"top"` (brand-primary/50 top border)
-- `media` — `MediaProp` discriminated union. Either `{ kind: "video"; src: string; thumbnail?: string }` or `{ kind: "image"; imageRenderer: () => React.ReactNode }`. Source is baked into the imageRenderer closure.
+- `media` — `MediaProp` discriminated union. Either `{ kind: "video"; src: string; thumbnail?: string }` or `{ kind: "image"; component: React.ComponentType<{ className?: string }> }`. Background passes its own className to the component. In `apps/web`, use `next/image` as the component — `packages/ui` has no dependency on it.
 
 **`Section` props:**
 - `py` — spacing token for vertical padding: `"xs"` | `"sm"` | `"md"` | `"lg"` | `"xl"` | `"2xl"` | `"3xl"` | `"none"` (default).
 - `className` — additional classes merged onto the constrained div.
 
-### Image Renderer Pattern
+### Image Component Pattern
 
-`Image` in `packages/ui` is a pure delegation component — it only calls `imageRenderer()`. The renderer is **required** and must have the image source baked into its closure. `packages/ui` has no dependency on `next/image`; consumers inject their preferred renderer.
+`ImageMedia` uses `component: React.ComponentType<{ className?: string }>`. Background passes its own `className` to the component for sizing and filter. The component must be defined **outside** the JSX tree (not inline) to avoid re-creating it on every render.
+
+`packages/ui` has no dependency on `next/image`. In `apps/web`, always use `next/image` as the component for automatic optimization.
 
 ```tsx
-// packages/ui Image component:
-// imageRenderer: () => React.ReactNode  ← required, no fallback
+// apps/web — preferred pattern with next/image:
+const BgImage = ({ className }: { className?: string }) => (
+  <NextImage src={bgImage} alt="" fill className={cn("object-cover", className)} />
+);
+media={{ kind: "image", component: BgImage }}
 
-// Consumer with next/image:
-imageRenderer: () => <NextImage src={url} alt="" fill className="object-cover" />
-
-// Consumer with plain img:
-imageRenderer: () => <img src={url} alt="" className="w-full h-full object-cover" />
+// packages/ui consumers without next/image (e.g. plain img):
+const BgImage = ({ className }: { className?: string }) => (
+  <img src={bgImage} alt="" className={className} />
+);
+media={{ kind: "image", component: BgImage }}
 ```
 
 Export `MediaProp`, `ImageMedia`, `VideoMedia` from `@repo/ui` for typed consumers.
@@ -307,8 +312,8 @@ Export `MediaProp`, `ImageMedia`, `VideoMedia` from `@repo/ui` for typed consume
 | Code | exists | Minimal `<code>` wrapper |
 | Video | exists | HTML5 video wrapper |
 | Carousel | exists | Alias for Carousel3D — both names exported |
-| Image | exists | Pure delegation — calls required `imageRenderer()` closure, no internal rendering |
-| Background | exists | Absolute media overlay; `media: MediaProp` discriminated union (image/video); used internally by Container |
+| Image | removed | Replaced by `component: React.ComponentType<{ className?: string }>` prop on `ImageMedia` |
+| Background | exists | Absolute media overlay; `media: MediaProp` discriminated union — video renders inline, image renders via `media.component` with className injected |
 | Container | exists | Full-width outer surface (`bgColor`, `border`, `media`). Always wraps Section. |
 | Section | exists | Constrained inner content wrapper (`max-w-container`, `px-sm md:px-md`, `py`). Always inside Container. |
 | GridContainer | removed | Absorbed into Container/Section split |

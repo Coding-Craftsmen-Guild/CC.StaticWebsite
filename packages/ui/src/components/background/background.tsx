@@ -1,9 +1,8 @@
 import { Video } from "../video";
-import { Image } from "../image";
 
 type ImageMedia = {
   kind: "image";
-  imageRenderer: (className?: string) => React.ReactNode;
+  component: React.ComponentType<{ className?: string }>;
 };
 
 type VideoMedia = {
@@ -35,9 +34,11 @@ const Background: React.FC<BackgroundProps> = ({ media }) => {
     );
   }
 
+  const MediaComponent = media.component;
+
   return (
     <div className="absolute inset-0 z-10">
-      <Image imageRenderer={media.imageRenderer} className="w-full h-full object-cover background-filter" />
+      <MediaComponent className="w-full object-cover background-filter" />
     </div>
   );
 };

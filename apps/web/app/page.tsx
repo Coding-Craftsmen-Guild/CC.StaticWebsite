@@ -1,4 +1,4 @@
-import { GridColumnContainer, GridRowContainer, Image } from "@repo/ui";
+import { GridColumnContainer, GridRowContainer } from "@repo/ui";
 import type { MediaProp } from "@repo/ui";
 import NextImage from "next/image";
 import {
@@ -22,38 +22,17 @@ const heroMedia: MediaProp = { kind: "video", src: heroContent.bgVideo };
 
 const craftsMedia: MediaProp = {
   kind: "image",
-  imageRenderer: (className) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={craftsContent.bgImage}
-      alt=""
-      className={className}
-    />
-  ),
+  component: () => <NextImage fill objectFit="cover" src={craftsContent.bgImage} alt="" />,
 };
 
 const networkMedia: MediaProp = {
   kind: "image",
-  imageRenderer: (className) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={networkContent.bgImage}
-      alt=""
-      className={className}
-    />
-  ),
+  component: () => <NextImage fill objectFit="cover" src={networkContent.bgImage} alt="" />,
 };
 
 const contactMedia: MediaProp = {
   kind: "image",
-  imageRenderer: (className) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={contactContent.bgImage}
-      alt=""
-      className={className}
-    />
-  ),
+  component: () => <NextImage fill objectFit="cover" src={contactContent.bgImage} alt="" />,
 };
 
 export default function Home() {
@@ -76,17 +55,13 @@ export default function Home() {
           <TextSection {...historyProps} />
         </GridColumnContainer>
         <GridColumnContainer colSpan={6} className="flex items-center">
-          <Image className="w-full h-auto rounded-lg"
-            imageRenderer={(className) => (
-              <NextImage
-                src={historyImage}
-                alt=""
-                width={0}
-                height={0}
-                sizes="100vw"
-                className={className}
-              />
-            )}
+          <NextImage
+            src={historyImage}
+            alt=""
+            width={0}
+            height={0}
+            sizes="100vw"
+            className={"w-full h-auto rounded-lg"}
           />
         </GridColumnContainer>
       </GridRowContainer>

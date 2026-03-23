@@ -22,17 +22,17 @@ const heroMedia: MediaProp = { kind: "video", src: heroContent.bgVideo };
 
 const craftsMedia: MediaProp = {
   kind: "image",
-  component: () => <NextImage fill objectFit="cover" src={craftsContent.bgImage} alt="" />,
+  component: ({ className} ) => <NextImage fill objectFit="cover" className={className} src={craftsContent.bgImage} alt="" />,
 };
 
 const networkMedia: MediaProp = {
   kind: "image",
-  component: () => <NextImage fill objectFit="cover" src={networkContent.bgImage} alt="" />,
+  component: ({ className} ) => <NextImage fill objectFit="cover" className={className} src={networkContent.bgImage} alt="" />,
 };
 
 const contactMedia: MediaProp = {
   kind: "image",
-  component: () => <NextImage fill objectFit="cover" src={contactContent.bgImage} alt="" />,
+  component: ({ className} ) => <NextImage fill objectFit="cover" className={className} src={contactContent.bgImage} alt="" />,
 };
 
 export default function Home() {

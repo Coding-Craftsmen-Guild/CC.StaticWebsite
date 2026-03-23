@@ -11,4 +11,5 @@ export * from "./components/section";
 export * from "./components/buttons-container";
 export * from "./components/form";
 export * from "./components/profile-card";
+export * from "./components/footer";
 export { cn } from "./lib/utils";

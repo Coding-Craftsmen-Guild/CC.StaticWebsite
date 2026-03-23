@@ -2,7 +2,7 @@ import { Video } from "../video";
 
 type ImageMedia = {
   kind: "image";
-  component: React.ComponentType<{ className?: string }>;
+  component: React.ComponentType<{ className: string }>;
 };
 
 type VideoMedia = {

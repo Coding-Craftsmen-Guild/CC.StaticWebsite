@@ -3,19 +3,21 @@ import { cn } from "../../lib/utils";
 import { Background } from "../background";
 import type { MediaProp } from "../background";
 
-const gridRowContainerVariants = cva("relative overflow-hidden w-full", {
+const gridRowContainerVariants = cva("relative w-full", {
   variants: {
     bgColor: {
+      none: "",
       background: "bg-background",
       "background-elevated": "bg-background-elevated",
     },
     border: {
       none: "",
       top: "border-t border-brand-primary/50",
+      bottom: "border-b border-brand-primary/50",
     },
   },
   defaultVariants: {
-    bgColor: "background",
+    bgColor: "none",
     border: "none",
   },
 });
@@ -37,7 +39,7 @@ const GridRowContainer: React.FC<GridRowContainerProps> = ({
 }) => {
   return (
     <div
-      className={cn(gridRowContainerVariants({ bgColor, border }))}
+      className={cn(gridRowContainerVariants({ bgColor, border }), media && "overflow-hidden")}
       {...(media ? { "data-has-background": true } : {})}
     >
       {media && <Background media={media} />}

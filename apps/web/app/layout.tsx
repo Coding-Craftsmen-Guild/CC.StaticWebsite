@@ -10,6 +10,11 @@ import {
   FooterText,
   FooterLinks,
   FooterCopyright,
+  Header,
+  HeaderLogo,
+  HeaderNav,
+  HeaderNavItem,
+  HeaderThemeToggle,
 } from "@repo/ui";
 
 export const inter = Inter({
@@ -28,10 +33,10 @@ export const metadata: Metadata = {
 
 const LogoImage = ({ className }: { className?: string }) => (
   <NextImage
-    src="/imagery/logo.png"
+    src="/imagery/logo.webp"
     alt="Company logo"
-    width={32}
-    height={32}
+    width={40}
+    height={40}
     className={className}
   />
 );
@@ -45,10 +50,37 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${sora.variable}`}
-      data-theme="dark"
+      data-theme="white"
     >
       <body className={`antialiased`}>
-        {children}
+        <Header>
+          <HeaderLogo
+            component={LogoImage}
+            title=""
+            href="/"
+            linkComponent={NextLink}
+          />
+          <HeaderNav>
+            <HeaderNavItem label="Guild" href="#" linkComponent={NextLink} />
+            <HeaderNavItem
+              label="Crafts"
+              href="#"
+              linkComponent={NextLink}
+              items={[
+                { label: "Software Craft", href: "#" },
+                { label: "Cloud Craft", href: "#" },
+                { label: "Intelligence Craft", href: "#" },
+                { label: "Native Craft", href: "#" },
+                { label: "Experience Craft", href: "#" },
+              ]}
+            />
+            <HeaderNavItem label="Works" href="#" linkComponent={NextLink} />
+            <HeaderNavItem label="Members" href="#" linkComponent={NextLink} />
+            <HeaderNavItem label="Insights" href="#" linkComponent={NextLink} />
+            <HeaderThemeToggle />
+          </HeaderNav>
+        </Header>
+        <main className="-mt-header">{children}</main>
         <Footer>
           <FooterColumn colSpan={4}>
             <FooterLogo component={LogoImage} title="Company Name" />

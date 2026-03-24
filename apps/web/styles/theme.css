@@ -62,6 +62,7 @@
 
   /* ===== LAYOUT ===== */
   --max-width-container: 1280px;
+  --spacing-header: 64px;
 
   /* ===== BORDER RADIUS ===== */
   --radius-none: 0px;

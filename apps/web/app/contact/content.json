@@ -1,0 +1,15 @@
+{
+  "hero": {
+    "eyebrow": "",
+    "headline": "",
+    "subheadline": ""
+  },
+  "form": {
+    "fields": [],
+    "submitLabel": ""
+  },
+  "info": {
+    "email": "",
+    "location": ""
+  }
+}

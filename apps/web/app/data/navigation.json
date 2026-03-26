@@ -1,0 +1,27 @@
+{
+  "links": [
+    {
+      "label": "Guild",
+      "href": "/guild",
+      "items": [
+        { "label": "The Craftsmanship Philosophy", "href": "/guild/philosophy" },
+        { "label": "How the Guild Works", "href": "/guild/how-it-works" }
+      ]
+    },
+    {
+      "label": "Crafts",
+      "href": "/crafts",
+      "items": [
+        { "label": "Software Craft", "href": "/crafts/software" },
+        { "label": "Cloud Craft", "href": "/crafts/cloud" },
+        { "label": "Intelligence Craft", "href": "/crafts/intelligence" },
+        { "label": "Native Craft", "href": "/crafts/native" },
+        { "label": "Experience Craft", "href": "/crafts/experience" }
+      ]
+    },
+    { "label": "Portfolio", "href": "/portfolio" },
+    { "label": "Members", "href": "/members" },
+    { "label": "Articles", "href": "/articles" },
+    { "label": "Contact", "href": "/contact" }
+  ]
+}

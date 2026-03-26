@@ -36,8 +36,8 @@ const FooterLinks: React.FC<FooterLinksProps> = ({
     <div className={cn("flex flex-col gap-xs", className)}>
       <h5>{title}</h5>
       <ul className="flex flex-col gap-xs list-none">
-        {links.map((link) => (
-          <li key={link.href}>
+        {links.map((link, i) => (
+          <li key={i}>
             <LinkComponent
               href={link.href}
               className="text-sm text-foreground-light hover:text-foreground transition-colors"

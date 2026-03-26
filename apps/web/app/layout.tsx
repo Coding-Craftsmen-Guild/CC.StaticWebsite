@@ -10,12 +10,8 @@ import {
   FooterText,
   FooterLinks,
   FooterCopyright,
-  Header,
-  HeaderLogo,
-  HeaderNav,
-  HeaderNavItem,
-  HeaderThemeToggle,
 } from "@repo/ui";
+import { SiteHeader } from "./components/site-header";
 
 export const inter = Inter({
   subsets: ["latin"],
@@ -53,33 +49,7 @@ export default function RootLayout({
       data-theme="white"
     >
       <body className={`antialiased`}>
-        <Header>
-          <HeaderLogo
-            component={LogoImage}
-            title=""
-            href="/"
-            linkComponent={NextLink}
-          />
-          <HeaderNav>
-            <HeaderNavItem label="Guild" href="#" linkComponent={NextLink} />
-            <HeaderNavItem
-              label="Crafts"
-              href="#"
-              linkComponent={NextLink}
-              items={[
-                { label: "Software Craft", href: "#" },
-                { label: "Cloud Craft", href: "#" },
-                { label: "Intelligence Craft", href: "#" },
-                { label: "Native Craft", href: "#" },
-                { label: "Experience Craft", href: "#" },
-              ]}
-            />
-            <HeaderNavItem label="Works" href="#" linkComponent={NextLink} />
-            <HeaderNavItem label="Members" href="#" linkComponent={NextLink} />
-            <HeaderNavItem label="Insights" href="#" linkComponent={NextLink} />
-            <HeaderThemeToggle />
-          </HeaderNav>
-        </Header>
+        <SiteHeader />
         <main className="-mt-header">{children}</main>
         <Footer>
           <FooterColumn colSpan={4}>

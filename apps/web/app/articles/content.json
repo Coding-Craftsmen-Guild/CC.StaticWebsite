@@ -1,8 +1,13 @@
 {
-  "hero": {
-    "eyebrow": "",
-    "headline": "",
-    "subheadline": ""
-  },
-  "categories": []
+  "banner": {
+    "breadcrumbs": [
+      { "label": "Home", "href": "/" },
+      { "label": "Articles" }
+    ],
+    "tag": "Insights",
+    "title": "Articles & Insights",
+    "subtitle": "Knowledge and perspectives from practicing craftsmen.",
+    "buttons": [],
+    "bgImage": "https://picsum.photos/1920/1080"
+  }
 }

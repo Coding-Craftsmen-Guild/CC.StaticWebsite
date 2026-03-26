@@ -1,15 +1,13 @@
 {
-  "hero": {
-    "eyebrow": "",
-    "headline": "",
-    "subheadline": ""
-  },
-  "form": {
-    "fields": [],
-    "submitLabel": ""
-  },
-  "info": {
-    "email": "",
-    "location": ""
+  "banner": {
+    "breadcrumbs": [
+      { "label": "Home", "href": "/" },
+      { "label": "Contact" }
+    ],
+    "tag": "Contact",
+    "title": "Talk to the Guild",
+    "subtitle": "Discuss your project, explore collaboration, or simply ask a question.",
+    "buttons": [],
+    "bgImage": "https://picsum.photos/1920/1080"
   }
 }

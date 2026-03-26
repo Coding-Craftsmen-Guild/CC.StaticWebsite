@@ -1,8 +1,13 @@
 {
-  "hero": {
-    "eyebrow": "",
-    "headline": "",
-    "subheadline": ""
-  },
-  "filters": []
+  "banner": {
+    "breadcrumbs": [
+      { "label": "Home", "href": "/" },
+      { "label": "Members" }
+    ],
+    "tag": "The Guild",
+    "title": "Guild Members",
+    "subtitle": "Specialists who have dedicated their careers to mastering their discipline.",
+    "buttons": [],
+    "bgImage": "https://picsum.photos/1920/1080"
+  }
 }

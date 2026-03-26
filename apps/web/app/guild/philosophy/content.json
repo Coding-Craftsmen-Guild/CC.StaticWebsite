@@ -1,13 +1,14 @@
 {
-  "hero": {
-    "eyebrow": "",
-    "headline": "",
-    "subheadline": ""
-  },
-  "manifesto": {
-    "eyebrow": "",
-    "headline": "",
-    "body": ""
-  },
-  "principles": []
+  "banner": {
+    "breadcrumbs": [
+      { "label": "Home", "href": "/" },
+      { "label": "Guild", "href": "/guild" },
+      { "label": "Philosophy" }
+    ],
+    "tag": "Philosophy",
+    "title": "The Craftsmanship Manifesto",
+    "subtitle": "Mastery over mediocrity. Depth over breadth. Long-term quality over short-term convenience.",
+    "buttons": [],
+    "bgImage": "https://picsum.photos/1920/1080"
+  }
 }

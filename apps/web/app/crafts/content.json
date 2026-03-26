@@ -1,8 +1,13 @@
 {
-  "hero": {
-    "eyebrow": "",
-    "headline": "",
-    "subheadline": ""
-  },
-  "crafts": []
+  "banner": {
+    "breadcrumbs": [
+      { "label": "Home", "href": "/" },
+      { "label": "Crafts" }
+    ],
+    "tag": "Crafts",
+    "title": "Our Crafts",
+    "subtitle": "The disciplines practiced by guild members — each representing a domain of mastery.",
+    "buttons": [],
+    "bgImage": "https://picsum.photos/1920/1080"
+  }
 }

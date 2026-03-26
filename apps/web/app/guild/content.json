@@ -1,13 +1,13 @@
 {
-  "hero": {
-    "eyebrow": "",
-    "headline": "",
-    "subheadline": ""
-  },
-  "overview": {
-    "eyebrow": "",
-    "headline": "",
-    "body": ""
-  },
-  "pillars": []
+  "banner": {
+    "breadcrumbs": [
+      { "label": "Home", "href": "/" },
+      { "label": "Guild" }
+    ],
+    "tag": "The Guild",
+    "title": "A Network of Elite Craftsmen",
+    "subtitle": "A curated collective of specialists dedicated to digital craftsmanship at the highest level.",
+    "buttons": [],
+    "bgImage": "https://picsum.photos/1920/1080"
+  }
 }

@@ -18,27 +18,29 @@ interface BackgroundProps {
 }
 
 const videoClassName =
-  "z-10 absolute top-0 left-0 w-auto h-auto min-w-full min-h-full object-cover background-filter";
+  "absolute top-0 left-0 w-auto h-auto min-w-full min-h-full object-cover";
 
 const Background: React.FC<BackgroundProps> = ({ media }) => {
   if (media.kind === "video") {
     return (
-      <Video
-        className={videoClassName}
-        autoPlay={true}
-        muted={true}
-        loop={true}
-        src={media.src}
-        thumbnail={media.thumbnail}
-      />
+      <div className="background-filter absolute inset-0 z-10">
+        <Video
+          className={videoClassName}
+          autoPlay={true}
+          muted={true}
+          loop={true}
+          src={media.src}
+          thumbnail={media.thumbnail}
+        />
+      </div>
     );
   }
 
   const MediaComponent = media.component;
 
   return (
-    <div className="absolute inset-0 z-10">
-      <MediaComponent className="w-full object-cover background-filter" />
+    <div className="background-filter absolute inset-0 z-10">
+      <MediaComponent className="w-full object-cover" />
     </div>
   );
 };

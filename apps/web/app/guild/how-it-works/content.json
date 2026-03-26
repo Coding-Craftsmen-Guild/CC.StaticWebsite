@@ -1,9 +1,14 @@
 {
-  "hero": {
-    "eyebrow": "",
-    "headline": "",
-    "subheadline": ""
-  },
-  "steps": [],
-  "faq": []
+  "banner": {
+    "breadcrumbs": [
+      { "label": "Home", "href": "/" },
+      { "label": "Guild", "href": "/guild" },
+      { "label": "How it Works" }
+    ],
+    "tag": "The Guild",
+    "title": "How the Guild Works",
+    "subtitle": "Craftsmen collaborate across disciplines to deliver precision-engineered work.",
+    "buttons": [],
+    "bgImage": "https://picsum.photos/1920/1080"
+  }
 }

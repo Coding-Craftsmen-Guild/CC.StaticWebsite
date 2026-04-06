@@ -1,0 +1,70 @@
+{
+  "sections": [
+    {
+      "id": "network",
+      "style": "full_background",
+      "title": "A Network, Not an Agency",
+      "subtitle": "Independent by Design",
+      "content": "The guild is not a company. It is not an agency. It is a network of independent craftsmen—each with their own practice, their own process, and their own way of working.\n\nSome operate as solo specialists. Others run studios or companies. Some collaborate frequently, others selectively.\n\nWhat unites them is not structure—but standard.\n\nEvery craftsman within the guild is known, trusted, and proven through shared work and experience. This is not a marketplace of unknowns. It is a network built on real collaboration and verified quality.\n\nYou are not choosing from profiles. You are engaging with professionals who stand behind each other's work.",
+      "backgroundImage": {
+        "query": "abstract network connections minimal dark nodes collaboration digital network",
+        "aspect_ratio": "16:9"
+      }
+    },
+    {
+      "id": "independence",
+      "style": "text_image",
+      "title": "Direct Collaboration",
+      "subtitle": "No Intermediaries",
+      "content": "There are no account managers. No HR layers. No artificial barriers.\n\nYou work directly with the craftsman.\n\nScope, pricing, timelines—everything is discussed openly and defined together. This creates clarity, speed, and alignment from the very beginning.\n\nEach craftsman takes full ownership of their work. Responsibility is not delegated—it is inherent.\n\nThis is how true collaboration works: direct, transparent, and built on mutual respect.",
+      "image": {
+        "query": "two professionals discussion laptop focused collaboration minimal workspace",
+        "aspect_ratio": "1:1"
+      }
+    },
+    {
+      "id": "flexibility",
+      "style": "full_background",
+      "title": "Fluid Team Formation",
+      "subtitle": "Built Around the Work",
+      "content": "Every project is different. The guild adapts accordingly.\n\nA single craftsman may handle your needs end-to-end. Or multiple craftsmen may come together to form a team.\n\nSometimes one will take the lead—guiding architecture, coordination, and delivery. Other times, collaboration is distributed, with each craftsman owning their domain.\n\nEngagement models remain flexible. You may work with one individual, or establish parallel relationships across a team.\n\nThere is no rigid structure—only what best serves the outcome.",
+      "backgroundImage": {
+        "query": "team collaboration multiple screens software architecture planning modern workspace",
+        "aspect_ratio": "16:9"
+      }
+    },
+    {
+      "id": "engagement",
+      "style": "text_image",
+      "title": "Aligned Incentives",
+      "subtitle": "Clarity in Every Agreement",
+      "content": "Each collaboration is defined directly between you and the craftsman.\n\nPayments, scope, and responsibilities are agreed upon transparently. In team scenarios, this may mean working with one lead craftsman—or coordinating individually with multiple members.\n\nThe model is simple: no hidden layers, no inflated structures.\n\nWhat you pay for is expertise. What you receive is accountability.\n\nThis alignment ensures that every decision is made in service of the work—not the system around it.",
+      "image": {
+        "query": "handshake agreement business minimal contract signing close up professional",
+        "aspect_ratio": "1:1"
+      }
+    },
+    {
+      "id": "consulting",
+      "style": "full_background",
+      "title": "Consult Before Craft",
+      "subtitle": "Understanding Before Building",
+      "content": "The guild begins with consultation.\n\nBefore any line of code is written, before any system is designed, the focus is on understanding your problem, your goals, and your constraints.\n\nThis is not a transactional exchange—it is a collaborative process of defining the right approach.\n\nOnly then does the work begin.\n\nBecause craftsmanship is not just about execution. It is about making the right decisions from the start.",
+      "backgroundImage": {
+        "query": "consulting discussion planning whiteboard strategy session minimal modern office",
+        "aspect_ratio": "16:9"
+      }
+    },
+    {
+      "id": "masterpiece",
+      "style": "text_image",
+      "title": "From Vision to Masterpiece",
+      "subtitle": "Built With Intent",
+      "content": "The goal is not just to complete a project.\n\nThe goal is to build something that lasts.\n\nWhether it is a system, a product, or an experience—the guild approaches every engagement with the same mindset: precision, clarity, and care.\n\nYou are not hiring resources. You are working with craftsmen who take pride in the outcome.\n\nFrom first conversation to final delivery, the focus remains the same—turning vision into something meaningful.\n\nA masterpiece, built properly.",
+      "image": {
+        "query": "focused developer coding high quality system dark environment precision work",
+        "aspect_ratio": "1:1"
+      }
+    }
+  ]
+}

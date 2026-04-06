@@ -32,7 +32,7 @@ const TextBackgroundSection: React.FC<TextBackgroundSectionProps> = ({
 
   return (
     <GridRowContainer bgColor={bgColor} border={border} media={media}>
-      <GridColumnContainer colSpan={12}>
+      <GridColumnContainer colSpan={8} className="col-start-3">
         <TextSection
           tag={tag}
           heading={heading}

@@ -1,0 +1,59 @@
+{
+  "sections": [
+    {
+      "id": "origin",
+      "style": "full_background",
+      "title": "Beyond Agile",
+      "subtitle": "Where Craftsmanship Begins",
+      "content": "Modern software development was shaped by the Agile movement—but for some, it was not enough. Speed, iteration, and delivery improved the process, yet something essential remained missing: mastery.\n\nThis gap led to the rise of Software Craftsmanship—a movement that reintroduced discipline, responsibility, and pride in the work itself.\n\nIt is not enough to deliver working software. It must be well-crafted, maintainable, and built with intention.\n\nThis is where the philosophy of craftsmanship begins—not in process, but in mindset.",
+      "backgroundImage": {
+        "query": "minimal dark workspace coding focus atmosphere developer night clean setup",
+        "aspect_ratio": "16:9"
+      }
+    },
+    {
+      "id": "martin",
+      "style": "text_image",
+      "title": "The Craftsman's Standard",
+      "subtitle": "A Discipline Defined",
+      "content": "In 'The Clean Coder: A Code of Conduct for Professional Programmers', Robert C. Martin outlines what it truly means to be a professional in software development. His work builds upon the ideas of 'The Agile Software Craftsman'—not just as a methodology, but as a code of conduct.\n\nA craftsman does not cut corners. A craftsman takes responsibility for their work. A craftsman continuously improves.\n\nThese are not optional qualities—they are the foundation of trust.\n\nIn a world where shortcuts are common, discipline becomes a differentiator. Craftsmanship is not about perfection—it is about commitment to doing things properly, every time.",
+      "image": {
+        "query": "developer writing clean code dark theme screen focus programming close up",
+        "aspect_ratio": "1:1"
+      }
+    },
+    {
+      "id": "principles",
+      "style": "full_background",
+      "title": "Principles Over Process",
+      "subtitle": "The Manifesto Revisited",
+      "content": "The Software Craftsmanship movement extends Agile with a deeper set of values:\n\nNot only working software, but well-crafted software.\nNot only responding to change, but steadily adding value.\nNot only individuals and interactions, but a community of professionals.\nNot only customer collaboration, but productive partnerships.\n\nThese principles redefine what it means to build software. They elevate the work from execution to mastery.\n\nThis manifesto is not a document—it is a standard.\n\nA standard that demands accountability, precision, and continuous growth.",
+      "backgroundImage": {
+        "query": "abstract code visualization dark lines network precision technology minimal",
+        "aspect_ratio": "16:9"
+      }
+    },
+    {
+      "id": "guild",
+      "style": "text_image",
+      "title": "The Guild Embodiment",
+      "subtitle": "Where Philosophy Becomes Practice",
+      "content": "A guild is where craftsmanship becomes real.\n\nIt is where standards are upheld, where knowledge is shared, and where individuals are challenged to grow beyond their current limits.\n\nThe principles of software craftsmanship cannot exist in isolation. They require a system—a culture—that reinforces them.\n\nThis is the role of the modern guild.\n\nIt connects those who are committed to mastery. It creates accountability. It ensures that craftsmanship is not just claimed—but demonstrated.\n\nIn a fragmented digital world, the guild restores structure to excellence.",
+      "image": {
+        "query": "team of developers collaboration discussion architecture planning screens modern office",
+        "aspect_ratio": "1:1"
+      }
+    },
+    {
+      "id": "modern",
+      "style": "full_background",
+      "title": "A Higher Standard",
+      "subtitle": "Craftsmanship in the Modern Era",
+      "content": "Today, anyone can ship code. Tools are faster. Frameworks are easier. Barriers are lower.\n\nBut true craftsmanship remains rare.\n\nIt is defined not by output—but by care, depth, and responsibility. By the ability to build systems that last, adapt, and scale without compromise.\n\nThe modern craftsman does not chase speed alone. They pursue clarity, simplicity, and integrity in every line they write.\n\nThis is the standard.\n\nAnd the guild exists to uphold it.",
+      "backgroundImage": {
+        "query": "modern software architecture visualization clean minimal futuristic interface system design",
+        "aspect_ratio": "16:9"
+      }
+    }
+  ]
+}

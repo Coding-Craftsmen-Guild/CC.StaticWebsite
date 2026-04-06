@@ -1,0 +1,81 @@
+{
+  "sections": [
+    {
+      "id": "prehistoric",
+      "style": "text_image",
+      "title": "Before Guilds: The First Makers",
+      "subtitle": "Craft Before Civilization",
+      "content": "Long before cities, titles, or formal knowledge systems, craftsmanship was survival. Early humans shaped stone, carved bone, and wove fibers not as artisans—but as problem solvers. Skill was passed through observation and repetition, from hand to hand, generation to generation.\n\nThere were no guilds, but there was already a shared understanding: mastery mattered. The best toolmaker in a tribe wasn't just useful—they were essential. This was the earliest form of reputation-based craftsmanship, where trust was earned through results.\n\nIn many ways, this mirrors modern freelancers. No institutions, no formal guarantees—only skill, output, and the ability to deliver value. The roots of craftsmanship begin here: not as a profession, but as identity.",
+      "image": {
+        "query": "prehistoric tools stone carving primitive craftsmanship fire tribe tools",
+        "aspect_ratio": "1:1"
+      }
+    },
+    {
+      "id": "ancient",
+      "style": "full_background",
+      "title": "Rise of Specialists",
+      "subtitle": "Craft Becomes Profession",
+      "content": "With the rise of ancient civilizations, craftsmanship evolved from survival into specialization. In Mesopotamia, Egypt, Greece, and Rome, artisans became recognized roles—metalworkers, builders, sculptors, and textile makers.\n\nWorkshops emerged. Techniques became guarded knowledge. Apprenticeship began to take shape. Skill was no longer just personal—it became structured.\n\nThis era marks the foundation of what would later become guilds: controlled knowledge, mentorship, and the idea that mastery requires both time and guidance.\n\nMuch like modern digital specialists—developers, designers, and engineers—these early craftsmen operated within emerging systems, balancing creativity with the demands of growing societies.",
+      "backgroundImage": {
+        "query": "ancient egypt craftsmen workshop carving hieroglyphs artisans ancient greece pottery",
+        "aspect_ratio": "16:9"
+      }
+    },
+    {
+      "id": "guilds",
+      "style": "text_image",
+      "title": "The Guild Era",
+      "subtitle": "Where Craft Became Brotherhood",
+      "content": "During the Middle Ages, craftsmanship reached a turning point with the formation of guilds. These were not just professional groups—they were structured communities built on trust, hierarchy, and shared standards.\n\nGuilds defined the path: apprentice, journeyman, master. They protected quality, controlled entry, and ensured that knowledge was passed down with integrity. To belong to a guild meant recognition, stability, and identity.\n\nBut more importantly, guilds created something deeper: a sense of belonging among those who dedicated their lives to mastery.\n\nToday, this concept lives on in a new form. Digital freelancers operate globally, independently—yet still seek community, validation, and shared standards. A modern guild is no longer bound by geography, but by mindset: a collective of individuals who take their craft seriously.",
+      "image": {
+        "query": "medieval guild workshop blacksmith carpenters guild hall medieval craftsmen working",
+        "aspect_ratio": "1:1"
+      }
+    },
+    {
+      "id": "renaissance",
+      "style": "full_background",
+      "title": "Masters of Expression",
+      "subtitle": "When Craft Became Art",
+      "content": "The Renaissance blurred the line between craftsman and artist. Figures like Leonardo da Vinci and Michelangelo were not just creators—they were masters of multiple disciplines.\n\nGuilds still existed, but individuality began to rise. Craftsmanship was no longer just about precision—it became a medium for expression, innovation, and identity.\n\nThis period redefined mastery. It wasn't just about doing things right—it was about doing things differently.\n\nIn today's world, this is reflected in freelancers who go beyond execution. The best are not just technically skilled—they bring vision, taste, and originality. The modern guild embraces this evolution: honoring both precision and creativity.",
+      "backgroundImage": {
+        "query": "renaissance artist workshop painting sculpture leonardo da vinci studio sketches",
+        "aspect_ratio": "16:9"
+      }
+    },
+    {
+      "id": "industrial",
+      "style": "text_image",
+      "title": "The Fracture of Craft",
+      "subtitle": "Speed Over Mastery",
+      "content": "The Industrial Revolution changed everything. Machines replaced hands. Speed replaced precision. Production scaled—but craftsmanship diminished.\n\nGuilds lost power as factories rose. The value shifted from mastery to efficiency. Workers became operators rather than creators.\n\nYet, craftsmanship never disappeared. It survived in pockets—among those who refused to compromise on quality.\n\nThis tension still exists today. Automation, templates, and mass production dominate digital work. But true craftsmen stand apart—valuing depth over speed, quality over shortcuts.\n\nA modern guild exists to protect that standard, just as medieval guilds once did.",
+      "image": {
+        "query": "industrial revolution factory machines workers assembly line early factories",
+        "aspect_ratio": "1:1"
+      }
+    },
+    {
+      "id": "cultural",
+      "style": "full_background",
+      "title": "Craft as Identity",
+      "subtitle": "More Than Work",
+      "content": "Across cultures and centuries, craftsmanship has always meant more than utility. It represents discipline, pride, and the pursuit of excellence.\n\nFrom Japanese woodworking to European tailoring, the idea remains the same: mastery is a lifelong path.\n\nGuilds reinforced this identity—not just as organizations, but as symbols of dedication to a craft.\n\nToday, in a world of fast outputs and short attention spans, craftsmanship becomes a differentiator. It signals intent. It shows care.\n\nA modern guild revives this meaning—not just as a network, but as a statement: we are here to do things properly.",
+      "backgroundImage": {
+        "query": "traditional craftsmanship japanese woodworking artisan hands detail cultural craft",
+        "aspect_ratio": "16:9"
+      }
+    },
+    {
+      "id": "modern",
+      "style": "text_image",
+      "title": "The Digital Guild",
+      "subtitle": "Craftsmanship Reimagined",
+      "content": "Today's craftsmen are developers, designers, engineers, and creators working across borders. They are independent—but not isolated.\n\nThe modern guild is not a physical place. It is a shared standard. A mindset. A commitment to quality in a world that often rewards speed.\n\nJust like the guilds of the past, it brings structure to growth, connects like-minded individuals, and protects the value of true expertise.\n\nBut unlike the past, it is open, global, and evolving.\n\nThis is not a return to old systems. It is their evolution.\n\nA guild for those who don't just do the work—but master it.",
+      "image": {
+        "query": "modern freelancer workspace multiple monitors coding design digital nomad desk",
+        "aspect_ratio": "1:1"
+      }
+    }
+  ]
+}

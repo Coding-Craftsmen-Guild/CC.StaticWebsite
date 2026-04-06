@@ -1,8 +1,22 @@
-import { Button, ButtonsContainer, GridColumnContainer, Section, Tag } from "@repo/ui";
+import { cva, type VariantProps } from "class-variance-authority";
+import NextLink from "next/link";
+import { Button, ButtonsContainer, GridColumnContainer, Section, Tag, cn } from "@repo/ui";
 import type { SectionProps } from "@repo/ui";
 import type { ButtonData } from "../../../data/page-content";
 
-interface TextSectionProps {
+const textSectionVariants = cva("flex flex-col gap-md", {
+  variants: {
+    textAlign: {
+      left: "",
+      center: "text-center items-center",
+    },
+  },
+  defaultVariants: {
+    textAlign: "left",
+  },
+});
+
+interface TextSectionProps extends VariantProps<typeof textSectionVariants> {
   tag: string;
   heading: string;
   paragraph: string;
@@ -16,18 +30,31 @@ const TextSection: React.FC<TextSectionProps> = ({
   paragraph,
   button,
   py = "2xl",
+  textAlign,
 }) => {
   return (
     <Section py={py}>
-      <GridColumnContainer colSpan={12} className="flex flex-col gap-md">
+      <GridColumnContainer colSpan={12} className={cn(textSectionVariants({ textAlign }))}>
         <Tag label={tag} />
         <h2>{heading}</h2>
-        <p>{paragraph}</p>
+        <div className="flex flex-col gap-sm">
+          {paragraph.split("\n\n").map((text, i) => (
+            <p key={i}>{text}</p>
+          ))}
+        </div>
         {button && (
           <ButtonsContainer>
-            <Button color={button.color} variant={button.variant}>
-              {button.label}
-            </Button>
+            {button.href ? (
+              <NextLink href={button.href}>
+                <Button color={button.color} variant={button.variant}>
+                  {button.label}
+                </Button>
+              </NextLink>
+            ) : (
+              <Button color={button.color} variant={button.variant}>
+                {button.label}
+              </Button>
+            )}
           </ButtonsContainer>
         )}
       </GridColumnContainer>
@@ -36,3 +63,4 @@ const TextSection: React.FC<TextSectionProps> = ({
 };
 
 export default TextSection;
+export type { TextSectionProps };

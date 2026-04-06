@@ -19,6 +19,7 @@ export type ButtonData = {
   color?: ButtonColor;
   variant?: ButtonVariant;
   icon?: LucideIcon;
+  href?: string;
 };
 
 export type CraftCardData = {

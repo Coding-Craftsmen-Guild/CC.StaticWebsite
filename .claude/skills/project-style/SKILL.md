@@ -58,7 +58,7 @@ The style of this project is already defined by real code. Your job is to **matc
 ### 7. Interaction and accessibility
 - Focus is styled globally (`:focus-visible` with the `focus` token). Never add `outline-none` or a custom ring.
 - Navigation is a link; actions are `<button type="button">`. Never nest one in the other.
-- Form controls go in `FormField` (label, hint, error, `aria-invalid`). Show errors with `error`, not color alone.
+- Forms use `useZodForm` + `Form` + `FormField name=` + `FormRootError` + `FormSubmit` from `@repo/ui`, with the zod schema in its own file (CLAUDE.md → Forms). Every control goes in a `FormField` (label, hint, error, `aria-invalid`). Errors are text messages, never color alone.
 - Motion that runs on its own (autoplay, video) must pause and respect `prefers-reduced-motion`.
 - Decorative icons and dots get `aria-hidden="true"`.
 

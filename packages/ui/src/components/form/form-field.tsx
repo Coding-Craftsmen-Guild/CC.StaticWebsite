@@ -1,69 +1,22 @@
 "use client";
 
-import { cloneElement, isValidElement, useId } from "react";
-import { cn } from "../../lib/utils";
+import { FormFieldConnected } from "./form-field-connected";
+import { FormFieldLayout, type FormFieldLayoutProps } from "./form-field-layout";
 
-interface FormFieldControlProps {
-  id?: string;
-  required?: boolean;
-  "aria-describedby"?: string;
-  "aria-invalid"?: React.AriaAttributes["aria-invalid"];
+interface FormFieldProps extends FormFieldLayoutProps {
+  /**
+   * Field name in the surrounding Form's schema. When set, FormField registers
+   * the control with the form and shows its validation error, so the control
+   * needs no `name`, `value` or `onChange`. Requires a parent <Form>.
+   * Leave it out to use FormField on its own with an explicit `error`.
+   */
+  name?: string;
 }
 
-interface FormFieldProps {
-  label: string;
-  /** One control: Input, Select or Textarea. FormField gives it `id`, `aria-describedby` and `aria-invalid`. */
-  children: React.ReactElement<FormFieldControlProps>;
-  /** Help text under the control. */
-  hint?: string;
-  /** Error message. When set, the control is marked invalid and the message is announced. */
-  error?: string;
-  /** Marks the label and sets `required` on the control. */
-  required?: boolean;
-  /** Id for the control. Generated when omitted. */
-  id?: string;
-  className?: string;
-}
-
-const FormField: React.FC<FormFieldProps> = ({ label, children, hint, error, required, id, className }) => {
-  const generatedId = useId();
-  const controlId = id ?? children.props.id ?? generatedId;
-  const hintId = hint ? `${controlId}-hint` : undefined;
-  const errorId = error ? `${controlId}-error` : undefined;
-  const describedBy = [children.props["aria-describedby"], hintId, errorId].filter(Boolean).join(" ") || undefined;
-
-  const control = isValidElement(children)
-    ? cloneElement(children, {
-        id: controlId,
-        required: required ?? children.props.required,
-        "aria-describedby": describedBy,
-        "aria-invalid": error ? true : children.props["aria-invalid"],
-      })
-    : children;
-
-  return (
-    <div className={cn("flex flex-col gap-xs", className)}>
-      <label htmlFor={controlId}>
-        {label}
-        {required && (
-          <span aria-hidden="true" className="text-error">
-            {" "}*
-          </span>
-        )}
-      </label>
-      {control}
-      {hint && (
-        <p id={hintId} className="text-sm text-muted">
-          {hint}
-        </p>
-      )}
-      {error && (
-        <p id={errorId} role="alert" className="text-sm text-error">
-          {error}
-        </p>
-      )}
-    </div>
-  );
+/** A labelled form control with optional hint and error. See FormFieldProps.name for use inside <Form>. */
+const FormField: React.FC<FormFieldProps> = ({ name, ...props }) => {
+  if (name) return <FormFieldConnected name={name} {...props} />;
+  return <FormFieldLayout {...props} />;
 };
 
 export { FormField };

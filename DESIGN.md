@@ -257,7 +257,10 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 | `Input` | `form/` | `size`: sm · md · lg (default md) | input attrs (`size` omitted); `forwardRef` | Client. Field base: `bg-field border-border rounded-md`, hover/focus `border-border-strong`, `aria-invalid:border-error`, disabled tokens. `h-control-*`; `placeholder:text-muted` |
 | `Select` | `form/` | `size`: sm · md · lg | select attrs; `forwardRef` | Client. Field base + ChevronDown 16. Shows `text-muted` while the empty `value=""` option is selected (CSS `:has`, no prop) |
 | `Textarea` | `form/` | `resize`: none · vertical (default none) | textarea attrs; `forwardRef` | Client. Field base, `px-sm py-sm` |
-| `FormField` | `form/` | none | `label`, `children` (one control), `hint?`, `error?`, `required?`, `id?` | Client. Wires `<label htmlFor>`, `id`, `required`, `aria-describedby` and `aria-invalid` onto the control. Required `*` in `text-error` (`aria-hidden`); hint `p.text-sm.text-muted`; error `p role="alert" text-sm text-error` |
+| `Form` | `form/` | none | `form` (from `useZodForm`), `onSubmit(values)` (may be async; throw to fail), `submitErrorMessage?`, form attrs | Client. `FormProvider` + `<form noValidate class="flex flex-col gap-md">`. Runs `onSubmit` only after the schema passes; first invalid field gets focus. A throw from `onSubmit` sets `root.submit` with `submitErrorMessage` |
+| `FormField` | `form/` | none | `label`, `children` (one control), `name?`, `hint?`, `error?`, `required?`, `id?` | Client. Wires `<label htmlFor>`, `id`, `required`, `aria-describedby` and `aria-invalid` onto the control. With `name` (inside `Form`) it also registers the control and shows that field's schema error; an explicit `error` wins. Required `*` in `text-error` (`aria-hidden`); hint `p.text-sm.text-muted`; error `p role="alert" text-sm text-error` |
+| `FormSubmit` | `form/` | Button variants | Button props (no `type`, `asChild`), `pendingLabel?` | Client. `Button type="submit"` of the surrounding `Form`; disabled and `aria-busy` while submitting, label swaps to `pendingLabel` |
+| `FormRootError` | `form/` | none | `className?` | Client. Form-level error (`root` or `root.submit`) as `p role="alert" text-sm text-error`; renders nothing without one |
 | `FormFieldset` | `form/` | none | `legend?`, `children` | `<fieldset>` + `<legend>` for groups (radio/checkbox sets), `gap-sm`. Use `FormField` for a single control |
 | `Header` | `header/` | none | `children` | Sticky, `z-50`, `bg-background-elevated/80 backdrop-blur-sm`, wraps `GridRowContainer border="bottom"`, `h-header` |
 | `HeaderLogo` | `header/` | none | `component`, `title?`, `href?`, `linkComponent?` | Logo `h-10`. Without `title`, give the logo image a meaningful `alt` |
@@ -272,6 +275,8 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 | `FooterCopyright` | `footer/` | none | `children` | `p.text-xs.text-muted` |
 | `DefaultLink` | `lib/link.tsx` | | `LinkComponentProps` | Plain `<a>` used when no `linkComponent` is passed. Exports `LinkComponent`, `LinkComponentProps` |
 | `cn()` | `lib/utils.ts` | | | `twMerge(clsx(...))` |
+| `useZodForm` | `lib/use-zod-form.ts` | | `schema`, `options?` (react-hook-form `useForm` options, no `resolver`) | react-hook-form `useForm` with the zod resolver. Defaults: validate on submit, re-validate on change, focus the first error. Exports `FormSchema`, `UseZodFormOptions`, `UseZodFormReturn` |
+| Validation rules | `lib/validation.ts` | | | zod field rules that take their messages: `requiredText`, `optionalText`, `emailAddress({required, invalid})`, `requiredChoice(options, message)`, `requiredCheckbox` |
 
 Pattern for link-capable components: `linkComponent` prop (pass `next/link`), defaulting to `DefaultLink`. Pattern for buttons that navigate: `<Button asChild><NextLink href=…>…</NextLink></Button>`. Pattern for images: `component: React.ComponentType<{className}>` (pass a `next/image` wrapper).
 
@@ -290,7 +295,17 @@ App-specific compositions of library components. Default export each.
 | `PortfolioSection` | same with `cards[] {tag,title,description,image?,href?}` | As CardListing; card = Tag (small, absolute `left-lg top-lg`) + CardImage (logo fallback) + CardContent + CardCtaLink ("Explore the work") |
 | `PeopleSection` | `tag`, `heading`, `paragraph`, `people[] {…, href?}` | TextSection → `Carousel3D autoplay label="Guild craftsmen"` of Cards (Avatar `size-20 text-xl` + h3 + role `p.text-sm.text-brand-primary`, bio `text-sm`, CardCtaLink "Explore profile") |
 | `ReviewsSection` | `tag`, `heading`, `paragraph`, `reviews[]`, `reviewerName`, `reviewerTitle` | TextSection → `Carousel3D autoplay slidesPerView={2} autoplaySpeed={5000} label="Client reviews"` of static Cards (quote `text-xl font-medium`, divider `border-brand-primary/20`, Avatar `size-14 text-lg`) |
-| `ContactSection` | `label`, `headline`, `text`, `submitLabel`, `subjectOptions`, `subjectPlaceholder`, `trustIndicators`, `craftsman?` | Client. `Section py="2xl" gap-y-xl lg:gap-x-xl items-start`; columns `{base:12, lg:6}` ×2: TextSection + ProfileCard + trust `<ul>` (Check icons) / Card with `form noValidate` (h3 `text-xl` "Send a Message", 4 × `FormField required`, Button lg full width). Client-side validation focuses the first invalid field; errors clear on edit; success view `role="status"` |
+| `ContactSection` | `label`, `headline`, `text`, `submitLabel`, `subjectOptions`, `subjectPlaceholder`, `trustIndicators`, `craftsman?` | Server. `Section py="2xl" gap-y-xl lg:gap-x-xl items-start`; columns `{base:12, lg:6}` ×2: TextSection + ProfileCard + trust `<ul>` (Check icons) / Card with `ContactForm` |
+
+Forms live in `apps/web/app/components/forms/<name>-form/`, one folder per form:
+
+| File | Holds |
+|---|---|
+| `<name>-form-schema.ts` | The zod schema built from the `@repo/ui` validation rules, its input/output types and the default values |
+| `send-<…>.ts` | The submit call. Throws on failure, so `Form` shows its submit error |
+| `<name>-form.tsx` | Client. `useZodForm` + `Form` + `FormField name=` + `FormRootError` + `FormSubmit`, plus any success view |
+
+`ContactForm` (`forms/contact-form/`): props `submitLabel`, `subjectOptions`, `subjectPlaceholder`. h3 `text-xl` "Send a Message", 4 × `FormField required` (name, email, subject Select, message Textarea), `FormSubmit` lg full width with "Sending…" while pending. Success view `role="status"` with "Send another message", which resets the form. `sendContactMessage` is a stub until a backend exists.
 
 Shared data types (`ButtonData`, `CraftCardData`, …) live in `apps/web/app/data/page-content.ts`.
 
@@ -378,7 +393,7 @@ Levels follow the document outline; visual size is set separately, so a level is
 | Focus | Global `:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px }` in `theme.css` applies to every focusable element. Do not add `outline-none` / `focus:ring-*`. Form fields also switch to `border-border-strong`; an interactive Card highlights its border while its link has focus |
 | Active / pressed | Button `active:translate-y-px` plus a darker active fill per variant |
 | Disabled | Button (`disabled` and `aria-disabled`) and form fields: `bg-disabled text-on-disabled`, `cursor-not-allowed` |
-| Error / invalid | `FormField error` → control `aria-invalid` → `border-error`, message `p role="alert" text-error`. Required fields show a `text-error` `*` |
+| Error / invalid | Schema error for `FormField name` (or an explicit `error`) → control `aria-invalid` → `border-error`, message `p role="alert" text-error`. Errors show after the first submit and clear as the field is corrected. Submit failures show in `FormRootError`. Required fields show a `text-error` `*` |
 | Empty / placeholder | `placeholder:text-muted`; Select shows `text-muted` while its empty option is selected |
 | Success | ContactSection submitted state (`role="status"`, CheckCircle 52px, `text-brand-primary`, ghost reset button) |
 | Reduced motion | Carousel autoplay off, background video replaced by its thumbnail, skip-link transition off |

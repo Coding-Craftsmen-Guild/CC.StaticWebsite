@@ -21,7 +21,7 @@ pnpm + Turbo monorepo. Two workspace apps, three packages:
 ~/.local/bin/mise exec -- pnpm check-types  # web: next typegen && tsc --noEmit
 ```
 
-Versions: Next 16.5, React 19.3, Tailwind 4.3, TypeScript 6.0 (held below 7: `typescript-eslint` and `eslint-config-next` support `<6.1`, and the TS 7 package ships no compiler API, which `next build`'s type check loads), ESLint 9.39 (held below 10: `eslint-config-next`'s react / jsx-a11y / import plugins do not support ESLint 10 yet).
+Versions: Next 16.5, React 19.3, Tailwind 4.3, react-hook-form 7 + zod 4 + @hookform/resolvers 7 (forms), TypeScript 6.0 (held below 7: `typescript-eslint` and `eslint-config-next` support `<6.1`, and the TS 7 package ships no compiler API, which `next build`'s type check loads), ESLint 9.39 (held below 10: `eslint-config-next`'s react / jsx-a11y / import plugins do not support ESLint 10 yet).
 
 ---
 
@@ -365,13 +365,40 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | Input | `form/` | `bg-field border-border`, `aria-invalid:border-error`; `size` sm/md/lg (`h-control-*`); `forwardRef` |
 | Textarea | `form/` | Same base as Input; `resize` none/vertical; `forwardRef` |
 | Select | `form/` | Same base as Input + ChevronDown overlay; `size` sm/md/lg; muted while the empty option is selected (CSS, no prop); `forwardRef` |
-| FormField | `form/` | Label + one control + `hint` / `error`; wires `id`, `required`, `aria-describedby`, `aria-invalid` |
+| Form | `form/` | `form` from `useZodForm`, `onSubmit(values)`; `FormProvider` + `<form noValidate>`; a throw from `onSubmit` becomes the `root.submit` error |
+| FormField | `form/` | Label + one control + `hint` / `error`; wires `id`, `required`, `aria-describedby`, `aria-invalid`; with `name` inside `Form` it registers the control and shows its schema error |
+| FormSubmit | `form/` | Submit `Button`; disabled + `aria-busy` while submitting; `pendingLabel` |
+| FormRootError | `form/` | Form-level / submit error, `role="alert"` |
 | FormFieldset | `form/` | `<fieldset>` + `<legend>` for groups |
 | Header, HeaderLogo, HeaderNav, HeaderNavItem, HeaderThemeToggle | `header/` | Sticky glass header in a `GridRowContainer border="bottom"`; HeaderNav has `actions` and a mobile menu panel below `md`; nav items open by hover, keyboard or tap; theme toggle |
 | Footer, FooterColumn, FooterLogo, FooterLinks, FooterText, FooterCopyright | `footer/` | Footer in a `GridRowContainer bgColor="background" border="top"`; FooterColumn takes a responsive `colSpan`; FooterLinks `as` heading (default h3) |
+| useZodForm | `lib/use-zod-form.ts` | `useForm` + zod resolver; validate on submit, re-validate on change, focus first error |
+| validation rules | `lib/validation.ts` | `requiredText`, `optionalText`, `emailAddress`, `requiredChoice`, `requiredCheckbox` |
 | DefaultLink | `lib/link.tsx` | Plain `<a>` fallback for every `linkComponent` prop; exports `LinkComponent`, `LinkComponentProps` |
 
 Removed: `Image` (replaced by `ImageMedia.component`), `Container` / `GridContainer` (replaced by `GridRowContainer` + `GridColumnContainer` + `Section`), the `Carousel` alias, Tag `xsmall`, Select `isEmpty`.
+
+### Forms
+
+Every form uses react-hook-form + zod through `@repo/ui`. Never hand-roll validation state, `useState` per field, or a native-validation-only form.
+
+- One folder per form in `apps/web/app/components/forms/<name>-form/`: `<name>-form-schema.ts` (zod schema from the `@repo/ui` rules + types + defaults), `send-<…>.ts` (the submit call; throw on failure), `<name>-form.tsx` (client component), `index.ts`.
+- Field messages live in the schema, written as instructions ("Enter your email address."). Add a shared rule to `packages/ui/src/lib/validation.ts` when a second form needs it.
+- Sections that contain a form stay server components; only the form file is `"use client"`.
+
+```tsx
+const form = useZodForm(createContactFormSchema(subjectOptions), { defaultValues: CONTACT_FORM_DEFAULTS });
+
+<Form form={form} onSubmit={sendContactMessage}>
+  <FormField name="email" label="Email" required>
+    <Input type="email" autoComplete="email" />
+  </FormField>
+  <FormRootError />
+  <FormSubmit pendingLabel="Sending…">Send</FormSubmit>
+</Form>
+```
+
+Inside `packages/ui`, form components read form state with `useFormState({ control })`, not `form.formState` from context: the React Compiler memoizes `<FormProvider {...form}>`, so state read through context goes stale.
 
 ### Next Components to Build (priority order)
 

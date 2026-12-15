@@ -1,0 +1,152 @@
+[
+  {
+    "antipattern": "unbalanced-heading",
+    "name": "Unbalanced heading",
+    "description": "This heading wraps with its last line far shorter than the line above, often one word alone. Set text-wrap: balance on headings so the lines come out near even, or rewrite it to fit. Keep it if the break carries weight on purpose.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "last of 2 lines is 31% as wide as the line above",
+    "advisory": true,
+    "selector": "div.relative.w-full:nth-of-type(2) > div.max-w-container.mx-auto > div.col-span-6:nth-of-type(1) > section.grid.grid-cols-12 > div.col-span-12.flex > h2"
+  },
+  {
+    "antipattern": "straggler",
+    "name": "Straggler",
+    "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "\"generation.\" alone on the last of 5 lines (16% of the measure)",
+    "advisory": true,
+    "selector": "div.relative.w-full:nth-of-type(2) > div.max-w-container.mx-auto > div.col-span-6:nth-of-type(1) > section.grid.grid-cols-12 > div.col-span-12.flex > div.flex.flex-col > p:nth-of-type(1)"
+  },
+  {
+    "antipattern": "straggler",
+    "name": "Straggler",
+    "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "\"identity.\" alone on the last of 4 lines (12% of the measure)",
+    "advisory": true,
+    "selector": "div.relative.w-full:nth-of-type(2) > div.max-w-container.mx-auto > div.col-span-6:nth-of-type(1) > section.grid.grid-cols-12 > div.col-span-12.flex > div.flex.flex-col > p:nth-of-type(3)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "~95 chars on 2 of 3 rendered lines (aim for <80)",
+    "selector": "div.relative.w-full:nth-of-type(3) > div.max-w-container.mx-auto > div.col-span-8.col-start-3 > section.grid.grid-cols-12 > div.col-span-12.flex > div.flex.flex-col > p:nth-of-type(1)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "~96 chars on 2 of 2 rendered lines (aim for <80)",
+    "selector": "div.relative.w-full:nth-of-type(3) > div.max-w-container.mx-auto > div.col-span-8.col-start-3 > section.grid.grid-cols-12 > div.col-span-12.flex > div.flex.flex-col > p:nth-of-type(4)"
+  },
+  {
+    "antipattern": "straggler",
+    "name": "Straggler",
+    "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "\"standards.\" alone on the last of 4 lines (15% of the measure)",
+    "advisory": true,
+    "selector": "div.relative.w-full:nth-of-type(4) > div.max-w-container.mx-auto > div.col-span-6.order-2 > section.grid.grid-cols-12 > div.col-span-12.flex > div.flex.flex-col > p:nth-of-type(1)"
+  },
+  {
+    "antipattern": "straggler",
+    "name": "Straggler",
+    "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "\"seriously.\" alone on the last of 5 lines (13% of the measure)",
+    "advisory": true,
+    "selector": "div.relative.w-full:nth-of-type(4) > div.max-w-container.mx-auto > div.col-span-6.order-2 > section.grid.grid-cols-12 > div.col-span-12.flex > div.flex.flex-col > p:nth-of-type(4)"
+  },
+  {
+    "antipattern": "straggler",
+    "name": "Straggler",
+    "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "\"differently.\" alone on the last of 2 lines (11% of the measure)",
+    "advisory": true,
+    "selector": "div.relative.w-full:nth-of-type(5) > div.max-w-container.mx-auto > div.col-span-8.col-start-3 > section.grid.grid-cols-12 > div.col-span-12.flex > div.flex.flex-col > p:nth-of-type(3)"
+  },
+  {
+    "antipattern": "line-length",
+    "name": "Line length too long",
+    "description": "Text lines wider than ~80 characters are hard to read. The eye loses its place tracking back to the start of the next line, so it is measured on the lines that rendered and charged when more than one of them runs long. Add a max-width (65ch to 75ch) to text containers.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "~98 chars on 2 of 3 rendered lines (aim for <80)",
+    "selector": "div.relative.w-full:nth-of-type(5) > div.max-w-container.mx-auto > div.col-span-8.col-start-3 > section.grid.grid-cols-12 > div.col-span-12.flex > div.flex.flex-col > p:nth-of-type(4)"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "3.6:1 (need 4.5:1) — text #6e6a88 on #150f2e",
+    "selector": "p.text-xs.text-foreground-light\\/50"
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "Primary font: inter (85% of text)",
+    "selector": "body"
+  },
+  {
+    "antipattern": "em-dash-overuse",
+    "name": "Em-dash overuse",
+    "description": "Em-dash saturation in body copy is an AI cadence tell. Advisory only: humans use em-dashes legitimately, so this fires only on saturation — at least 8 em-dashes (— or --) at a density near one per 500 characters of body text — never on a long article that uses a few. Prefer commas, colons, periods, or parentheses.",
+    "severity": "advisory",
+    "category": "slop",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "20 em-dashes in body text",
+    "advisory": true,
+    "selector": "body"
+  },
+  {
+    "antipattern": "skipped-heading",
+    "name": "Skipped heading level",
+    "description": "Heading levels should not skip (e.g. h1 then h3 with no h2). Screen readers use heading hierarchy for navigation. Skipping levels breaks the document outline.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:3100/guild",
+    "line": 0,
+    "snippet": "<h2> \"Talk to a Craftsman.\" followed by <h5> \"Guild Intake\" (missing h3)",
+    "selector": "body"
+  }
+]

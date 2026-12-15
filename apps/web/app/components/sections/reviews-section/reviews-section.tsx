@@ -1,7 +1,6 @@
 import {
   Avatar,
   Card,
-  CardCtaLink,
   Carousel3D,
   GridColumnContainer,
   Section,
@@ -27,12 +26,12 @@ const ReviewsSection: React.FC<ReviewsSectionProps> = ({
   reviewerTitle,
 }) => {
   return (
-    <Section py="2xl" className="gap-md">
+    <Section py="2xl" className="gap-y-md">
       <GridColumnContainer colSpan={12}>
         <TextSection py="none" tag={tag} heading={heading} paragraph={paragraph} />
       </GridColumnContainer>
       <GridColumnContainer colSpan={12}>
-        <Carousel3D autoplay slidesPerView={2} autoplaySpeed={5000}>
+        <Carousel3D autoplay slidesPerView={2} autoplaySpeed={5000} label="Client reviews">
           {reviews.map((review) => (
             <Card key={review.reviewerName}>
               <div className="flex-1 flex flex-col justify-center items-center gap-md">
@@ -52,16 +51,15 @@ const ReviewsSection: React.FC<ReviewsSectionProps> = ({
               </div>
               <div className="flex flex-row gap-md items-center pt-md border-t border-brand-primary/20">
                 <div className="shrink-0">
-                  <Avatar name={reviewerName} className="w-14 h-14 text-lg" />
+                  <Avatar name={reviewerName} className="size-14 text-lg" />
                 </div>
                 <div className="flex flex-col">
                   <span className="font-semibold text-foreground">
                     {reviewerName}
                   </span>
-                  <label className="text-brand-primary">{reviewerTitle}</label>
+                  <p className="text-brand-primary text-sm">{reviewerTitle}</p>
                 </div>
               </div>
-              <CardCtaLink label="Explore review" />
             </Card>
           ))}
         </Carousel3D>

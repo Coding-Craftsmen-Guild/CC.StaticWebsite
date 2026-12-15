@@ -25,6 +25,7 @@ export type CraftCardData = {
   icon: LucideIcon;
   title: string;
   description: string;
+  href?: string;
 };
 
 export type PortfolioCardData = {
@@ -32,12 +33,14 @@ export type PortfolioCardData = {
   title: string;
   description: string;
   image?: string; // optional URL — falls back to CardImage placeholder
+  href?: string;
 };
 
 export type PersonData = {
   name: string;
   role: string;
   bio: string;
+  href?: string;
 };
 
 export type ReviewData = {
@@ -56,6 +59,7 @@ export const heroContent = {
   buttons: [{
     label: "Explore our Crafts",
     color: "secondary" as ButtonColor,
+    href: "/crafts",
   } satisfies ButtonData,
   {
     label: "Watch video",
@@ -73,6 +77,7 @@ export const historyContent = {
     "Since ancient times, craftsmen have been revered for their dedication to quality, attention to detail, and mastery of their trade. They create with purpose, infusing their work with passion and skill. In a world of mass production, the craftsman stands as a beacon of individuality and excellence, reminding us of the value of true artistry and the human touch in everything we create.",
   button: {
     label: "Learn more about us",
+    href: "/guild",
   } satisfies ButtonData,
   image: "/imagery/watchmaking.webp",
 };
@@ -88,35 +93,41 @@ export const craftsContent = {
     {
       icon: CodeIcon,
       title: "Software Craft",
+      href: "/crafts/software",
       description: "Engineering complex systems with precision and depth.",
     },
     {
       icon: CloudIcon,
       title: "Cloud Craft",
+      href: "/crafts/cloud",
       description:
         "Architecting scalable, resilient infrastructure across modern cloud platforms.",
     },
     {
       icon: BrainCircuit,
       title: "Intelligence Craft",
+      href: "/crafts/intelligence",
       description:
         "Applying AI and data intelligence to solve real-world business problems.",
     },
     {
       icon: SmartphoneIcon,
       title: "Native Craft",
+      href: "/crafts/native",
       description:
         "Building high-performance native applications for mobile and desktop platforms.",
     },
     {
       icon: SparklesIcon,
       title: "Experience Craft",
+      href: "/crafts/experience",
       description:
         "Crafting intuitive, beautiful interfaces that delight and engage users.",
     },
     {
       icon: RocketIcon,
       title: "Delivery Craft",
+      href: "/crafts/delivery",
       description:
         "Streamlining pipelines and processes to ship quality products with confidence.",
     },
@@ -124,6 +135,7 @@ export const craftsContent = {
   button: {
     label: "Explore All Crafts",
     icon: ChevronRight,
+    href: "/crafts",
   } satisfies ButtonData,
   bgImage: "/imagery/swordsmith.webp",
 };
@@ -140,36 +152,42 @@ export const portfolioContent = {
     {
       tag: "Cloud Craft",
       title: "Platform Architecture Overhaul",
+      href: "/portfolio/platform-architecture-overhaul",
       description:
         "A complete redesign and implementation of a scalable microservices architecture for a high-traffic e-commerce platform, improving performance by 40% and enabling seamless feature rollouts.",
     },
     {
       tag: "Intelligence Craft",
       title: "AI-Powered Supply Chain Optimization",
+      href: "/portfolio/ai-powered-supply-chain-optimization",
       description:
         "Intelligent automation system leveraging machine learning to optimize supply chain logistics, resulting in a 25% reduction in delivery times and a 15% decrease in operational costs.",
     },
     {
       tag: "Software Craft",
       title: "Multitenant SaaS Platform",
+      href: "/portfolio/multitenant-saas-platform",
       description:
         "Multitenant SaaS application built with a modular architecture, enabling rapid feature development and deployment while maintaining high code quality and scalability.",
     },
     {
       tag: "Native Craft",
       title: "Native Craft",
+      href: "/portfolio/native-craft",
       description:
         "Building high-performance native applications for mobile and desktop platforms.",
     },
     {
       tag: "Experience Craft",
       title: "Komarov Experience Redesign",
+      href: "/portfolio/komarov-experience-redesign",
       description:
         "A comprehensive UX/UI redesign for a leading fintech app, resulting in a 30% increase in user engagement and a 20% boost in customer satisfaction scores.",
     },
     {
       tag: "Delivery Craft",
       title: "From idea to MVP in 3 months",
+      href: "/portfolio/from-idea-to-mvp-in-3-months",
       description:
         "Rapid development and deployment of a minimum viable product (MVP) for a startup, utilizing agile methodologies and CI/CD pipelines to go from concept to market-ready in just three months.",
     },
@@ -177,6 +195,7 @@ export const portfolioContent = {
   button: {
     label: "Explore All Works",
     icon: ChevronRight,
+    href: "/portfolio",
   } satisfies ButtonData,
 };
 
@@ -191,36 +210,43 @@ export const networkContent = {
   people: [
     {
       name: "Alex Rivers",
+      href: "/members/alex-rivers",
       role: "Full-stack engineer",
       bio: "Full-stack engineer passionate about clean code, scalable systems, and mentoring. Alex architects robust apps, leads workshops, and champions best practices. He's known for thoughtful collaboration, problem-solving, and delivering future-proof solutions.",
     },
     {
       name: "Morgan Lee",
+      href: "/members/morgan-lee",
       role: "Cloud Architect",
       bio: "Cloud architect specializing in resilient, secure infrastructure and DevOps. Morgan leads migrations, empowers teams, and demystifies cloud tech. Her holistic approach ensures scalable, cost-effective, and innovative solutions for every organization.",
     },
     {
       name: "Jamie Fox",
+      href: "/members/jamie-fox",
       role: "Software Engineer",
       bio: "Polyglot developer and agile mentor focused on developer experience and team growth. Jamie builds modular codebases, drives agile adoption, and bridges technical and business needs. He's a trusted advisor and open-source contributor.",
     },
     {
       name: "Taylor Kim",
+      href: "/members/taylor-kim",
       role: "Cloud Architect",
       bio: "DevOps and automation expert, Taylor champions CI/CD and cloud-native delivery. He builds scalable, self-healing infrastructure, optimizes pipelines, and fosters collaboration. Taylor's hands-on leadership accelerates modern software delivery.",
     },
     {
       name: "Samira Patel",
+      href: "/members/samira-patel",
       role: "Experience Designer",
       bio: "UX/UI designer blending creativity and usability. Samira crafts intuitive interfaces, elevates user journeys, and brings digital products to life with a focus on accessibility and delight.",
     },
     {
       name: "Chris Novak",
+      href: "/members/chris-novak",
       role: "Delivery Lead",
       bio: "Project delivery lead ensuring smooth launches and agile execution. Chris streamlines processes, coordinates teams, and drives projects from concept to completion with precision.",
     },
     {
       name: "Lena Zhou",
+      href: "/members/lena-zhou",
       role: "Native Developer",
       bio: "Mobile and desktop app specialist. Lena builds high-performance native experiences, optimizes for speed and reliability, and adapts solutions for every platform.",
     },

@@ -34,6 +34,7 @@ const HeaderThemeToggle: React.FC<HeaderThemeToggleProps> = ({ className }) => {
 
   return (
     <button
+      type="button"
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={cn(
@@ -41,7 +42,7 @@ const HeaderThemeToggle: React.FC<HeaderThemeToggleProps> = ({ className }) => {
         className
       )}
     >
-      {isDark ? <Sun size={18} /> : <Moon size={18} />}
+      {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
     </button>
   );
 };

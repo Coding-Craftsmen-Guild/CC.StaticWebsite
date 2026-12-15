@@ -1,3 +1,4 @@
+import NextLink from "next/link";
 import { Button, ButtonsContainer, GridColumnContainer, Section, Tag } from "@repo/ui";
 import type { ButtonData } from "../../../data/page-content";
 import type { LucideIcon } from "lucide-react";
@@ -30,24 +31,34 @@ const HeroBannerSection: React.FC<HeroBannerProps> = ({
             </React.Fragment>
           ))}
         </h1>
-        <p>{paragraph}</p>
+        <p className="max-w-measure">{paragraph}</p>
         <ButtonsContainer>
           {buttons?.map((button, index) => {
             const ButtonIcon = button.icon as LucideIcon | undefined;
-            return (
-              <Button key={index} color={button.color} variant={button.variant}>
-                {ButtonIcon && <ButtonIcon className="w-4 h-4" />}
+            const content = (
+              <>
+                {ButtonIcon && <ButtonIcon className="size-4" aria-hidden="true" />}
                 {button.label}
+              </>
+            );
+            return button.href ? (
+              <Button key={index} asChild color={button.color} variant={button.variant}>
+                <NextLink href={button.href}>{content}</NextLink>
+              </Button>
+            ) : (
+              <Button key={index} color={button.color} variant={button.variant}>
+                {content}
               </Button>
             );
           })}
         </ButtonsContainer>
       </GridColumnContainer>
-      <div className="absolute bottom-9 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5">
-        <div className="w-px h-10 bg-linear-to-b from-brand-primary/80 to-transparent" />
-        <span className="font-sans text-[10px] text-foreground-light tracking-[0.12em]">
-          SCROLL
-        </span>
+      <div
+        aria-hidden="true"
+        className="absolute bottom-lg left-1/2 -translate-x-1/2 flex flex-col items-center gap-xs"
+      >
+        <div className="w-px h-lg bg-linear-to-b from-brand-primary/80 to-transparent" />
+        <span className="text-2xs text-foreground-light tracking-widest">SCROLL</span>
       </div>
     </Section>
   );

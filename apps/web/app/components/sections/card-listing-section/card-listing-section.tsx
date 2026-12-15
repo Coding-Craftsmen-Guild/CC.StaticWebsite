@@ -1,3 +1,4 @@
+import NextLink from "next/link";
 import {
   Button,
   ButtonsContainer,
@@ -27,34 +28,52 @@ const CardListingSection: React.FC<CardListingSectionProps> = ({
   button,
 }) => {
   const ButtonIcon = button.icon;
+  const buttonContent = (
+    <>
+      {button.label}
+      {ButtonIcon && <ButtonIcon size={15} aria-hidden="true" />}
+    </>
+  );
 
   return (
-    <Section py="2xl" className="gap-md">
+    <Section py="2xl" className="gap-y-md">
       <GridColumnContainer colSpan={12}>
         <TextSection py="none" tag={tag} heading={heading} paragraph={paragraph} />
       </GridColumnContainer>
       <GridColumnContainer colSpan={12}>
-        <div className="grid grid-cols-12 gap-md">
+        <ul className="grid grid-cols-12 gap-md list-none">
           {cards.map((card) => {
             const Icon = card.icon;
             return (
-              <Card key={card.title} className="col-span-4">
-                <CardIcon>
-                  <Icon size={20} />
-                </CardIcon>
-                <CardContent title={card.title} description={card.description} />
-                <CardCtaLink />
-              </Card>
+              <li key={card.title} className="col-span-12 md:col-span-6 lg:col-span-4 flex">
+                <Card interactive={Boolean(card.href)} className="w-full">
+                  <CardIcon>
+                    <Icon size={20} aria-hidden="true" />
+                  </CardIcon>
+                  <CardContent title={card.title} description={card.description} />
+                  <CardCtaLink
+                    label="Explore craft"
+                    href={card.href}
+                    context={card.title}
+                    linkComponent={NextLink}
+                  />
+                </Card>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </GridColumnContainer>
       <GridColumnContainer colSpan={12}>
         <ButtonsContainer>
-          <Button color={button.color} variant={button.variant}>
-            {button.label}
-            {ButtonIcon && <ButtonIcon size={15} />}
-          </Button>
+          {button.href ? (
+            <Button asChild color={button.color} variant={button.variant}>
+              <NextLink href={button.href}>{buttonContent}</NextLink>
+            </Button>
+          ) : (
+            <Button color={button.color} variant={button.variant}>
+              {buttonContent}
+            </Button>
+          )}
         </ButtonsContainer>
       </GridColumnContainer>
     </Section>

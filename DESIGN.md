@@ -10,7 +10,7 @@ The intent docs live in `guidelines/`; where they and this file disagree, this f
 | Tokens (`@theme`) and theme overrides | `apps/web/styles/theme.css` |
 | Element typography (h1–h5, p, span, label, button, inputs) | `apps/web/styles/typography.css` |
 | Tailwind entry, `@source` globs | `apps/web/styles/globals.css` |
-| Fonts, `data-theme` on `<html>` | `apps/web/app/layout.tsx` |
+| Fonts, `data-theme` on `<html>`, skip link, `viewport.themeColor` | `apps/web/app/layout.tsx` |
 | Component library (`@repo/ui`) | `packages/ui/src/` (barrel: `index.ts`) |
 | App-level section components | `apps/web/app/components/sections/` |
 
@@ -20,7 +20,7 @@ The intent docs live in `guidelines/`; where they and this file disagree, this f
 2. **Guild content page**: `apps/web/app/guild/page.tsx` (same pattern: `guild/philosophy/page.tsx`, `guild/how-it-works/page.tsx`)
 
 Stack: Next.js 16.5 (App Router), React 19.3, Tailwind CSS **4.3.5** via `@tailwindcss/postcss`, no `tailwind.config`.
-`@import "tailwindcss"` is kept, so Tailwind's default palette, numeric spacing scale, shadows and breakpoints are also available. The project tokens below are what the templates use.
+`@import "tailwindcss"` is kept, so Tailwind's default palette, numeric spacing scale and breakpoints are also available. The project tokens below are what the templates use.
 
 ---
 
@@ -28,21 +28,23 @@ Stack: Next.js 16.5 (App Router), React 19.3, Tailwind CSS **4.3.5** via `@tailw
 
 | Theme | How it is applied | Where |
 |---|---|---|
-| **Light** (default) | Values in the `@theme {}` block; active when `data-theme` is anything other than `dark` | `theme.css` |
-| **Dark** | `[data-theme="dark"]` on `<html>` overrides color variables only | `theme.css` |
-| **Media zone** (forced dark) | `[data-has-background]` re-declares the dark palette on any `GridRowContainer` that has a `media` prop, in **both** themes | `theme.css`, `grid-row-container.tsx` |
+| **Light** (default) | Values in the `@theme {}` block; active when `data-theme` is anything other than `dark`. `:root { color-scheme: light }` | `theme.css` |
+| **Dark** | `[data-theme="dark"]` on `<html>` overrides color variables only, and sets `color-scheme: dark` | `theme.css` |
+| **Media zone** (forced dark) | `[data-has-background]` shares the dark block (including `color-scheme: dark`) on any `GridRowContainer` that has a `media` prop, in **both** themes | `theme.css`, `grid-row-container.tsx` |
 
-- Initial value: `layout.tsx` renders `<html data-theme="white">`. `white` is not a defined theme, so the page falls through to light.
-- Switching: `HeaderThemeToggle` (`packages/ui/src/components/header/header-theme-toggle.tsx`) sets `data-theme` to `light` / `dark` on `document.documentElement`. Not persisted; no `prefers-color-scheme` handling.
-- Only **color** tokens change per theme. Spacing, radius, type and layout are shared.
+- Initial value: `layout.tsx` renders `<html data-theme="light">`. `viewport.themeColor` is `#f0edf8` for `prefers-color-scheme: light` and `#150F2E` for dark (browser chrome only).
+- Switching: `HeaderThemeToggle` (`packages/ui/src/components/header/header-theme-toggle.tsx`) sets `data-theme` to `light` / `dark` on `document.documentElement`. Not persisted; the page itself does not follow `prefers-color-scheme`.
+- Only **color** tokens change per theme. Spacing, radius, type, shadows and layout are shared.
 - Brand roles **swap** between themes: purple is `brand-primary` in light, gold is `brand-primary` in dark.
 
 ### Media-zone image treatment (`.background-filter`, `theme.css`)
 
 | Theme | Filter on media | Overlay |
 |---|---|---|
-| Light | `brightness(0.8)` | `::after` gradient, black 40% → 80% (top → bottom) |
+| Light | `brightness(0.7)` | `::after` gradient, `media-scrim` (40%) → `media-scrim-strong` (100%), top → bottom |
 | Dark | `grayscale(1) opacity(0.3)` | same `::after` gradient |
+
+Video backgrounds (`BackgroundVideo`) play muted, looped and inline. Under `prefers-reduced-motion: reduce` they show the thumbnail instead (or a paused first frame when there is none).
 
 ---
 
@@ -52,34 +54,59 @@ Stack: Next.js 16.5 (App Router), React 19.3, Tailwind CSS **4.3.5** via `@tailw
 
 Use as `bg-*`, `text-*`, `border-*`, with optional opacity `/NN`.
 
+**Surfaces and text**
+
 | Token | Role | Light | Dark (and media zones) |
 |---|---|---|---|
 | `background` | page surface | `#f0edf8` | `#150F2E` |
-| `background-elevated` | raised surface (alternate sections, header) | `#ffffff` | `#1E1640` |
+| `background-elevated` | alternate sections, header | `#ffffff` | `#1E1640` |
+| `surface-raised` | cards, menus, mobile nav panel | `#ffffff` | `#241b4a` |
 | `foreground` | headings, strong text, input text | `#0D0A1A` | `#FFFFFF` |
-| `foreground-light` | body text, labels, muted | `#44414e` | `#c7c4e1` |
-| `brand-primary` | accents, borders, links, icons | `#4A2D9C` (purple) | `#e8b527` (gold) |
+| `foreground-light` | body text, labels | `#44414e` | `#c7c4e1` |
+| `muted` | hints, placeholders, copyright, separators (AA on every surface) | `#615d70` | `#a29fc0` |
+
+**Brand**
+
+| Token | Role | Light | Dark |
+|---|---|---|---|
+| `brand-primary` | accents, links, icons | `#4A2D9C` (purple) | `#e8b527` (gold) |
 | `brand-primary-light` | hover of primary | `#6B47C4` | `#E0C068` |
 | `brand-secondary` | secondary button fill | `#e8b527` (gold) | `#4A2D9C` (purple) |
 | `brand-secondary-light` | hover of secondary | `#E0C068` | `#6B47C4` |
-| `main` | not themed; used only in `CardImage` placeholder gradient (`to-main`) | `#4A2D9C` | `#4A2D9C` |
-| `side` | not themed; not referenced in components | `#e8b527` | `#e8b527` |
+| `on-brand-primary` | text on a `brand-primary` fill | `#FFF` | `#150F2E` |
+| `on-brand-secondary` | text on a `brand-secondary` fill | `#0D0A1A` | `#FFF` |
+
+**Controls and states**
+
+| Token | Role | Light | Dark |
+|---|---|---|---|
+| `border` | control and interactive-card borders (3:1 non-text contrast) | `#837d9a` | `#7a6eb0` |
+| `border-strong` | hover / focus border | `#4A2D9C` | `#e8b527` |
+| `focus` | global `:focus-visible` outline | `#4A2D9C` | `#e8b527` |
+| `field` | input / select / textarea fill | `#f7f5fc` | `#2a2450` |
+| `error` | invalid border, error text, required `*` | `#b42318` | `#f97066` |
+| `success` | success state | `#067647` | `#47cd89` |
+| `disabled` | disabled fill | `#e4e1ee` | `#2a2348` |
+| `on-disabled` | disabled text | `#6f6a80` | `#8f8aad` |
+
+**Media** (not themed): `media-scrim` `rgb(0 0 0 / .6)`, `media-scrim-strong` `rgb(0 0 0 / .85)`. Used only by `.background-filter::after`.
+
+The legacy `main` and `side` tokens were removed.
 
 **Opacity conventions in use**
 
 | Use | Classes |
 |---|---|
-| Component border | `border-brand-primary/30` |
-| Component border, hover | `hover:border-brand-primary/80` (Card) |
+| Decorative border (Tag, CardIcon, Avatar, static Card) | `border-brand-primary/30` |
+| Interactive border | `border-border`, hover/focus `border-border-strong` |
 | Section divider (`border="top"/"bottom"`) | `border-brand-primary/50` |
 | Inner divider | `border-brand-primary/20` (Reviews card) |
 | Tinted fill (icon, tag, avatar, outlined button) | `bg-brand-primary/10` |
 | Faint fill (ghost button) | `bg-*/5`, hover `/15` |
 | Hover wash (nav items, toggle) | `hover:bg-brand-primary/10` |
-| Glass surfaces | `bg-background/80` (Card), `bg-background/90` (nav dropdown), `bg-background-elevated/80` (Header); all with `backdrop-blur-sm` |
-| Muted text | `text-foreground-light/70` (dropdown description), `/60` (placeholder), `/50` (copyright, breadcrumb separator) |
+| Glass surfaces | `bg-surface-raised/80` (Card), `bg-background-elevated/80` (Header); with `backdrop-blur-sm` |
 
-**Non-token colors currently in code** (documented, not endorsed): `text-white` (Button filled primary/secondary), `bg-gray-500/20` (Input, Select, Textarea), black gradient in `.background-filter`.
+No Tailwind palette colors (`white`, `gray-*`) are used in components.
 
 ### 2.2 Typography
 
@@ -96,6 +123,7 @@ Size scale (overrides Tailwind defaults):
 
 | Token | Size / line-height |
 |---|---|
+| `text-2xs` | 11 / 14 (Tag small, scroll cue) |
 | `text-xs` | 12 / 16 |
 | `text-sm` | 14 / 20 |
 | `text-base` | 16 / 24 |
@@ -112,26 +140,27 @@ Element defaults (`typography.css`, `@layer base`):
 
 | Element | Mobile | ≥ md (768px) | Weight | Color | Extra |
 |---|---|---|---|---|---|
-| `h1` | 4xl (40) | 6xl (72) | bold | foreground | serif |
-| `h2` | 2xl (28) | 5xl (48) | semibold | foreground | serif |
-| `h3` | xl (22) | 3xl (32) | medium | foreground | serif |
-| `h4` | xl (22) | xl | medium | foreground | serif |
-| `h5` | lg (18) | lg | medium | foreground | serif |
-| `p` | lg (18) | lg | normal | foreground-light | |
+| `h1` | 4xl (40) | 6xl (72) | bold | foreground | serif, `text-wrap: balance` |
+| `h2` | 2xl (28) | 5xl (48) | semibold | foreground | serif, balance |
+| `h3` | xl (22) | 3xl (32) | medium | foreground | serif, balance |
+| `h4` | xl (22) | xl | medium | foreground | serif, balance |
+| `h5` | lg (18) | lg | medium | foreground | serif, balance |
+| `p` | lg (18) | lg | normal | foreground-light | `text-wrap: pretty` |
 | `body` | base (16) | base | normal | foreground-light | |
 | `span` | sm (14) | sm | normal | foreground-light | |
 | `label` | sm (14) | sm | normal | foreground-light | `letter-spacing: 0.4px` |
 | `button` | base (16) | base | semibold | foreground | `letter-spacing: 0.2px` |
 | `input, textarea, select` | base (16) | base | normal | foreground | |
 
-Note: paragraphs are 18px by default; body copy inside cards is reduced to `text-sm`.
+Notes: paragraphs are 18px by default; body copy inside cards is `text-sm`. Card titles are `h3` set to `text-xl` (see §4.5). Long-form paragraphs use `max-w-measure`.
 
 ### 2.3 Spacing
 
-Named tokens (use as `p-*`, `m-*`, `gap-*`, `top-*`, etc.):
+Named tokens (use as `p-*`, `m-*`, `gap-*`, `top-*`, `translate-*`, etc.):
 
 | Token | Value |
 |---|---|
+| `2xs` | 4px |
 | `xs` | 8px |
 | `sm` | 16px |
 | `md` | 24px |
@@ -141,7 +170,17 @@ Named tokens (use as `p-*`, `m-*`, `gap-*`, `top-*`, etc.):
 | `3xl` | 128px |
 | `header` | 64px (`h-header`, `pt-header`, `-mt-header`) |
 
-Tailwind's numeric scale (4px base) also appears for small fixed sizes: `py-1`, `gap-1.5`, `w-1 h-1` / `w-1.5 h-1.5` (tag dots), `h-8` / `h-10` (logos), `w-14 h-14` / `w-20 h-20` (avatars), `h-16 w-16`, `h-48` (card image), `bottom-9`, `w-px`.
+Control heights (use as `h-control-*` / `min-h-control-*`):
+
+| Token | Value | Used by |
+|---|---|---|
+| `control-xs` | 28px | Button xs |
+| `control-sm` | 36px | Button sm, Input/Select sm |
+| `control-md` | 44px | Button md, Input/Select md (minimum touch target) |
+| `control-lg` | 52px | Button lg, Input/Select lg |
+| `control-xl` | 60px | Button xl |
+
+Tailwind's numeric scale (4px base) still appears for small fixed sizes: `size-1` / `size-1.5` (tag dots), `h-8` / `h-10` (logos), `size-14` / `size-20` (avatars), `h-48` (card image), `w-px`.
 
 ### 2.4 Radius
 
@@ -149,34 +188,43 @@ Tailwind's numeric scale (4px base) also appears for small fixed sizes: `py-1`, 
 |---|---|---|
 | `rounded-none` | 0 | |
 | `rounded-sm` | 4px | Button xs, dropdown items |
-| `rounded-md` | 8px | Buttons sm/md, inputs, CardIcon, CardImage, nav items |
+| `rounded-md` | 8px | Buttons sm/md, inputs, CardIcon, CardImage, nav items, skip link |
 | `rounded-lg` | 12px | Card, Buttons lg/xl, section images |
 | `rounded-full` | 999px | Tag, Avatar |
 
 ### 2.5 Shadows and elevation
 
-- **No shadow tokens are defined, and no component uses `shadow-*`.** Swiper slide shadows are disabled.
-- Elevation is expressed by: surface color (`background` vs `background-elevated`), 1px `brand-primary` borders at /30–/50, and glass (`/80`–`/90` fill + `backdrop-blur-sm`).
+| Token | Value | Used by |
+|---|---|---|
+| `shadow-raised` | `0 1px 2px rgb(13 10 26/.06), 0 4px 12px rgb(13 10 26/.08)` | Card |
+| `shadow-overlay` | `0 8px 24px rgb(13 10 26/.16), 0 2px 6px rgb(13 10 26/.08)` | nav dropdown, mobile nav panel, skip link |
+
+Elevation also comes from surface color (`background` → `background-elevated` → `surface-raised`), 1px borders and glass (`/80` fill + `backdrop-blur-sm`). Swiper slide shadows are disabled. Do not use Tailwind's default `shadow-*` scale.
 
 ### 2.6 Layout tokens
 
 | Token | Value |
 |---|---|
-| `max-w-container` | 1280px |
+| `max-w-container` | 1280px, page content |
+| `max-w-measure` | 60ch, long-form paragraphs (~75–80 characters of Inter) |
+| `min-w-menu` | 180px, nav dropdown |
 | `h-header` | 64px |
 
 ### 2.7 Breakpoints
 
 No custom breakpoints; Tailwind defaults apply: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536.
-In use: `md` (heading sizes, container padding, footer columns), `sm` (footer columns), `lg` (contact section columns).
+In use: `sm` (footer columns), `md` (heading sizes, container padding, header nav, card grids, text/image rows, carousel), `lg` (card grids, banner and contact columns, carousel).
 
 ### 2.8 Motion
 
-`transition-all duration-200` (Button, Card), `transition-colors` (links, nav, inputs, toggle), `transition-opacity` (nav chevron). Carousel autoplay 3000ms default (Reviews: 5000ms).
+- `transition-colors duration-200` (Button, interactive Card, CardCtaLink, links, nav, inputs, toggle); `transition-transform` (skip link, nav chevron).
+- Button press: `active:translate-y-px`.
+- `Carousel3D` autoplay is **off by default**. When a consumer turns it on (People 3000ms, Reviews 5000ms), a Pause/Play button is shown, hovering or focusing the carousel pauses it, and `prefers-reduced-motion` turns it off.
+- Reduced motion: `usePrefersReducedMotion()` (`packages/ui/src/lib/use-reduced-motion.ts`) drives the carousel and background video; the skip link uses `motion-reduce:transition-none`.
 
 ### 2.9 Icons
 
-`lucide-react`. Sizes in use: 14 (nav chevron), 15 (CTA arrow, button icons), 16 (select chevron, `w-4 h-4`), 18 (theme toggle), 20 (card icons), 52 (success state).
+`lucide-react`, always `aria-hidden="true"`. Sizes in use: 14 (nav chevron), 15 (CTA arrow), 16 (select chevron, carousel pause, contact checklist, button icons `size-4`), 18 (theme toggle), 20 (card icons, menu button), 52 (success state).
 
 ---
 
@@ -188,42 +236,44 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 
 | Component | Folder | Variants (CVA) | Key props | Notes |
 |---|---|---|---|---|
-| `Button` | `button/` | `variant`: filled · outlined · ghost; `color`: primary · secondary · neutral; `size`: xs · sm · md · lg · xl. Defaults: outlined / primary / md | all `<button>` attrs (`color` omitted), `type` defaults to `button`; `forwardRef` | Client. Focus ring `ring-2 ring-brand-primary/50`; `disabled:opacity-50`. Min heights 28/36/44/52/60px (arbitrary). Exports `ButtonVariant`, `ButtonSize`, `ButtonColor` |
+| `Button` | `button/` | `variant`: filled · outlined · ghost; `color`: primary · secondary · neutral; `size`: xs · sm · md · lg · xl; `glass`: bool. Defaults: outlined / primary / md / false | all `<button>` attrs (`color` omitted), `type` defaults to `button`, `asChild?`; `forwardRef` | Client. `asChild` clones its single child (e.g. `next/link`) with the button classes, so links are never nested in buttons. Filled text uses `on-brand-*`. Ghost secondary uses `text-foreground` (gold text fails contrast on light). Sizes use `min-h-control-*`. Disabled / `aria-disabled`: `bg-disabled text-on-disabled`. Exports `ButtonVariant`, `ButtonSize`, `ButtonColor` |
 | `ButtonsContainer` | `buttons-container/` | `layout`: horizontal · vertical (default horizontal) | div attrs | `flex gap-sm` |
-| `Card` | `card/` | `variant`: vertical · horizontal (default vertical) | `children` | Glass: `bg-background/80 backdrop-blur-sm border-brand-primary/30 rounded-lg p-md gap-md`; hover lightens + border /80 |
+| `Card` | `card/` | `variant`: vertical · horizontal (default vertical); `interactive`: bool (default false) | div attrs | `relative rounded-lg p-md gap-md bg-surface-raised/80 backdrop-blur-sm shadow-raised border`. Static: `border-brand-primary/30`. Interactive: `border-border`, hover `border-border-strong` + solid fill, and the same border when a link inside has focus |
 | `CardIcon` | `card/` | none | `children` (icon) | `p-sm rounded-md bg-brand-primary/10 border-brand-primary/30 text-brand-primary` |
-| `CardImage` | `card/` | none | `src?`, `alt?` | `h-48 rounded-md`; plain `<img>`; no `src` → gradient `from-background to-main` + `/imagery/logo.webp` |
-| `CardContent` | `card/` | none | `title?`, `description?` | `h4` + `p.text-sm`, `gap-xs` |
-| `CardCtaLink` | `card/` | none | `label?` (default "Explore"), `href?` (accepted, unused) | Renders a `<span>`, not a link. `text-sm text-brand-primary` + arrow |
-| `Tag` | `tag/` | `variant`: default · small · xsmall | `label` | Pill, uppercase, `tracking-wider`, tinted primary. Leading dot on default/small. small/xsmall use arbitrary sizes (10px / 8px text) |
-| `Avatar` | `avatar/` | none | `src?`, `alt?`, `name?` | Circle, initials fallback; size set by consumer (`w-14 h-14`, `w-20 h-20`) |
-| `ProfileCard` | `profile-card/` | none | `name`, `role`, `bio?` | Card(horizontal-ish, `p-sm`) + Avatar `w-14` + h5 + label + truncated bio |
-| `Breadcrumbs` | `breadcrumbs/` | none | `items: {label, href?}[]`, `linkComponent?` | `text-sm foreground-light`, `/` separators; last item `text-foreground` |
+| `CardImage` | `card/` | none | `src?`, `alt?` (default `""`), `width?` 640, `height?` 384, `fallback?: ReactNode` | `h-48 rounded-md`; lazy `<img>`. No `src` → gradient `from-background to-brand-primary/40` with the `fallback` slot centered |
+| `CardContent` | `card/` | none | `title?`, `description?`, `as?`: h2–h5 (default h3) | Title `text-xl`, description `p.text-sm`, `gap-xs`. Exports `CardHeadingLevel` |
+| `CardCtaLink` | `card/` | `stretched`: bool (default true) | `label?` ("Explore"), `href?`, `context?`, `linkComponent?` | Real link when `href` is set; `context` is appended sr-only (": Title") so link names are unique. `stretched` makes the whole card clickable (`after:absolute after:inset-0`); put it in a `Card` with `interactive`. No `href` → plain `<span>` |
+| `Tag` | `tag/` | `variant`: default · small | `label` | Pill, uppercase, `tracking-wider`, tinted primary, `aria-hidden` dot. small: `text-2xs px-xs py-2xs` |
+| `Avatar` | `avatar/` | none | `src?`, `alt?`, `name?` | `<span role="img" aria-label={name}>`, circle, initials fallback in `font-semibold text-foreground`. Consumer sets size and initials size (`size-14 text-lg`, `size-20 text-xl`) |
+| `ProfileCard` | `profile-card/` | none | `name`, `role`, `bio?`, `as?` (default h3) | Card horizontal + Avatar `size-14` + `text-lg` heading + role `p` + truncated bio |
+| `Breadcrumbs` | `breadcrumbs/` | none | `items: {label, href?}[]`, `linkComponent?` | `<nav aria-label="Breadcrumb"><ol>`; `/` separators `text-muted`, `aria-hidden`; last item `aria-current="page"` |
 | `GridRowContainer` | `container/` | `bgColor`: none · background · background-elevated (default none); `border`: none · top · bottom (default none) | `media?: MediaProp`, `children` | Full-width row. Inner div: `max-w-container mx-auto px-sm md:px-md grid grid-cols-12` (`className` goes to the inner div). `media` adds `data-has-background` → forced dark palette |
-| `GridColumnContainer` | `container/` | none | `colSpan?: 1–12` (default 12) | `col-span-N`, not responsive |
+| `GridColumnContainer` | `container/` | none | `colSpan?: ResponsiveColSpan` (default 12) | `min-w-0`. A number N < 12 → `col-span-12 md:col-span-N`. An object `{base?, sm?, md?, lg?}` sets each breakpoint (base defaults to 12). Exports `ColSpan`, `ResponsiveColSpan` |
 | `Section` | `section/` | `py`: none · xs · sm · md · lg · xl · 2xl · 3xl (default none) | `children` | `<section class="grid grid-cols-12 relative z-20">`. No max-width or horizontal padding of its own |
-| `Background` | `background/` | none | `media: MediaProp` | `absolute inset-0 z-10 background-filter`. `MediaProp = {kind:"video", src, thumbnail?} \| {kind:"image", component}` |
+| `Background` | `background/` | none | `media: MediaProp` | `absolute inset-0 z-10 background-filter`. `MediaProp = {kind:"video", src, thumbnail?} \| {kind:"image", component}`. Video goes through `BackgroundVideo` (reduced-motion aware) |
 | `Video` | `video/` | none | `src`, `thumbnail?`, `autoPlay?`, `muted?`, `loop?`, `playsInline?` | Bare `<video>` |
-| `Carousel3D` / `Carousel` | `carousel/` | none | `children[]`, `autoplay?` (true), `autoplaySpeed?` (3000), `slidesPerView?` (3) | Client. Swiper coverflow, `spaceBetween={20}` |
+| `Carousel3D` | `carousel/` | none | `children[]`, `autoplay?` (false), `autoplaySpeed?` (3000), `slidesPerView?` (3), `label?` ("Carousel") | Client. Swiper coverflow + A11y, `spaceBetween` 24. 1 slide below `md`, ≤ 2 at `md`, `slidesPerView` from `lg`. `<section aria-roledescription="carousel" aria-label>`; pause button when autoplay runs (§2.8). The `Carousel` alias was removed |
 | `Code` | `code/` | none | `children` | Bare `<code>` |
-| `Input` | `form/` | `size`: sm · md · lg (default md) | input attrs (`size` omitted); `forwardRef` | Client. `bg-gray-500/20 backdrop-blur-sm border-brand-primary/30 rounded-md`, focus border `brand-primary`. Heights 36/48/56px (arbitrary) |
-| `Select` | `form/` | `size`: sm · md · lg | `isEmpty?` (placeholder color); `forwardRef` | Client. Same base as Input + ChevronDown overlay |
-| `Textarea` | `form/` | none | textarea attrs; `forwardRef` | Client. Same base as Input, `px-sm py-sm resize-none` |
-| `FormFieldset` | `form/` | none | `label?`, `htmlFor?`, `children` | `<fieldset>` + `<label>`, `gap-xs` |
+| `Input` | `form/` | `size`: sm · md · lg (default md) | input attrs (`size` omitted); `forwardRef` | Client. Field base: `bg-field border-border rounded-md`, hover/focus `border-border-strong`, `aria-invalid:border-error`, disabled tokens. `h-control-*`; `placeholder:text-muted` |
+| `Select` | `form/` | `size`: sm · md · lg | select attrs; `forwardRef` | Client. Field base + ChevronDown 16. Shows `text-muted` while the empty `value=""` option is selected (CSS `:has`, no prop) |
+| `Textarea` | `form/` | `resize`: none · vertical (default none) | textarea attrs; `forwardRef` | Client. Field base, `px-sm py-sm` |
+| `FormField` | `form/` | none | `label`, `children` (one control), `hint?`, `error?`, `required?`, `id?` | Client. Wires `<label htmlFor>`, `id`, `required`, `aria-describedby` and `aria-invalid` onto the control. Required `*` in `text-error` (`aria-hidden`); hint `p.text-sm.text-muted`; error `p role="alert" text-sm text-error` |
+| `FormFieldset` | `form/` | none | `legend?`, `children` | `<fieldset>` + `<legend>` for groups (radio/checkbox sets), `gap-sm`. Use `FormField` for a single control |
 | `Header` | `header/` | none | `children` | Sticky, `z-50`, `bg-background-elevated/80 backdrop-blur-sm`, wraps `GridRowContainer border="bottom"`, `h-header` |
-| `HeaderLogo` | `header/` | none | `component`, `title`, `href?`, `linkComponent?` | Logo `h-10` |
-| `HeaderNav` | `header/` | none | `children` | `flex gap-xs` |
-| `HeaderNavItem` | `header/` | none | `label`, `href?`, `items?: {label, href, description?}[]`, `linkComponent?` | Hover-only dropdown (`group-hover`), glass panel `min-w-[180px]` |
-| `HeaderThemeToggle` | `header/` | none | none | Client. Moon/Sun icon, `text-brand-primary` |
-| `Footer` | `footer/` | none | `children` | `GridRowContainer bgColor="background" border="top"`, `py-xl gap-x-md gap-y-xl` |
-| `FooterColumn` | `footer/` | none | `colSpan?` (default 3) | `col-span-12 sm:col-span-6 md:col-span-N`, `gap-sm` |
+| `HeaderLogo` | `header/` | none | `component`, `title?`, `href?`, `linkComponent?` | Logo `h-10`. Without `title`, give the logo image a meaningful `alt` |
+| `HeaderNav` | `header/` | `open` (internal) | `children`, `actions?`, `label?` ("Main") | Client. `<nav aria-label>`. Row from `md`. Below `md` a menu button (`aria-expanded`, `aria-controls`) opens a `bg-surface-raised shadow-overlay` panel; Esc or following a link closes it. `actions` (e.g. `HeaderThemeToggle`) stay visible at every width |
+| `HeaderNavItem` | `header/` | `open` (internal) | `label`, `href?`, `items?: {label, href, description?}[]`, `linkComponent?` | Client. Link + chevron button (`aria-expanded`, `aria-label="{label} menu"`) that opens the dropdown by keyboard or tap; hover also opens it from `md`. Esc closes and returns focus; focus leaving closes it. Panel `min-w-menu shadow-overlay` |
+| `HeaderThemeToggle` | `header/` | none | none | Client. `type="button"`, Moon/Sun icon, `text-brand-primary`, `aria-label` names the target mode |
+| `Footer` | `footer/` | none | `children` | `GridRowContainer bgColor="background" border="top"`, `py-xl gap-y-xl sm:gap-x-md` |
+| `FooterColumn` | `footer/` | none | `colSpan?: ResponsiveColSpan` (default 3) | A number N < 12 → `col-span-12 sm:col-span-6 md:col-span-N`; `gap-sm min-w-0` |
 | `FooterLogo` | `footer/` | none | `component`, `title` | Logo `h-8` |
-| `FooterLinks` | `footer/` | none | `title`, `links[]`, `linkComponent?` | `h5` + `text-sm` links |
+| `FooterLinks` | `footer/` | none | `title`, `links[]`, `as?` (default h3), `linkComponent?` | `text-lg` heading + `text-sm` links |
 | `FooterText` | `footer/` | none | `children` | `p.text-sm` |
-| `FooterCopyright` | `footer/` | none | `children` | `text-xs text-foreground-light/50` |
+| `FooterCopyright` | `footer/` | none | `children` | `p.text-xs.text-muted` |
+| `DefaultLink` | `lib/link.tsx` | | `LinkComponentProps` | Plain `<a>` used when no `linkComponent` is passed. Exports `LinkComponent`, `LinkComponentProps` |
 | `cn()` | `lib/utils.ts` | | | `twMerge(clsx(...))` |
 
-Pattern for link-capable components: `linkComponent` prop (pass `next/link`), defaulting to a plain `<a>`. Pattern for images: `component: React.ComponentType<{className}>` (pass a `next/image` wrapper).
+Pattern for link-capable components: `linkComponent` prop (pass `next/link`), defaulting to `DefaultLink`. Pattern for buttons that navigate: `<Button asChild><NextLink href=…>…</NextLink></Button>`. Pattern for images: `component: React.ComponentType<{className}>` (pass a `next/image` wrapper).
 
 ### 3.2 App sections (`apps/web/app/components/sections/`)
 
@@ -231,16 +281,16 @@ App-specific compositions of library components. Default export each.
 
 | Section | Props | Structure |
 |---|---|---|
-| `HeroBannerSection` | `tag`, `heading` (`\n` → `<br>`), `paragraph`, `buttons[]` | `Section py="3xl" min-h-screen text-center`; Tag → h1 → p → buttons, `gap-md`; scroll cue at `bottom-9` |
-| `StandardBannerSection` | `breadcrumbs`, `tag`, `title`, `subtitle?`, `buttons?`, `bgImage` | Own `GridRowContainer` (background, media, border top, `pt-header`) → `Section py="xl"` → 8-col column: Breadcrumbs → Tag → h1 → p → buttons, `gap-md` |
-| `TextSection` | `tag`, `heading`, `paragraph` (`\n\n` splits `<p>`), `button?`, `py?` (default `2xl`), `textAlign?` left · center | `Section`; Tag → h2 → paragraphs (`gap-sm`) → buttons; `gap-md` |
-| `TextImageSection` | TextSection props + `imageSrc`, `imagePosition?` right · left, `bgColor?` (default elevated), `border?` (default none) | Own `GridRowContainer gap-xl`; 6 / 6 columns; image `w-full rounded-lg` |
-| `TextBackgroundSection` | TextSection props + `backgroundImageSrc`, `bgColor?` (default background), `border?` (default top) | Own `GridRowContainer` with image media; 8 cols at `col-start-3`; centered TextSection |
-| `CardListingSection` | `tag`, `heading`, `paragraph`, `cards[] {icon,title,description}`, `button` | `Section py="2xl" gap-md`; TextSection (`py="none"`) → 12-col grid `gap-md`, cards `col-span-4` → button |
-| `PortfolioSection` | same with `cards[] {tag,title,description,image?}` | As CardListing; card = Tag(small, absolute `left-lg top-lg`) + CardImage + CardContent + CardCtaLink |
-| `PeopleSection` | `tag`, `heading`, `paragraph`, `people[]` | TextSection → `Carousel3D` of Cards (Avatar `w-20` + h3 + label, bio `text-sm`) |
-| `ReviewsSection` | `tag`, `heading`, `paragraph`, `reviews[]`, `reviewerName`, `reviewerTitle` | TextSection → `Carousel3D slidesPerView={2}` of Cards (quote `text-xl font-medium`, divider `border-brand-primary/20`) |
-| `ContactSection` | `label`, `headline`, `text`, `submitLabel`, `subjectOptions`, `subjectPlaceholder`, `trustIndicators`, `craftsman?` | Client. `Section py="2xl" gap-xl`; 12 → `lg:col-span-6` ×2: TextSection + ProfileCard + checklist / Card form (FormFieldset×4 + Button lg full width) |
+| `HeroBannerSection` | `tag`, `heading` (`\n` → `<br>`), `paragraph`, `buttons[]` | `Section py="3xl" min-h-screen text-center`; Tag → h1 → p (`max-w-measure`) → `Button asChild` links, `gap-md`; decorative scroll cue (`aria-hidden`) at `bottom-lg` |
+| `StandardBannerSection` | `breadcrumbs`, `tag`, `title`, `subtitle?`, `buttons?`, `bgImage` | Own `GridRowContainer` (background, media, border top, `pt-header`) → `Section py="xl"` → column `{base:12, lg:8}`: Breadcrumbs → Tag → h1 → p (`max-w-measure`) → buttons, `gap-md` |
+| `TextSection` | `tag`, `heading`, `paragraph` (`\n\n` splits `<p>`), `button?`, `py?` (default `2xl`), `textAlign?` left · center | `Section`; Tag → h2 → paragraphs (`gap-sm`, `max-w-measure`) → `Button asChild` link; `gap-md` |
+| `TextImageSection` | TextSection props + `imageSrc`, `imagePosition?` right · left, `bgColor?` (default elevated), `border?` (default none) | Own `GridRowContainer md:gap-x-xl`; 12 → 6 / 6 at `md`; image `w-full rounded-lg`, below the text on mobile (`pb-2xl`), side order set with `md:order-*` |
+| `TextBackgroundSection` | TextSection props + `backgroundImageSrc`, `bgColor?` (default background), `border?` (default top) | Own `GridRowContainer` with image media; column `{base:12, lg:8}` at `lg:col-start-3`; centered TextSection |
+| `CardListingSection` | `tag`, `heading`, `paragraph`, `cards[] {icon,title,description,href?}`, `button` | `Section py="2xl" gap-y-md`; TextSection (`py="none"`) → `<ul>` 12-col grid `gap-md`, `<li>` `col-span-12 md:col-span-6 lg:col-span-4` → `Card interactive` + CardIcon + CardContent + CardCtaLink ("Explore craft", `context` = title) → button |
+| `PortfolioSection` | same with `cards[] {tag,title,description,image?,href?}` | As CardListing; card = Tag (small, absolute `left-lg top-lg`) + CardImage (logo fallback) + CardContent + CardCtaLink ("Explore the work") |
+| `PeopleSection` | `tag`, `heading`, `paragraph`, `people[] {…, href?}` | TextSection → `Carousel3D autoplay label="Guild craftsmen"` of Cards (Avatar `size-20 text-xl` + h3 + role `p.text-sm.text-brand-primary`, bio `text-sm`, CardCtaLink "Explore profile") |
+| `ReviewsSection` | `tag`, `heading`, `paragraph`, `reviews[]`, `reviewerName`, `reviewerTitle` | TextSection → `Carousel3D autoplay slidesPerView={2} autoplaySpeed={5000} label="Client reviews"` of static Cards (quote `text-xl font-medium`, divider `border-brand-primary/20`, Avatar `size-14 text-lg`) |
+| `ContactSection` | `label`, `headline`, `text`, `submitLabel`, `subjectOptions`, `subjectPlaceholder`, `trustIndicators`, `craftsman?` | Client. `Section py="2xl" gap-y-xl lg:gap-x-xl items-start`; columns `{base:12, lg:6}` ×2: TextSection + ProfileCard + trust `<ul>` (Check icons) / Card with `form noValidate` (h3 `text-xl` "Send a Message", 4 × `FormField required`, Button lg full width). Client-side validation focuses the first invalid field; errors clear on edit; success view `role="status"` |
 
 Shared data types (`ButtonData`, `CraftCardData`, …) live in `apps/web/app/data/page-content.ts`.
 
@@ -251,12 +301,15 @@ Shared data types (`ButtonData`, `CraftCardData`, …) live in `apps/web/app/dat
 ### 4.1 Page skeleton (`layout.tsx`)
 
 ```
-<html data-theme=… class="--font-inter --font-sora">
+<html data-theme="light" class="--font-inter --font-sora">
   <body class="antialiased">
-    <SiteHeader/>                 sticky, h-header (64px), glass elevated, bottom border
-    <main class="-mt-header">     first section slides under the header
-    <Footer/>                     background, top border, 12-col: 4 | 3 | 3 | 2, then 12
+    <a href="#main">Skip to content</a>   hidden above the viewport; slides in on focus
+    <SiteHeader/>                          sticky, h-header (64px), glass elevated, bottom border
+    <main id="main" class="-mt-header">    first section slides under the header
+    <Footer/>                              background, top border, 12-col: 4 | 3 | 3 | 2, then 12
 ```
+
+The skip link is the first Tab stop: `fixed top-0 left-xs -translate-y-full focus:translate-y-xs bg-surface-raised shadow-overlay`. It moves with a transform, so revealing it causes no layout shift.
 
 ### 4.2 Row → column → section nesting
 
@@ -276,12 +329,14 @@ Horizontal page padding: `px-sm` (16px) below `md`, `px-md` (24px) from `md`. Co
 |---|---|---|
 | Hero (Home) | `py-3xl` (128) + `min-h-screen` | `gap-md` |
 | Standard banner (Guild) | `pt-header` + `py-xl` (64) | `gap-md` |
-| Content sections (text, listings, carousels, contact) | `py-2xl` (96) | `gap-md` (24) between heading block and content |
-| Two-column rows (text + image, contact) | `py-2xl` from TextSection | `gap-xl` (64) between columns |
-| Card grids | | `gap-md`, 3 per row (`col-span-4`) |
+| Content sections (text, listings, carousels, contact) | `py-2xl` (96) | `gap-y-md` (24) between heading block and content |
+| Two-column rows (text + image, contact) | `py-2xl` from TextSection | `gap-x-xl` (64) between columns, from the breakpoint where they sit side by side |
+| Card grids | | `gap-md`; 1 / 2 / 3 per row (base / `md` / `lg`) |
 | Text block (Tag → h2 → p → buttons) | | `gap-md`; paragraphs `gap-sm` |
-| Cards | `p-md` (ProfileCard `p-sm`) | `gap-md` |
+| Cards | `p-md` | `gap-md` |
 | Form fields | | `gap-md` between fields; label → input `gap-xs` |
+
+**Gap rule for 12-track grids:** horizontal gaps are added to every track, so a `gap-x-xl` on a 12-column grid eats 11 × 64px. Use `gap-y-*` at every width and add `gap-x-*` only at the breakpoint where columns sit side by side (`md:gap-x-xl`, `lg:gap-x-xl`).
 
 ### 4.4 Surface alternation and dividers
 
@@ -291,24 +346,27 @@ Horizontal page padding: `px-sm` (16px) below `md`, `px-md` (24px) from `md`. Co
 
 ### 4.5 Heading hierarchy
 
+Levels follow the document outline; visual size is set separately, so a level is never skipped to get a smaller look.
+
 | Level | Used for |
 |---|---|
 | `h1` | Hero heading, banner title (one per page) |
 | `h2` | Section heading inside `TextSection` |
-| `h3` | Person name in PeopleSection cards |
-| `h4` | Card titles (`CardContent`), form card title |
-| `h5` | Footer column titles, ProfileCard name |
+| `h3` | Card titles (`CardContent`, `text-xl`), person name in PeopleSection cards, ProfileCard name (`text-lg`), contact form title (`text-xl`), footer column titles (`text-lg`) |
 | `Tag` | Eyebrow above every h1/h2 |
-| `label` (`text-brand-primary`) | Role / title under names |
+| `p.text-brand-primary.text-sm` | Role / title under names |
 
 ### 4.6 Responsive behaviour as built
 
 - Typography scales at `md` (h1–h3).
 - Container padding changes at `md`.
-- Footer columns: 12 → 6 (`sm`) → configured spans (`md`).
+- Header: inline nav from `md`; below it a menu button opens a panel. The theme toggle stays visible.
+- Card grids: 1 → 2 (`md`) → 3 (`lg`) per row.
+- Text + image rows: stacked below `md`, 6 / 6 from `md`.
+- Banner and background-text columns: full width below `lg`, 8 columns from `lg`.
 - Contact columns: 12 → 6 (`lg`).
-- Other grids (`col-span-6` text/image, `col-span-4` cards, `col-span-8` banner/background text) use fixed spans with no breakpoint.
-- Header nav has no mobile variant.
+- Footer columns: 12 → 6 (`sm`) → configured spans (`md`).
+- Carousels: 1 slide below `md`, up to 2 at `md`, `slidesPerView` from `lg`.
 
 ---
 
@@ -316,10 +374,11 @@ Horizontal page padding: `px-sm` (16px) below `md`, `px-md` (24px) from `md`. Co
 
 | State | Where it exists |
 |---|---|
-| Hover | Button (all), Card, CardCtaLink, nav items, dropdown items, footer links, breadcrumb links, theme toggle |
-| Focus | Button (`focus:ring-2 ring-brand-primary/50`); Input / Select / Textarea (`focus:border-brand-primary`, `outline-none`). No custom focus style on links, nav items, cards, toggle |
-| Active / pressed | none |
-| Disabled | Button only (`opacity-50`, `cursor-not-allowed`) |
-| Error / invalid | none |
-| Empty / placeholder | `placeholder:text-foreground-light/60`; Select `isEmpty` |
-| Success | ContactSection submitted state (CheckCircle 52px, `text-brand-primary`) |
+| Hover | Button (all), interactive Card, CardCtaLink, nav items, dropdown items, footer links, breadcrumb links, theme toggle, form fields (`border-border-strong`) |
+| Focus | Global `:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px }` in `theme.css` applies to every focusable element. Do not add `outline-none` / `focus:ring-*`. Form fields also switch to `border-border-strong`; an interactive Card highlights its border while its link has focus |
+| Active / pressed | Button `active:translate-y-px` plus a darker active fill per variant |
+| Disabled | Button (`disabled` and `aria-disabled`) and form fields: `bg-disabled text-on-disabled`, `cursor-not-allowed` |
+| Error / invalid | `FormField error` → control `aria-invalid` → `border-error`, message `p role="alert" text-error`. Required fields show a `text-error` `*` |
+| Empty / placeholder | `placeholder:text-muted`; Select shows `text-muted` while its empty option is selected |
+| Success | ContactSection submitted state (`role="status"`, CheckCircle 52px, `text-brand-primary`, ghost reset button) |
+| Reduced motion | Carousel autoplay off, background video replaced by its thumbnail, skip-link transition off |

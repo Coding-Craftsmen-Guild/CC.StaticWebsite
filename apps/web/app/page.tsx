@@ -1,4 +1,4 @@
-import { GridColumnContainer, GridRowContainer } from "@repo/ui";
+import { GridColumnContainer, GridRowContainer, cn } from "@repo/ui";
 import type { MediaProp } from "@repo/ui";
 import NextImage from "next/image";
 import {
@@ -22,17 +22,17 @@ const heroMedia: MediaProp = { kind: "video", src: heroContent.bgVideo };
 
 const craftsMedia: MediaProp = {
   kind: "image",
-  component: ({ className} ) => <NextImage fill objectFit="cover" className={className} src={craftsContent.bgImage} alt="" />,
+  component: ({ className} ) => <NextImage fill className={cn("object-cover", className)} src={craftsContent.bgImage} alt="" />,
 };
 
 const networkMedia: MediaProp = {
   kind: "image",
-  component: ({ className} ) => <NextImage fill objectFit="cover" className={className} src={networkContent.bgImage} alt="" />,
+  component: ({ className} ) => <NextImage fill className={cn("object-cover", className)} src={networkContent.bgImage} alt="" />,
 };
 
 const contactMedia: MediaProp = {
   kind: "image",
-  component: ({ className} ) => <NextImage fill objectFit="cover" className={className} src={contactContent.bgImage} alt="" />,
+  component: ({ className} ) => <NextImage fill className={cn("object-cover", className)} src={contactContent.bgImage} alt="" />,
 };
 
 export default function Home() {
@@ -50,18 +50,18 @@ export default function Home() {
         </GridColumnContainer>
       </GridRowContainer>
 
-      <GridRowContainer bgColor="background-elevated" className="gap-md">
+      <GridRowContainer bgColor="background-elevated" className="md:gap-x-md">
         <GridColumnContainer colSpan={6}>
           <TextSection {...historyProps} />
         </GridColumnContainer>
-        <GridColumnContainer colSpan={6} className="flex items-center">
+        <GridColumnContainer colSpan={6} className="flex items-center pb-2xl md:pb-0">
           <NextImage
             src={historyImage}
             alt=""
             width={0}
             height={0}
             sizes="100vw"
-            className={"w-full h-auto rounded-lg"}
+            className="w-full h-auto rounded-lg"
           />
         </GridColumnContainer>
       </GridRowContainer>

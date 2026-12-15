@@ -1,13 +1,12 @@
 import { cn } from "../../lib/utils";
-
-const colSpanClasses: Record<number, string> = {
-  1: "md:col-span-1", 2: "md:col-span-2", 3: "md:col-span-3", 4: "md:col-span-4",
-  5: "md:col-span-5", 6: "md:col-span-6", 7: "md:col-span-7", 8: "md:col-span-8",
-  9: "md:col-span-9", 10: "md:col-span-10", 11: "md:col-span-11", 12: "md:col-span-12",
-};
+import { colSpanClasses, type ResponsiveColSpan } from "../../lib/col-span";
 
 interface FooterColumnProps {
-  colSpan?: number;
+  /**
+   * Columns from `md` up. A number below 12 also takes half the row at `sm`
+   * and the full row below it. Pass an object to set breakpoints yourself.
+   */
+  colSpan?: ResponsiveColSpan;
   children: React.ReactNode;
   className?: string;
 }
@@ -17,8 +16,9 @@ const FooterColumn: React.FC<FooterColumnProps> = ({
   children,
   className,
 }) => {
+  const span = typeof colSpan === "number" && colSpan !== 12 ? { sm: 6 as const, md: colSpan } : colSpan;
   return (
-    <div className={cn(colSpanClasses[colSpan], "col-span-12 sm:col-span-6 flex flex-col gap-sm min-w-0", className)}>
+    <div className={cn("flex flex-col gap-sm min-w-0", colSpanClasses(span), className)}>
       {children}
     </div>
   );

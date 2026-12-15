@@ -24,15 +24,15 @@ The style of this project is already defined by real code. Your job is to **matc
 - If no library component fits, say so and name the closest one before adding new markup.
 
 ### 2. Colors only through theme tokens
-- Use only `background`, `background-elevated`, `foreground`, `foreground-light`, `brand-primary(-light)` and `brand-secondary(-light)`, with `/NN` opacity where needed.
+- Use only the color tokens in `DESIGN.md` §2.1: surfaces and text (`background`, `background-elevated`, `surface-raised`, `foreground`, `foreground-light`, `muted`), brand (`brand-primary(-light)`, `brand-secondary(-light)`, `on-brand-primary`, `on-brand-secondary`), and controls and states (`border`, `border-strong`, `focus`, `field`, `error`, `success`, `disabled`, `on-disabled`), with `/NN` opacity where needed.
+- Text on a filled brand surface uses `on-brand-*`, never `text-white`. Secondary-level text that must pass contrast (hints, placeholders, captions) uses `text-muted`, not `foreground-light/NN`.
 - No hex, rgb or hsl values, no `[#...]` arbitrary colors, and no Tailwind palette colors (`gray-*`, `white`, `black`, `slate-*` and so on).
-- Follow the opacity conventions in `DESIGN.md` §2.1: borders `/30`, section dividers `/50`, tinted fills `/10`, glass `/80`.
-- Do not use the legacy `main` and `side` tokens in new code.
+- Follow the opacity conventions in `DESIGN.md` §2.1: decorative borders `/30`, section dividers `/50`, tinted fills `/10`, glass `/80`. Interactive borders (form controls, clickable cards) use `border-border` → `border-border-strong`.
 
 ### 3. No arbitrary Tailwind values unless a token is missing
-- Spacing uses the named tokens `xs` `sm` `md` `lg` `xl` `2xl` `3xl` `header`. Type uses `text-xs` … `text-7xl`. Radius uses `rounded-sm|md|lg|full`. Width uses `max-w-container`.
+- Spacing uses the named tokens `2xs` `xs` `sm` `md` `lg` `xl` `2xl` `3xl` `header`. Control heights use `h-control-*` / `min-h-control-*` (`xs`–`xl`). Type uses `text-2xs` … `text-7xl`. Radius uses `rounded-sm|md|lg|full`. Width uses `max-w-container`, `max-w-measure` (long-form text) and `min-w-menu`.
 - If no token covers a value, **propose a token** (name, value, which `@theme` group) instead of writing `[..px]`. If an arbitrary value is unavoidable, add a `// no theme token for this size` comment, as `CLAUDE.md` requires.
-- No shadow tokens exist. Express elevation with surface color, borders and glass, as the templates do. If a design really needs a shadow, propose a shadow token. Do not use raw `shadow-*`.
+- Shadows use only `shadow-raised` (cards) and `shadow-overlay` (menus, panels, skip link). Do not use Tailwind's default `shadow-*` scale.
 
 ### 4. Everything must work in both themes
 - Test every change mentally (and visually when a browser tool is available) under `data-theme="light"` and `data-theme="dark"`.
@@ -43,15 +43,24 @@ The style of this project is already defined by real code. Your job is to **matc
 ### 5. Reusable vs one-off
 - Reusable, app-agnostic UI goes in `packages/ui/src/components/<name>/`. Follow `CLAUDE.md`: CVA for variants, `cn()` with `className` last, named exports, types exported, and barrel in `packages/ui/src/index.ts`.
 - One-off page layout and app-specific sections stay in `apps/web/app/components/`.
-- Library components must not import app paths, `next/*` or app assets. Use the `linkComponent` and `component` props instead.
+- Library components must not import app paths, `next/*` or app assets. Use the `linkComponent` and `component` props instead (`DefaultLink` is the fallback), and `Button asChild` for button-styled links.
 
 ### 6. Match the templates for spacing, type scale and density
 - Build page structure as `GridRowContainer` → `GridColumnContainer colSpan={12}` → section → `Section py="…"`.
+- Every layout must work from 390px up. Multi-column content uses responsive spans (`colSpan={{ base: 12, lg: 8 }}`, or `col-span-12 md:col-span-6 lg:col-span-4`). On a 12-track grid use `gap-y-*` at every width and add `gap-x-*` only from the breakpoint where columns sit side by side.
 - Content sections use `py="2xl"`. The hero uses `py="3xl"` with `min-h-screen`. Banners use `pt-header` with `py="xl"`.
-- Use `gap-md` inside text blocks and card grids, `gap-sm` between paragraphs and buttons, and `gap-xl` between two-column halves.
-- Cards: use `Card` (`p-md gap-md rounded-lg`), with body copy at `text-sm` and titles as `h4`.
-- Headings: one `h1` per page, `h2` per section (always preceded by a `Tag` eyebrow), `h4` for card titles. Never set `font-sans` or `font-serif` on elements. Use the semantic element and let `typography.css` style it.
+- Use `gap-md` inside text blocks and card grids, `gap-sm` between paragraphs and buttons, and `gap-x-xl` between two-column halves.
+- Long-form paragraphs get `max-w-measure`.
+- Cards: use `Card` (`p-md gap-md rounded-lg`), with body copy at `text-sm` and titles from `CardContent` (`h3`, `text-xl`). A card that links somewhere uses `interactive` plus a `CardCtaLink` with `href` and `context`.
+- Headings: one `h1` per page, `h2` per section (always preceded by a `Tag` eyebrow), `h3` below that. Never skip a level to get a smaller look; set `text-*` instead. Never set `font-sans` or `font-serif` on elements. Use the semantic element and let `typography.css` style it.
 - Surfaces: alternate `background-elevated` (plain rows) and `background` (media rows), with `border="top"` on each row after the first.
+
+### 7. Interaction and accessibility
+- Focus is styled globally (`:focus-visible` with the `focus` token). Never add `outline-none` or a custom ring.
+- Navigation is a link; actions are `<button type="button">`. Never nest one in the other.
+- Form controls go in `FormField` (label, hint, error, `aria-invalid`). Show errors with `error`, not color alone.
+- Motion that runs on its own (autoplay, video) must pause and respect `prefers-reduced-motion`.
+- Decorative icons and dots get `aria-hidden="true"`.
 
 ## On conflict
 
@@ -75,4 +84,6 @@ They are review aids. Their findings are checked against this skill before anyth
 - [ ] No unexplained `[..]` arbitrary values; any missing token has been proposed
 - [ ] Checked in light, dark and media (forced-dark) contexts
 - [ ] Spacing, type and density match the reference templates
+- [ ] Works at 390px with no horizontal overflow
+- [ ] Keyboard: every control is reachable, shows the focus outline, and menus close on Esc
 - [ ] New reusable component is in `packages/ui` with CVA, `cn()` and a barrel export

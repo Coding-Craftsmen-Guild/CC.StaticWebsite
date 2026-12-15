@@ -11,8 +11,7 @@ const tagVariants = cva(
     variants: {
       variant: {
         default: "gap-xs px-sm py-xs text-xs",
-        small: "gap-[4px] px-xs py-[2px] text-[10px]", // no theme token for this size
-        xsmall: "gap-[2px] px-[6px] py-[1px] text-[8px]", // no theme token for this size
+        small: "gap-2xs px-xs py-2xs text-2xs",
       },
     },
     defaultVariants: {
@@ -21,24 +20,29 @@ const tagVariants = cva(
   }
 );
 
+const tagDotVariants = cva("rounded-full shrink-0 bg-brand-primary", {
+  variants: {
+    variant: {
+      default: "size-1.5",
+      small: "size-1",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
 interface TagProps extends VariantProps<typeof tagVariants> {
   label: string;
   className?: string;
 }
 
-const dotSizeMap = {
-  default: "w-1.5 h-1.5 rounded-full shrink-0 bg-brand-primary",
-  small: "w-1 h-1 rounded-full shrink-0 bg-brand-primary",
-  xsmall: null,
-} as const;
-
 const Tag: React.FC<TagProps> = ({ label, className, variant = "default" }) => {
-  const dotClasses = dotSizeMap[variant ?? "default"];
   return (
-    <div className={cn(tagVariants({ variant }), className)}>
-      {dotClasses && <span className={dotClasses} />}
-      <>{label}</>
-    </div>
+    <span className={cn(tagVariants({ variant }), className)}>
+      <span aria-hidden="true" className={tagDotVariants({ variant })} />
+      {label}
+    </span>
   );
 };
 

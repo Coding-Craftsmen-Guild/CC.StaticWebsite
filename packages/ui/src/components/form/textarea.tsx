@@ -1,27 +1,32 @@
 "use client";
 
 import { forwardRef } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
+import { fieldBase } from "./field-styles";
 
-const textareaBase = [
-  "w-full outline-none transition-colors box-border resize-none",
-  "bg-gray-500/20 backdrop-blur-sm",
-  "border border-brand-primary/30 text-foreground",
-    "focus:border-brand-primary",
-  "placeholder:text-foreground-light/60",
-  "rounded-md px-sm py-sm",
-].join(" ");
+const textareaVariants = cva([...fieldBase, "placeholder:text-muted px-sm py-sm"], {
+  variants: {
+    resize: {
+      none: "resize-none",
+      vertical: "resize-y",
+    },
+  },
+  defaultVariants: { resize: "none" },
+});
 
-interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+interface TextareaProps
+  extends React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+    VariantProps<typeof textareaVariants> {
   className?: string;
 }
 
 const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, ...props }, ref) => {
+  ({ resize, className, ...props }, ref) => {
     return (
       <textarea
         ref={ref}
-        className={cn(textareaBase, className)}
+        className={cn(textareaVariants({ resize }), className)}
         {...props}
       />
     );
@@ -30,5 +35,5 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
 Textarea.displayName = "Textarea";
 
-export { Textarea };
+export { Textarea, textareaVariants };
 export type { TextareaProps };

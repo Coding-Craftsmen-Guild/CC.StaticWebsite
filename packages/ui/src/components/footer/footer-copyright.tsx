@@ -7,7 +7,7 @@ interface FooterCopyrightProps {
 
 const FooterCopyright: React.FC<FooterCopyrightProps> = ({ children, className }) => {
   return (
-    <p className={cn("text-xs text-foreground-light/50", className)}>{children}</p>
+    <p className={cn("text-xs text-muted", className)}>{children}</p>
   );
 };
 

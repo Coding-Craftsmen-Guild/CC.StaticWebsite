@@ -39,17 +39,17 @@ const TextSection: React.FC<TextSectionProps> = ({
         <h2>{heading}</h2>
         <div className="flex flex-col gap-sm">
           {paragraph.split("\n\n").map((text, i) => (
-            <p key={i}>{text}</p>
+            <p key={i} className="max-w-measure">
+              {text}
+            </p>
           ))}
         </div>
         {button && (
           <ButtonsContainer>
             {button.href ? (
-              <NextLink href={button.href}>
-                <Button color={button.color} variant={button.variant}>
-                  {button.label}
-                </Button>
-              </NextLink>
+              <Button asChild color={button.color} variant={button.variant}>
+                <NextLink href={button.href}>{button.label}</NextLink>
+              </Button>
             ) : (
               <Button color={button.color} variant={button.variant}>
                 {button.label}

@@ -23,7 +23,7 @@ export const historySections: HistorySectionEntry[] = [
     imagePosition: "right",
     bgColor: "background-elevated",
     border: "top",
-    button: { label: "Enter the Philosophy", href: "/craftsmanship-philosophy" },
+    button: { label: "Enter the Philosophy", href: "/guild/philosophy" },
   },
   {
     style: "full_background",
@@ -44,7 +44,7 @@ export const historySections: HistorySectionEntry[] = [
     imagePosition: "left",
     bgColor: "background-elevated",
     border: "top",
-    button: { label: "Meet the Guild", href: "/guild/members" },
+    button: { label: "Meet the Guild", href: "/members" },
   },
   {
     style: "full_background",

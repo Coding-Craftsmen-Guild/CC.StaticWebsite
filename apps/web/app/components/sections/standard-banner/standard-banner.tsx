@@ -39,18 +39,24 @@ const StandardBannerSection: React.FC<StandardBannerProps> = ({
     <GridRowContainer bgColor="background" className="pt-header" media={media} border="top">
       <GridColumnContainer colSpan={12}>
         <Section py="xl">
-          <GridColumnContainer colSpan={8} className="flex flex-col gap-md">
+          <GridColumnContainer colSpan={{ base: 12, lg: 8 }} className="flex flex-col gap-md">
             <Breadcrumbs items={breadcrumbs} linkComponent={NextLink} />
             <Tag label={tag} />
             <h1>{title}</h1>
-            {subtitle && <p>{subtitle}</p>}
+            {subtitle && <p className="max-w-measure">{subtitle}</p>}
             {buttons && buttons.length > 0 && (
               <ButtonsContainer>
-                {buttons.map((btn, i) => (
-                  <Button key={i} color={btn.color} variant={btn.variant}>
-                    {btn.label}
-                  </Button>
-                ))}
+                {buttons.map((btn, i) =>
+                  btn.href ? (
+                    <Button key={i} asChild color={btn.color} variant={btn.variant}>
+                      <NextLink href={btn.href}>{btn.label}</NextLink>
+                    </Button>
+                  ) : (
+                    <Button key={i} color={btn.color} variant={btn.variant}>
+                      {btn.label}
+                    </Button>
+                  )
+                )}
               </ButtonsContainer>
             )}
           </GridColumnContainer>

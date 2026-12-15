@@ -3,27 +3,18 @@
 import { forwardRef } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
+import { fieldBase } from "./field-styles";
 
-const inputVariants = cva(
-  [
-    "w-full outline-none transition-colors box-border",
-    "bg-gray-500/20 backdrop-blur-sm",
-    "border border-brand-primary/30 text-foreground",
-    "focus:border-brand-primary",
-    "placeholder:text-foreground-light/60",
-    "rounded-md",
-  ],
-  {
-    variants: {
-      size: {
-        sm: "h-[36px] px-sm text-sm", // no theme token for this size
-        md: "h-[48px] px-sm",         // no theme token for this size
-        lg: "h-[56px] px-sm text-lg", // no theme token for this size
-      },
+const inputVariants = cva([...fieldBase, "placeholder:text-muted"], {
+  variants: {
+    size: {
+      sm: "h-control-sm px-sm text-sm",
+      md: "h-control-md px-sm",
+      lg: "h-control-lg px-sm text-lg",
     },
-    defaultVariants: { size: "md" },
-  }
-);
+  },
+  defaultVariants: { size: "md" },
+});
 
 interface InputProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size">,

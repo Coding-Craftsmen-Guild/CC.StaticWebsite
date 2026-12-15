@@ -1,13 +1,13 @@
 import { cn } from "../../lib/utils";
-
-const colSpanClasses: Record<number, string> = {
-  1: "col-span-1", 2: "col-span-2", 3: "col-span-3", 4: "col-span-4",
-  5: "col-span-5", 6: "col-span-6", 7: "col-span-7", 8: "col-span-8",
-  9: "col-span-9", 10: "col-span-10", 11: "col-span-11", 12: "col-span-12",
-};
+import { colSpanClasses, type ResponsiveColSpan } from "../../lib/col-span";
 
 interface GridColumnContainerProps {
-  colSpan?: number;
+  /**
+   * Columns to span on the 12-track grid. A number collapses to the full row below `md`
+   * (`colSpan={6}` → `col-span-12 md:col-span-6`). Pass an object to set breakpoints:
+   * `colSpan={{ md: 6, lg: 4 }}`.
+   */
+  colSpan?: ResponsiveColSpan;
   className?: string;
   children: React.ReactNode;
 }
@@ -17,7 +17,7 @@ const GridColumnContainer: React.FC<GridColumnContainerProps> = ({
   className,
   children,
 }) => (
-  <div className={cn(colSpanClasses[colSpan], className)}>
+  <div className={cn("min-w-0", colSpanClasses(colSpan), className)}>
     {children}
   </div>
 );

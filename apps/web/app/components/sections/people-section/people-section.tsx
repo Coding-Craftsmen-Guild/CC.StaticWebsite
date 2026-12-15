@@ -1,3 +1,4 @@
+import NextLink from "next/link";
 import {
   Avatar,
   Card,
@@ -23,27 +24,32 @@ const PeopleSection: React.FC<PeopleSectionProps> = ({
   people,
 }) => {
   return (
-    <Section py="2xl" className="gap-md">
+    <Section py="2xl" className="gap-y-md">
       <GridColumnContainer colSpan={12}>
         <TextSection py="none" tag={tag} heading={heading} paragraph={paragraph} />
       </GridColumnContainer>
       <GridColumnContainer colSpan={12}>
-        <Carousel3D>
+        <Carousel3D autoplay label="Guild craftsmen">
           {people.map((person) => (
-            <Card key={person.name}>
+            <Card key={person.name} interactive={Boolean(person.href)}>
               <div className="flex flex-row gap-md items-center">
                 <div className="shrink-0">
-                  <Avatar name={person.name} className="w-20 h-20 text-xl" />
+                  <Avatar name={person.name} className="size-20 text-xl" />
                 </div>
                 <div className="flex flex-col">
                   <h3>{person.name}</h3>
-                  <label className="text-brand-primary">{person.role}</label>
+                  <p className="text-brand-primary text-sm">{person.role}</p>
                 </div>
               </div>
               <div className="flex flex-col gap-sm">
                 <p className="text-foreground-light text-sm">{person.bio}</p>
               </div>
-              <CardCtaLink label="Explore Profile" />
+              <CardCtaLink
+                label="Explore profile"
+                href={person.href}
+                context={person.name}
+                linkComponent={NextLink}
+              />
             </Card>
           ))}
         </Carousel3D>

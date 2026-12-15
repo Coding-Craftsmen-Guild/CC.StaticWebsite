@@ -1,15 +1,35 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { cva } from "class-variance-authority";
 import { ChevronDown } from "lucide-react";
 import { cn } from "../../lib/utils";
+import { DefaultLink, type LinkComponent } from "../../lib/link";
 
-const defaultLinkComponent: React.ComponentType<{
-  href: string;
-  className?: string;
-  children: React.ReactNode;
-}> = ({ href, className, children }) => (
-  <a href={href} className={className}>
-    {children}
-  </a>
-);
+const headerNavMenuVariants = cva("z-50 md:absolute md:top-full md:left-0 md:pt-xs", {
+  variants: {
+    // Opens on click / Enter / Space via the chevron button. Pointer hover also shows it from md up.
+    open: {
+      true: "block",
+      false: "hidden md:group-hover:block",
+    },
+  },
+  defaultVariants: {
+    open: false,
+  },
+});
+
+const headerNavChevronVariants = cva("transition-transform duration-200", {
+  variants: {
+    open: {
+      true: "rotate-180",
+      false: "",
+    },
+  },
+  defaultVariants: {
+    open: false,
+  },
+});
 
 interface HeaderNavDropdownItem {
   label: string;
@@ -21,11 +41,7 @@ interface HeaderNavItemProps {
   label: string;
   href?: string;
   items?: HeaderNavDropdownItem[];
-  linkComponent?: React.ComponentType<{
-    href: string;
-    className?: string;
-    children: React.ReactNode;
-  }>;
+  linkComponent?: LinkComponent;
   className?: string;
 }
 
@@ -33,35 +49,79 @@ const HeaderNavItem: React.FC<HeaderNavItemProps> = ({
   label,
   href = "#",
   items,
-  linkComponent: LinkComponent = defaultLinkComponent,
+  linkComponent: Link = DefaultLink,
   className,
 }) => {
-  return (
-    <div className={cn("relative group", className)}>
-      <LinkComponent
-        href={href}
-        className="flex items-center gap-[4px] px-sm py-xs text-sm text-foreground-light hover:text-foreground transition-colors rounded-md hover:bg-brand-primary/10"
-      >
-        {label}
-        {items && <ChevronDown size={14} className="opacity-60 group-hover:opacity-100 transition-opacity" />}
-      </LinkComponent>
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const hasMenu = Boolean(items?.length);
+  const itemRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-      {items && (
-        <div className="absolute top-full left-0 pt-xs hidden group-hover:block z-50">
-          <div className="bg-background/90 backdrop-blur-sm border border-brand-primary/30 rounded-md p-xs min-w-[180px] flex flex-col gap-[2px]">
-            {items.map((item) => (
-              <LinkComponent
-                key={item.href}
-                href={item.href}
-                className="flex flex-col px-sm py-xs rounded-sm hover:bg-brand-primary/10 transition-colors"
-              >
-                <span className="text-sm text-foreground">{item.label}</span>
-                {item.description && (
-                  <span className="text-xs text-foreground-light/70">{item.description}</span>
-                )}
-              </LinkComponent>
+  // While the menu is open: Esc closes it and returns focus to the chevron button;
+  // focus leaving this item (Tab past the last link, or a click elsewhere) closes it.
+  useEffect(() => {
+    const item = itemRef.current;
+    if (!open || !item) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    const onFocusOut = (event: FocusEvent) => {
+      if (!item.contains(event.relatedTarget as Node | null)) setOpen(false);
+    };
+    item.addEventListener("keydown", onKeyDown);
+    item.addEventListener("focusout", onFocusOut);
+    return () => {
+      item.removeEventListener("keydown", onKeyDown);
+      item.removeEventListener("focusout", onFocusOut);
+    };
+  }, [open]);
+
+  return (
+    <div ref={itemRef} className={cn("relative group", className)}>
+      <div className="flex items-center">
+        <Link
+          href={href}
+          className={cn(
+            "flex items-center px-sm py-xs text-sm text-foreground-light hover:text-foreground transition-colors rounded-md hover:bg-brand-primary/10",
+            hasMenu && "pr-2xs"
+          )}
+        >
+          {label}
+        </Link>
+        {hasMenu && (
+          <button
+            ref={buttonRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls={menuId}
+            aria-label={`${label} menu`}
+            onClick={() => setOpen((value) => !value)}
+            className="flex items-center justify-center p-2xs rounded-md cursor-pointer text-foreground-light hover:text-foreground hover:bg-brand-primary/10 transition-colors"
+          >
+            <ChevronDown size={14} aria-hidden="true" className={headerNavChevronVariants({ open })} />
+          </button>
+        )}
+      </div>
+
+      {hasMenu && (
+        <div id={menuId} className={headerNavMenuVariants({ open })}>
+          <ul className="flex flex-col gap-2xs list-none pl-sm md:p-xs md:min-w-menu md:bg-surface-raised md:border md:border-border md:rounded-md md:shadow-overlay">
+            {items!.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="flex flex-col px-sm py-xs rounded-sm hover:bg-brand-primary/10 transition-colors"
+                >
+                  <span className="text-sm text-foreground">{item.label}</span>
+                  {item.description && <span className="text-xs text-muted">{item.description}</span>}
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
     </div>

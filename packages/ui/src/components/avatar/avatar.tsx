@@ -17,18 +17,16 @@ function getInitials(name?: string) {
 const Avatar: React.FC<AvatarProps> = ({ src, alt = "Avatar", name, className }) => {
   return (
     <span
+      role="img"
+      aria-label={name ?? alt}
       className={cn(
-        "inline-flex items-center justify-center border border-brand-primary/30 bg-brand-primary/10 text-foreground font-semibold select-none overflow-hidden",
+        "inline-flex shrink-0 items-center justify-center border border-brand-primary/30 bg-brand-primary/10 text-foreground font-semibold select-none overflow-hidden",
         "rounded-full",
         className
       )}
-      aria-label={name ?? alt}
     >
-      {src ? (
-        <img src={src} alt={alt} className="w-full h-full object-cover rounded-full" />
-      ) : (
-        <span>{getInitials(name)}</span>
-      )}
+      {/* Initials are direct text so they take the avatar's own size and color, not the global span rule. */}
+      {src ? <img src={src} alt="" className="w-full h-full object-cover rounded-full" /> : getInitials(name)}
     </span>
   );
 };

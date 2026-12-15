@@ -14,7 +14,7 @@ import nav from "../../data/navigation.json";
 const LogoImage = ({ className }: { className?: string }) => (
   <NextImage
     src="/imagery/logo.webp"
-    alt="Company logo"
+    alt="Coding Craftsman Guild"
     width={40}
     height={40}
     className={className}
@@ -26,11 +26,10 @@ const SiteHeader: React.FC = () => {
     <Header>
       <HeaderLogo
         component={LogoImage}
-        title=""
         href="/"
         linkComponent={NextLink}
       />
-      <HeaderNav>
+      <HeaderNav actions={<HeaderThemeToggle />}>
         {nav.links.map((link) => (
           <HeaderNavItem
             key={link.href}
@@ -40,7 +39,6 @@ const SiteHeader: React.FC = () => {
             linkComponent={NextLink}
           />
         ))}
-        <HeaderThemeToggle />
       </HeaderNav>
     </Header>
   );

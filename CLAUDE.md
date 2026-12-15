@@ -48,7 +48,7 @@ Versions: Next 16.5, React 19.3, Tailwind 4.3, TypeScript 6.0 (held below 7: `ty
 
 This project uses **Tailwind CSS v4+** exclusively. Always write v4-style utilities:
 - `bg-linear-to-r` not `bg-gradient-to-r`
-- `shadow-sm` uses v4 scale values
+- Shadow and radius scales were renamed in v4 (`shadow-sm` → `shadow-xs`); this project uses only its own `shadow-raised` / `shadow-overlay`
 - No `tailwind.config.ts` — all theme customization goes in `@theme {}` in CSS
 - Opacity modifiers use slash syntax: `bg-brand-primary/50`, `text-foreground/80`
 - Do not use v3 `JIT`-only syntax or any utilities removed/renamed in v4
@@ -64,7 +64,7 @@ CSS variables are automatically available as Tailwind utility classes.
 - **Light is the default**: the values in `@theme {}`. It applies whenever `data-theme` is not `dark`.
 - **Dark**: `[data-theme="dark"]` on `<html>` overrides the color variables.
 - **Media zones**: `[data-has-background]` re-declares the dark palette. `GridRowContainer` sets it whenever it has a `media` prop, so image/video rows are dark in both themes.
-- **Initial value**: `apps/web/app/layout.tsx` renders `data-theme="white"`. That value is undefined, so the page starts in light.
+- **Initial value**: `apps/web/app/layout.tsx` renders `data-theme="light"`. `color-scheme` is `light` on `:root` and `dark` in the dark block, so native controls and scrollbars follow the theme. `viewport.themeColor` sets the browser chrome color per OS scheme.
 - **Switching**: `HeaderThemeToggle` (`@repo/ui`) sets `data-theme` to `light` / `dark`. It is not persisted and does not read `prefers-color-scheme`.
 - **Brand roles swap**: purple is `brand-primary` in light, gold is `brand-primary` in dark.
 
@@ -76,18 +76,27 @@ Per-theme values for every token: `DESIGN.md` §1–2.
 
 **Colors** — use as `text-{token}`, `bg-{token}`, `border-{token}`:
 - `background` — page background
-- `background-elevated` — cards, modals, elevated surfaces
+- `background-elevated` — alternate sections, header
+- `surface-raised` — cards, menus, mobile nav panel
 - `foreground` — primary text
-- `foreground-light` — secondary/muted text
+- `foreground-light` — body / secondary text
+- `muted` — hints, placeholders, copyright, separators
 - `brand-primary` — primary brand color (swaps between purple/gold per theme)
 - `brand-primary-light` — lighter variant of primary
 - `brand-secondary` — secondary brand color
 - `brand-secondary-light` — lighter variant of secondary
+- `on-brand-primary` / `on-brand-secondary` — text on a filled brand surface
+- `border` / `border-strong` — control and interactive-card borders; hover/focus border
+- `focus` — the global `:focus-visible` outline
+- `field` — form control fill
+- `error` / `success` — validation and status
+- `disabled` / `on-disabled` — disabled fill and text
+- `media-scrim` / `media-scrim-strong` — not themed; only for the `.background-filter` overlay
 
-Opacity variants are supported: `brand-primary/30`, `background/80`, etc.
+Opacity variants are supported: `brand-primary/30`, `surface-raised/80`, etc. Never use Tailwind palette colors (`white`, `gray-*`).
 
 **Typography sizes** — use as `text-{size}`:
-`xs` (12px), `sm` (14px), `base` (16px), `lg` (18px), `xl` (22px),
+`2xs` (11px), `xs` (12px), `sm` (14px), `base` (16px), `lg` (18px), `xl` (22px),
 `2xl` (28px), `3xl` (32px), `4xl` (40px), `5xl` (48px), `6xl` (72px), `7xl` (96px)
 
 **Font families** — use as `font-sans` / `font-serif`:
@@ -97,15 +106,21 @@ Opacity variants are supported: `brand-primary/30`, `background/80`, etc.
 **Font weights** — use as `font-normal`, `font-medium`, `font-semibold`, `font-bold`
 
 **Spacing** — use as `p-{token}`, `m-{token}`, `gap-{token}`:
-`xs` (8px), `sm` (16px), `md` (24px), `lg` (40px), `xl` (64px), `2xl` (96px), `3xl` (128px), `header` (64px — `h-header`, `pt-header`, `-mt-header`)
+`2xs` (4px), `xs` (8px), `sm` (16px), `md` (24px), `lg` (40px), `xl` (64px), `2xl` (96px), `3xl` (128px), `header` (64px — `h-header`, `pt-header`, `-mt-header`)
 
-**Shadows** — no shadow tokens exist and no component uses `shadow-*`. Elevation comes from surface color (`background` vs `background-elevated`), `brand-primary` borders at /30–/50, and glass (`/80`–`/90` fill + `backdrop-blur-sm`).
+**Control heights** — use as `h-control-{size}` / `min-h-control-{size}`: `xs` (28px), `sm` (36px), `md` (44px), `lg` (52px), `xl` (60px). Buttons and form controls use these; `md` is the minimum touch target.
+
+**Shadows** — `shadow-raised` (cards) and `shadow-overlay` (dropdowns, mobile nav panel, skip link). Do not use Tailwind's default `shadow-*` scale. Elevation also comes from surface color (`background` → `background-elevated` → `surface-raised`), borders and glass (`/80` fill + `backdrop-blur-sm`).
 
 **Border radius** — use as `rounded-{token}`:
 `none` (0), `sm` (4px), `md` (8px), `lg` (12px), `full` (999px)
 
 **Layout** — special utility classes:
 - `max-w-container` → `1280px` — the standard max-width constraint for all page content. Never use `max-w-[1280px]` or any other arbitrary max-width. New design tokens go in `@theme {}` in `apps/web/styles/theme.css`.
+- `max-w-measure` → `60ch` — line length for long-form paragraphs.
+- `min-w-menu` → `180px` — nav dropdown width.
+
+**Focus** — `theme.css` sets a global `:focus-visible` outline (`2px solid var(--color-focus)`, offset 2px). Never add `outline-none` or a `focus:ring-*` replacement in components.
 
 ---
 
@@ -155,7 +170,7 @@ export type { FooProps };
 
 **Client components:** Add `"use client"` only when needed (interactivity, hooks). Prefer server components by default.
 
-**Accessibility:** Always include `aria-label` on non-text interactive elements. Use semantic HTML.
+**Accessibility:** Always include `aria-label` on non-text interactive elements. Use semantic HTML. Decorative icons get `aria-hidden="true"`. Navigation is a link, never a `<button>`: use `<Button asChild><NextLink …/></Button>`. Respect `prefers-reduced-motion` (`usePrefersReducedMotion` in `packages/ui/src/lib/use-reduced-motion.ts`).
 
 **No stories or tests currently.** Do not add them unless asked.
 
@@ -255,7 +270,7 @@ Every component in `packages/ui` must consume theme tokens. Never hardcode value
 Every page row is built from three `@repo/ui` components, nested row → column → section:
 
 - **`GridRowContainer`** (`components/container/grid-row-container.tsx`) — full-width outer surface. Owns `bgColor`, `border` and `media`. Its inner div owns the page constraint and grid: `max-w-container mx-auto px-sm md:px-md grid grid-cols-12`. `className` is applied to that **inner** div. With `media` it renders `Background`, adds `overflow-hidden`, and sets `data-has-background`, which forces the dark palette.
-- **`GridColumnContainer`** (`components/container/grid-column-container.tsx`) — `col-span-N` on the row grid. Not responsive.
+- **`GridColumnContainer`** (`components/container/grid-column-container.tsx`) — column span on the row grid. Responsive: a number N < 12 is full width below `md` and N columns from `md`; an object sets breakpoints (`{ base: 12, lg: 8 }`).
 - **`Section`** (`components/section/section.tsx`) — `<section class="grid grid-cols-12 relative z-20">` plus `py`. It has no max-width or horizontal padding; those come from `GridRowContainer`.
 
 ```tsx
@@ -296,8 +311,10 @@ Some app sections own their row: `StandardBannerSection`, `TextImageSection` and
 - `className` — merged onto the inner `max-w-container` grid div.
 
 **`GridColumnContainer` props:**
-- `colSpan` — `1`–`12`, default `12`.
+- `colSpan` — `ResponsiveColSpan`: `1`–`12` (default `12`), or `{ base?, sm?, md?, lg? }` with each value `1`–`12` (`base` defaults to 12). Helpers live in `packages/ui/src/lib/col-span.ts`.
 - `className`.
+
+**Gaps on 12-track grids:** `gap-x-*` is added between all 12 tracks, so a large horizontal gap squeezes columns on small screens. Use `gap-y-*` at every width and add `gap-x-*` only from the breakpoint where columns sit side by side (`md:gap-x-xl`, `lg:gap-x-xl`).
 
 **`Section` props:**
 - `py` — `"none"` (default) | `"xs"` | `"sm"` | `"md"` | `"lg"` | `"xl"` | `"2xl"` | `"3xl"`.
@@ -331,28 +348,30 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 
 | Component | Folder | Notes |
 |-----------|--------|-------|
-| Button | `button/` | `variant` filled/outlined/ghost × `size` xs–xl × `color` primary/secondary/neutral; defaults outlined/md/primary; `forwardRef` |
+| Button | `button/` | `variant` filled/outlined/ghost × `size` xs–xl × `color` primary/secondary/neutral, `glass` bool; defaults outlined/md/primary/false; `asChild` renders the child link with button styles; `forwardRef` |
 | ButtonsContainer | `buttons-container/` | `layout` horizontal/vertical; `flex gap-sm` |
-| Card | `card/` | Composite: Card (`variant` vertical/horizontal), CardIcon, CardImage, CardContent, CardCtaLink (renders a `<span>`; `href` is accepted but unused) |
-| Tag | `tag/` | `variant` default/small/xsmall; uppercase pill eyebrow |
-| Avatar | `avatar/` | Image with initials fallback; size set by consumer |
-| ProfileCard | `profile-card/` | Compact craftsman card: Avatar + name/role/bio |
-| Breadcrumbs | `breadcrumbs/` | `items: {label, href?}[]`, `linkComponent?` |
-| Carousel3D / Carousel | `carousel/` | Swiper 3D coverflow; both names exported |
+| Card | `card/` | Composite: Card (`variant` vertical/horizontal, `interactive` bool), CardIcon, CardImage (`fallback` slot), CardContent (`as` heading, default h3), CardCtaLink (real link when `href` is set; `context` sr-only suffix; `stretched` makes the card clickable; `linkComponent`) |
+| Tag | `tag/` | `variant` default/small; uppercase pill eyebrow |
+| Avatar | `avatar/` | `role="img"` span, image or initials; size and initials size set by consumer |
+| ProfileCard | `profile-card/` | Compact craftsman card: Avatar + name/role/bio; `as` heading (default h3) |
+| Breadcrumbs | `breadcrumbs/` | `items: {label, href?}[]`, `linkComponent?`; `<ol>`, last item `aria-current="page"` |
+| Carousel3D | `carousel/` | Swiper 3D coverflow + A11y; `autoplay` default false, pause button and reduced-motion handling when on; `label` |
 | Code | `code/` | Minimal `<code>` wrapper |
 | Video | `video/` | HTML5 video wrapper |
 | Background | `background/` | Absolute media overlay with `.background-filter`. `media: MediaProp`: video renders inline, image renders `media.component` with className injected |
 | GridRowContainer | `container/` | Full-width row: `bgColor`, `border`, `media`; inner `max-w-container` 12-col grid |
-| GridColumnContainer | `container/` | `colSpan` 1–12 |
+| GridColumnContainer | `container/` | `colSpan` 1–12 or responsive object |
 | Section | `section/` | `<section>` 12-col grid + `py` |
-| Input | `form/` | Glass `bg-gray-500/20 backdrop-blur-sm`; `size` sm/md/lg; `forwardRef` |
-| Textarea | `form/` | Same base as Input; no size variant; `forwardRef` |
-| Select | `form/` | Same base as Input + ChevronDown overlay; `size` sm/md/lg; `isEmpty` prop for placeholder color; `forwardRef` |
-| FormFieldset | `form/` | `<fieldset>` + `<label>` wrapper |
-| Header, HeaderLogo, HeaderNav, HeaderNavItem, HeaderThemeToggle | `header/` | Sticky glass header in a `GridRowContainer border="bottom"`; nav items with hover dropdown; theme toggle |
-| Footer, FooterColumn, FooterLogo, FooterLinks, FooterText, FooterCopyright | `footer/` | Footer in a `GridRowContainer bgColor="background" border="top"` |
+| Input | `form/` | `bg-field border-border`, `aria-invalid:border-error`; `size` sm/md/lg (`h-control-*`); `forwardRef` |
+| Textarea | `form/` | Same base as Input; `resize` none/vertical; `forwardRef` |
+| Select | `form/` | Same base as Input + ChevronDown overlay; `size` sm/md/lg; muted while the empty option is selected (CSS, no prop); `forwardRef` |
+| FormField | `form/` | Label + one control + `hint` / `error`; wires `id`, `required`, `aria-describedby`, `aria-invalid` |
+| FormFieldset | `form/` | `<fieldset>` + `<legend>` for groups |
+| Header, HeaderLogo, HeaderNav, HeaderNavItem, HeaderThemeToggle | `header/` | Sticky glass header in a `GridRowContainer border="bottom"`; HeaderNav has `actions` and a mobile menu panel below `md`; nav items open by hover, keyboard or tap; theme toggle |
+| Footer, FooterColumn, FooterLogo, FooterLinks, FooterText, FooterCopyright | `footer/` | Footer in a `GridRowContainer bgColor="background" border="top"`; FooterColumn takes a responsive `colSpan`; FooterLinks `as` heading (default h3) |
+| DefaultLink | `lib/link.tsx` | Plain `<a>` fallback for every `linkComponent` prop; exports `LinkComponent`, `LinkComponentProps` |
 
-Removed: `Image` (replaced by `ImageMedia.component`), `Container` / `GridContainer` (replaced by `GridRowContainer` + `GridColumnContainer` + `Section`).
+Removed: `Image` (replaced by `ImageMedia.component`), `Container` / `GridContainer` (replaced by `GridRowContainer` + `GridColumnContainer` + `Section`), the `Carousel` alias, Tag `xsmall`, Select `isEmpty`.
 
 ### Next Components to Build (priority order)
 
@@ -380,6 +399,9 @@ Removed: `Image` (replaced by `ImageMedia.component`), `Container` / `GridContai
 - Never import `Background` from `apps/web/app/components/` — it has been moved to `@repo/ui`.
 - Do not run `pnpm build` on `packages/ui` — it has no build step; the web app transpiles it directly.
 - Never use `font-sans` or `font-serif` in component classNames — font families belong in `typography.css` only. Use the right HTML element instead.
+- Never remove the focus outline (`outline-none`, `focus:outline-none`). The global `:focus-visible` rule styles focus.
+- Never wrap a link in a `<button>` or a button in a link. Use `Button asChild`.
+- Never skip heading levels to get a smaller size. Pick the level from the outline and set `text-*`.
 
 ---
 

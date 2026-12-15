@@ -1,0 +1,112 @@
+[
+  {
+    "antipattern": "hero-eyebrow-chip",
+    "name": "Hero eyebrow / pill chip",
+    "description": "A tiny uppercase letter-spaced label sitting immediately above an oversized hero headline — or the same shape rendered as a pill chip — is now the default AI SaaS hero. Drop the eyebrow, integrate the kicker into the headline, or run it as a navigation breadcrumb instead.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/",
+    "line": 0,
+    "snippet": "eyebrow chip (pill-chip) \"The Coding Craftsman Guild\" above h1 \"We EngineerDigital Excellence.\"",
+    "selector": "div.relative.w-full:nth-of-type(1) > div.max-w-container.mx-auto > div.min-w-0.col-span-12 > section.grid.grid-cols-12 > div.min-w-0.col-span-12 > span.inline-flex.items-center"
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/",
+    "line": 0,
+    "snippet": "54x54px icon tile above h3 \"Software Craft\"",
+    "selector": "div.relative.w-full:nth-of-type(3) > div.max-w-container.mx-auto > div.min-w-0.col-span-12 > section.grid.grid-cols-12 > div.min-w-0.col-span-12:nth-of-type(2) > ul.grid.grid-cols-12 > li.col-span-12.md\\:col-span-6:nth-of-type(1) > div.relative.flex > div.flex.flex-col > h3.text-xl"
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/",
+    "line": 0,
+    "snippet": "54x54px icon tile above h3 \"Cloud Craft\"",
+    "selector": "div.relative.w-full:nth-of-type(3) > div.max-w-container.mx-auto > div.min-w-0.col-span-12 > section.grid.grid-cols-12 > div.min-w-0.col-span-12:nth-of-type(2) > ul.grid.grid-cols-12 > li.col-span-12.md\\:col-span-6:nth-of-type(2) > div.relative.flex > div.flex.flex-col > h3.text-xl"
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/",
+    "line": 0,
+    "snippet": "54x54px icon tile above h3 \"Intelligence Craft\"",
+    "selector": "div.relative.w-full:nth-of-type(3) > div.max-w-container.mx-auto > div.min-w-0.col-span-12 > section.grid.grid-cols-12 > div.min-w-0.col-span-12:nth-of-type(2) > ul.grid.grid-cols-12 > li.col-span-12.md\\:col-span-6:nth-of-type(3) > div.relative.flex > div.flex.flex-col > h3.text-xl"
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/",
+    "line": 0,
+    "snippet": "54x54px icon tile above h3 \"Native Craft\"",
+    "selector": "div.relative.w-full:nth-of-type(3) > div.max-w-container.mx-auto > div.min-w-0.col-span-12 > section.grid.grid-cols-12 > div.min-w-0.col-span-12:nth-of-type(2) > ul.grid.grid-cols-12 > li.col-span-12.md\\:col-span-6:nth-of-type(4) > div.relative.flex > div.flex.flex-col > h3.text-xl"
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/",
+    "line": 0,
+    "snippet": "54x54px icon tile above h3 \"Experience Craft\"",
+    "selector": "div.relative.w-full:nth-of-type(3) > div.max-w-container.mx-auto > div.min-w-0.col-span-12 > section.grid.grid-cols-12 > div.min-w-0.col-span-12:nth-of-type(2) > ul.grid.grid-cols-12 > li.col-span-12.md\\:col-span-6:nth-of-type(5) > div.relative.flex > div.flex.flex-col > h3.text-xl"
+  },
+  {
+    "antipattern": "icon-tile-stack",
+    "name": "Icon tile stacked above heading",
+    "description": "A small rounded-square icon container above a heading is the universal AI feature-card template — every generator outputs this exact shape. Try a side-by-side icon and heading, or let the icon sit in flow without its own container.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/",
+    "line": 0,
+    "snippet": "54x54px icon tile above h3 \"Delivery Craft\"",
+    "selector": "div.relative.w-full:nth-of-type(3) > div.max-w-container.mx-auto > div.min-w-0.col-span-12 > section.grid.grid-cols-12 > div.min-w-0.col-span-12:nth-of-type(2) > ul.grid.grid-cols-12 > li.col-span-12.md\\:col-span-6:nth-of-type(6) > div.relative.flex > div.flex.flex-col > h3.text-xl"
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/",
+    "line": 0,
+    "snippet": "Primary font: inter (85% of text)",
+    "selector": "body"
+  },
+  {
+    "antipattern": "monotonous-spacing",
+    "name": "Monotonous spacing",
+    "description": "The same spacing value used everywhere — no rhythm, no variation. Use tight groupings for related items and generous separations between sections.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://localhost:3100/",
+    "line": 0,
+    "snippet": "~24px used 12/13 times (92%)",
+    "selector": "body"
+  },
+  {
+    "antipattern": "low-contrast",
+    "name": "Low contrast text",
+    "description": "Text does not meet WCAG AA contrast requirements (4.5:1 for body, 3:1 for large text). Increase the contrast between text and background.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "http://localhost:3100/",
+    "line": 0,
+    "snippet": "browser contrast 1.4:1 median 1.4:1 (need 4.5:1) via canvas-video-underlay \"A curated network of elite craftsmen specializing in software, cloud, design, an\"",
+    "selector": "div.min-w-0.col-span-12 > p.max-w-measure"
+  }
+]

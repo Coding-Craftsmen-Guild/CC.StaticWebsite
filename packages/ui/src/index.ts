@@ -15,3 +15,5 @@ export * from "./components/profile-card";
 export * from "./components/footer";
 export * from "./components/header";
 export { cn } from "./lib/utils";
+export { DefaultLink } from "./lib/link";
+export type { LinkComponent, LinkComponentProps } from "./lib/link";

@@ -1,49 +1,39 @@
 import { cn } from "../../lib/utils";
+import { DefaultLink, type LinkComponent } from "../../lib/link";
 
 interface FooterLink {
   label: string;
   href: string;
 }
 
-const defaultLinkComponent: React.ComponentType<{
-  href: string;
-  className?: string;
-  children: React.ReactNode;
-}> = ({ href, className, children }) => (
-  <a href={href} className={className}>
-    {children}
-  </a>
-);
-
 interface FooterLinksProps {
   title: string;
   links: FooterLink[];
-  linkComponent?: React.ComponentType<{
-    href: string;
-    className?: string;
-    children: React.ReactNode;
-  }>;
+  /** Heading element for the title. The visual size stays `text-lg`. */
+  as?: "h2" | "h3" | "h4" | "h5";
+  linkComponent?: LinkComponent;
   className?: string;
 }
 
 const FooterLinks: React.FC<FooterLinksProps> = ({
   title,
   links,
-  linkComponent: LinkComponent = defaultLinkComponent,
+  as: Heading = "h3",
+  linkComponent: Link = DefaultLink,
   className,
 }) => {
   return (
     <div className={cn("flex flex-col gap-xs", className)}>
-      <h5>{title}</h5>
+      <Heading className="text-lg">{title}</Heading>
       <ul className="flex flex-col gap-xs list-none">
-        {links.map((link, i) => (
-          <li key={i}>
-            <LinkComponent
+        {links.map((link) => (
+          <li key={`${link.label}-${link.href}`}>
+            <Link
               href={link.href}
               className="text-sm text-foreground-light hover:text-foreground transition-colors"
             >
               {link.label}
-            </LinkComponent>
+            </Link>
           </li>
         ))}
       </ul>

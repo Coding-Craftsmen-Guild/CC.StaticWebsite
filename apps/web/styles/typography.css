@@ -4,6 +4,14 @@
     @apply text-foreground-light font-sans text-base font-normal;
   }
 
+  h1, h2, h3, h4, h5 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   /* H1 - Responsive: text-6xl on desktop, text-4xl on mobile */
   h1 {
     @apply text-foreground font-serif text-4xl font-bold;

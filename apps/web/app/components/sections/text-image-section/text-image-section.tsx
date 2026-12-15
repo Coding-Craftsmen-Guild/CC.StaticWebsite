@@ -28,13 +28,13 @@ const TextImageSection: React.FC<TextImageSectionProps> = ({
   border = "none",
 }) => {
   return (
-    <GridRowContainer bgColor={bgColor} border={border} className="gap-xl">
-      <GridColumnContainer colSpan={6} className={cn(imagePosition === "left" ? "order-2" : "")}>
+    <GridRowContainer bgColor={bgColor} border={border} className="md:gap-x-xl">
+      <GridColumnContainer colSpan={6} className={cn(imagePosition === "left" && "md:order-2")}>
         <TextSection tag={tag} heading={heading} paragraph={paragraph} button={button} py={py} />
       </GridColumnContainer>
       <GridColumnContainer
         colSpan={6}
-        className={cn("flex items-center", imagePosition === "left" && "order-1")}
+        className={cn("flex items-center pb-2xl md:pb-0", imagePosition === "left" && "md:order-1")}
       >
         <NextImage
           src={imageSrc}

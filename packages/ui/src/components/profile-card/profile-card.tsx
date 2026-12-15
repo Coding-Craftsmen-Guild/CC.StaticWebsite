@@ -1,4 +1,3 @@
-import { cn } from "../../lib/utils";
 import { Avatar } from "../avatar";
 import { Card } from "../card";
 
@@ -6,24 +5,18 @@ interface ProfileCardProps {
   name: string;
   role: string;
   bio?: string;
+  /** Heading element for the name. The visual size stays `text-lg`. */
+  as?: "h2" | "h3" | "h4" | "h5";
   className?: string;
 }
 
-const ProfileCard: React.FC<ProfileCardProps> = ({ name, role, bio, className }) => {
+const ProfileCard: React.FC<ProfileCardProps> = ({ name, role, bio, as: Heading = "h3", className }) => {
   return (
-    <Card
-      className={cn(
-        "flex flex-row items-center gap-md p-sm",
-        className
-      )}
-    >
-      <Avatar
-        name={name}
-        className="w-14 h-14"
-      />
-      <div className="flex flex-col">
-        <h5>{name}</h5>
-        <label className="text-brand-primary text-xs uppercase">{role}</label>
+    <Card variant="horizontal" className={className}>
+      <Avatar name={name} className="size-14" />
+      <div className="flex flex-col min-w-0">
+        <Heading className="text-lg">{name}</Heading>
+        <p className="text-brand-primary text-xs uppercase tracking-wide">{role}</p>
         {bio && <p className="text-sm truncate pt-xs">{bio}</p>}
       </div>
     </Card>

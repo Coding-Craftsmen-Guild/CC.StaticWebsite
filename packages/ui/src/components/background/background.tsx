@@ -1,4 +1,4 @@
-import { Video } from "../video";
+import { BackgroundVideo } from "./background-video";
 
 type ImageMedia = {
   kind: "image";
@@ -24,14 +24,7 @@ const Background: React.FC<BackgroundProps> = ({ media }) => {
   if (media.kind === "video") {
     return (
       <div className="background-filter absolute inset-0 z-10">
-        <Video
-          className={videoClassName}
-          autoPlay={true}
-          muted={true}
-          loop={true}
-          src={media.src}
-          thumbnail={media.thumbnail}
-        />
+        <BackgroundVideo className={videoClassName} src={media.src} thumbnail={media.thumbnail} />
       </div>
     );
   }
@@ -40,7 +33,7 @@ const Background: React.FC<BackgroundProps> = ({ media }) => {
 
   return (
     <div className="background-filter absolute inset-0 z-10">
-      <MediaComponent className="w-full object-cover" />
+      <MediaComponent className="w-full h-full object-cover" />
     </div>
   );
 };

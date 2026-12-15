@@ -196,3 +196,26 @@ The order puts foundations first. Tokens and responsive primitives come early, s
 - Theme persistence and `prefers-color-scheme` (T7). This is a behaviour change rather than a style fix.
 - The detector's design-judgment rules in §3.2 (Inter, the eyebrow chip, icon tiles). They conflict with the templates, so `project-style` keeps them unless you decide otherwise.
 - The em-dash density in the guild copy (A7). This is a content decision.
+
+## 5. Fix status (branch `design-review-fixes`)
+
+All ten fixes in §4 are done on the `design-review-fixes` branch. `DESIGN.md`, `CLAUDE.md` and the `project-style` skill now describe the code after the fixes. Screenshots and detector output after the fixes are in `design-review/after/`.
+
+| # | Status | Notes |
+|---|---|---|
+| 1 | Done | `GridColumnContainer` takes a responsive `colSpan` (`lib/col-span.ts`). Sections and the footer use responsive spans. 12-track grids use `gap-y-*` plus `gap-x-*` from a breakpoint. No horizontal overflow at 390px on either template in either theme. |
+| 2 | Done | `HeaderNav` has a mobile menu panel below `md` (opens with a button that sets `aria-expanded`, closes on Esc or a link click) and an `actions` slot. The theme toggle stays visible. |
+| 3 | Done | Tokens added: `surface-raised`, `muted`, `on-brand-*`, `border`/`border-strong`, `focus`, `field`, `error`, `success`, `disabled`/`on-disabled`, `media-scrim*`, `shadow-raised`/`shadow-overlay`, `2xs`, `control-*`, `measure`, `menu`. `main`/`side` removed. `data-theme="light"`, `color-scheme`, `viewport.themeColor`. |
+| 4 | Done | A global `:focus-visible` outline uses the `focus` token. The skip link is the first Tab stop and moves to `main#main`. |
+| 5 | Done | Nav items have a chevron disclosure button (`aria-expanded`). Esc closes the menu and returns focus, and the menu also closes when focus leaves it. |
+| 6 | Done | `FormField` handles hint, error and `aria-invalid`. Textarea uses CVA. `isEmpty` removed. The contact form is a real `<form>` that validates and moves focus to the first error. |
+| 7 | Done | `Button asChild`, and `CardCtaLink` is a real link (stretched, with sr-only `context`). Hover styles apply only to `Card interactive`. `select-none` removed. |
+| 8 | Done | Text uses the `muted` and `border` tokens, and media text sits over a stronger scrim. The detector still flags the hero paragraph, but that is a false positive: it samples the unfiltered video frame. Measured contrast is 10.5–11.1:1 against the median background and 7.4:1 against the brightest pixel. |
+| 9 | Done | `usePrefersReducedMotion` respects reduced motion for the hero video and the carousel. The carousel has autoplay off by default, a pause button, and responsive `slidesPerView`. Video has `playsInline`. |
+| 10 | Done | `surface-raised` with `shadow-raised` for cards. `as` heading props (default h3). Measure token and `text-wrap`. Control heights. `text-2xs` is 11px, not 10px, so the small text stays legible. `DefaultLink` deduped. `CardImage` has a `fallback` slot. 404 links, `objectFit` and metadata fixed. |
+
+Detector findings went from 182 to 48. Most of the remaining 48 come from the rules listed below as not done, plus the 4 low-contrast false positives.
+
+**Not done, still for you to decide:** T7 theme persistence and `prefers-color-scheme`; the §3.2 design-judgment rules (Inter, eyebrow chip, icon tiles, monotonous spacing); the A7 em-dash copy.
+
+**API changes:** `FormFieldset` now takes `legend`. `CardImage` takes `fallback` as a slot. The `Carousel` alias, Tag `xsmall` and Select `isEmpty` are removed. `Carousel3D` `autoplay` now defaults to false. `CardContent`, `ProfileCard` and `FooterLinks` render `h3` by default.

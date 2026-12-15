@@ -1,24 +1,12 @@
 import { cn } from "../../lib/utils";
-
-const defaultLinkComponent: React.ComponentType<{
-  href: string;
-  className?: string;
-  children: React.ReactNode;
-}> = ({ href, className, children }) => (
-  <a href={href} className={className}>
-    {children}
-  </a>
-);
+import { DefaultLink, type LinkComponent } from "../../lib/link";
 
 interface HeaderLogoProps {
   component: React.ComponentType<{ className?: string }>;
-  title: string;
+  /** Text shown next to the logo. Omit for a logo-only mark; then give the logo image a meaningful alt. */
+  title?: string;
   href?: string;
-  linkComponent?: React.ComponentType<{
-    href: string;
-    className?: string;
-    children: React.ReactNode;
-  }>;
+  linkComponent?: LinkComponent;
   className?: string;
 }
 
@@ -26,14 +14,14 @@ const HeaderLogo: React.FC<HeaderLogoProps> = ({
   component: Component,
   title,
   href = "/",
-  linkComponent: LinkComponent = defaultLinkComponent,
+  linkComponent: Link = DefaultLink,
   className,
 }) => {
   return (
-    <LinkComponent href={href} className={cn("flex items-center gap-xs", className)}>
+    <Link href={href} className={cn("flex shrink-0 items-center gap-xs rounded-md", className)}>
       <Component className="h-10 w-auto" />
-      <span className="text-base text-foreground font-semibold">{title}</span>
-    </LinkComponent>
+      {title && <span className="text-base text-foreground font-semibold">{title}</span>}
+    </Link>
   );
 };
 

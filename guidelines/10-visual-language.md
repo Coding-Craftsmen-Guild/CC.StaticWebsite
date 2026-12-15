@@ -1,5 +1,11 @@
 # Visual Language
 
+> **As built.** This file is design intent. The implemented values are in `../DESIGN.md`. Where they differ today:
+> - **Color**: light is the default theme, with a light lavender page, white raised surfaces and a purple primary accent. Dark is a deep purple page with a gold primary accent. Gold and purple swap roles between themes, so "gold for primary actions" holds in dark only.
+> - **Buttons**: a filled primary button is `brand-primary` with **white** text in both themes (purple in light, gold in dark). The default button style is outlined.
+> - **Glass**: used on `Card` (`bg-background/80`), the header and the nav dropdown, all with `backdrop-blur-sm` and a `brand-primary/30` border.
+> - **Shadows**: none. "Soft elevation" on hover is a lighter surface plus a stronger border.
+
 The visual style should communicate **premium quality, modern engineering, and refined craftsmanship**.
 
 The interface should feel similar to:

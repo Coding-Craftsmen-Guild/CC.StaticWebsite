@@ -11,6 +11,18 @@ pnpm + Turbo monorepo. Two workspace apps, three packages:
 
 `packages/ui` is consumed in `apps/web` as `@repo/ui`. The web app transpiles it directly (no build step needed for the package).
 
+**Toolchain:** Node 26.15.0 and pnpm 12.29.0, pinned in `mise.toml` (and `packageManager` / `engines` in `package.json`). mise is not activated in the shell, so run tools through it:
+
+```bash
+~/.local/bin/mise exec -- pnpm install
+~/.local/bin/mise exec -- pnpm dev          # turbo → next dev --port 3000
+~/.local/bin/mise exec -- pnpm build
+~/.local/bin/mise exec -- pnpm lint         # eslint --max-warnings 0 in every package
+~/.local/bin/mise exec -- pnpm check-types  # web: next typegen && tsc --noEmit
+```
+
+Versions: Next 16.5, React 19.3, Tailwind 4.3, TypeScript 6.0 (held below 7: `typescript-eslint` and `eslint-config-next` support `<6.1`, and the TS 7 package ships no compiler API, which `next build`'s type check loads), ESLint 9.39 (held below 10: `eslint-config-next`'s react / jsx-a11y / import plugins do not support ESLint 10 yet).
+
 ---
 
 ## Architecture Rules
@@ -27,8 +39,8 @@ pnpm + Turbo monorepo. Two workspace apps, three packages:
 
 **Path aliases — always use these, never relative cross-package paths:**
 - `@repo/ui` → `packages/ui/src/index.ts`
-- `@repo/ui/*` → `packages/ui/src/*.tsx`
-- `@me*` → `apps/web/*` (web-app-internal)
+- `@repo/ui/*` → `packages/ui/src/*` (tsconfig path; the package `exports` map resolves `./*` to `./src/*.tsx`)
+- `@me*` → `apps/web/*` (web-app-internal, e.g. `@me/app/data/page-content`)
 
 ---
 
@@ -48,7 +60,15 @@ This project uses **Tailwind CSS v4+** exclusively. Always write v4-style utilit
 Theme defined in `apps/web/styles/theme.css` using Tailwind v4 `@theme {}` block.
 CSS variables are automatically available as Tailwind utility classes.
 
-**Dark mode:** `data-theme="dark"` attribute on `<html>`. Currently hardcoded dark. Variables in `[data-theme="dark"]` block override the defaults.
+**Themes:** two, light and dark. Only color tokens change between them.
+- **Light is the default**: the values in `@theme {}`. It applies whenever `data-theme` is not `dark`.
+- **Dark**: `[data-theme="dark"]` on `<html>` overrides the color variables.
+- **Media zones**: `[data-has-background]` re-declares the dark palette. `GridRowContainer` sets it whenever it has a `media` prop, so image/video rows are dark in both themes.
+- **Initial value**: `apps/web/app/layout.tsx` renders `data-theme="white"`. That value is undefined, so the page starts in light.
+- **Switching**: `HeaderThemeToggle` (`@repo/ui`) sets `data-theme` to `light` / `dark`. It is not persisted and does not read `prefers-color-scheme`.
+- **Brand roles swap**: purple is `brand-primary` in light, gold is `brand-primary` in dark.
+
+Per-theme values for every token: `DESIGN.md` §1–2.
 
 **Never hardcode colors, spacing, radius, or font sizes. Always reference theme tokens.**
 
@@ -77,7 +97,9 @@ Opacity variants are supported: `brand-primary/30`, `background/80`, etc.
 **Font weights** — use as `font-normal`, `font-medium`, `font-semibold`, `font-bold`
 
 **Spacing** — use as `p-{token}`, `m-{token}`, `gap-{token}`:
-`xs` (8px), `sm` (16px), `md` (24px), `lg` (40px), `xl` (64px), `2xl` (96px), `3xl` (128px)
+`xs` (8px), `sm` (16px), `md` (24px), `lg` (40px), `xl` (64px), `2xl` (96px), `3xl` (128px), `header` (64px — `h-header`, `pt-header`, `-mt-header`)
+
+**Shadows** — no shadow tokens exist and no component uses `shadow-*`. Elevation comes from surface color (`background` vs `background-elevated`), `brand-primary` borders at /30–/50, and glass (`/80`–`/90` fill + `backdrop-blur-sm`).
 
 **Border radius** — use as `rounded-{token}`:
 `none` (0), `sm` (4px), `md` (8px), `lg` (12px), `full` (999px)
@@ -101,7 +123,9 @@ hero-banner/
 └── index.ts          ← export { default } from "./hero-banner";
 ```
 
-This applies to both `packages/ui/src/components/` and `apps/web/app/components/`.
+This applies to both `packages/ui/src/components/` and `apps/web/app/components/`. The barrel differs:
+- `apps/web/app/components/**/index.ts` — `export { default } from "./x";` (app sections are default exports).
+- `packages/ui/src/components/**/index.ts` — named re-exports: `export * from "./x";` or `export { X, xVariants } from "./x"; export type { XProps } from "./x";`. A folder may hold several files (`card/`, `header/`, `footer/`, `form/`, `container/`).
 
 ```typescript
 interface FooProps {
@@ -228,55 +252,56 @@ Every component in `packages/ui` must consume theme tokens. Never hardcode value
 
 ### Section Layout Pattern
 
-Every page section uses `Container` + `Section` from `@repo/ui`. These are two separate responsibilities:
+Every page row is built from three `@repo/ui` components, nested row → column → section:
 
-- **`Container`** — full-width outer surface. Owns `bgColor`, `border`, and `media` (background). Always the outermost page-level element.
-- **`Section`** — constrained inner content area. Owns `max-w-container mx-auto px-sm md:px-md relative z-20` and `py`. Always a direct child of `Container`.
-
-Never use a raw `div` wrapper for sections, and never nest `Section` inside another `Section`.
+- **`GridRowContainer`** (`components/container/grid-row-container.tsx`) — full-width outer surface. Owns `bgColor`, `border` and `media`. Its inner div owns the page constraint and grid: `max-w-container mx-auto px-sm md:px-md grid grid-cols-12`. `className` is applied to that **inner** div. With `media` it renders `Background`, adds `overflow-hidden`, and sets `data-has-background`, which forces the dark palette.
+- **`GridColumnContainer`** (`components/container/grid-column-container.tsx`) — `col-span-N` on the row grid. Not responsive.
+- **`Section`** (`components/section/section.tsx`) — `<section class="grid grid-cols-12 relative z-20">` plus `py`. It has no max-width or horizontal padding; those come from `GridRowContainer`.
 
 ```tsx
-// Standard pattern
-<Container bgColor="background-elevated" border="top">
-  <Section py="2xl" className="flex flex-col gap-md">
-    {children}
-  </Section>
-</Container>
+// Page level (templates: apps/web/app/page.tsx, apps/web/app/guild/page.tsx)
+<GridRowContainer bgColor="background-elevated" border="top">
+  <GridColumnContainer colSpan={12}>
+    <CardListingSection {...props} />  {/* renders <Section py="2xl"> */}
+  </GridColumnContainer>
+</GridRowContainer>
 
-// With video background
-<Container bgColor="background" media={{ kind: "video", src: bgVideo }}>
-  <Section py="3xl" className="min-h-screen flex flex-col justify-center items-center gap-md text-center">
-    {children}
-    {/* absolute children are relative to Section (position: relative) */}
-    <div className="absolute bottom-9 ...">SCROLL</div>
-  </Section>
-</Container>
+// Inside an app section component
+<Section py="2xl" className="gap-md">
+  <GridColumnContainer colSpan={12}>…</GridColumnContainer>
+</Section>
 
-// With image background — define component outside JSX for a stable reference.
-// In apps/web, prefer next/image for performance.
-const BgImage = ({ className }: { className?: string }) => (
-  <NextImage src={bgImage} alt="" fill className={cn("object-cover", className)} />
-);
+// With image background. Define the media outside JSX so the reference is stable.
+// In apps/web use next/image; packages/ui has no dependency on it.
+const contactMedia: MediaProp = {
+  kind: "image",
+  component: ({ className }) => (
+    <NextImage fill className={className} src={bgImage} alt="" />
+  ),
+};
 
-<Container
-  bgColor="background"
-  border="top"
-  media={{ kind: "image", component: BgImage }}
->
-  <Section py="2xl" className="flex flex-col gap-md">
-    {children}
-  </Section>
-</Container>
+<GridRowContainer bgColor="background" border="top" media={contactMedia}>
+  <GridColumnContainer colSpan={12}>
+    <ContactSection {...contactProps} />
+  </GridColumnContainer>
+</GridRowContainer>
 ```
 
-**`Container` props:**
-- `bgColor` — `"background"` | `"background-elevated"`. Default: `"background"`.
-- `border` — `"none"` (default) | `"top"` (brand-primary/50 top border)
-- `media` — `MediaProp` discriminated union. Either `{ kind: "video"; src: string; thumbnail?: string }` or `{ kind: "image"; component: React.ComponentType<{ className?: string }> }`. Background passes its own className to the component. In `apps/web`, use `next/image` as the component — `packages/ui` has no dependency on it.
+Some app sections own their row: `StandardBannerSection`, `TextImageSection` and `TextBackgroundSection` render their own `GridRowContainer`. Use them directly at page level without a wrapper (see `DESIGN.md` §3.2).
+
+**`GridRowContainer` props:**
+- `bgColor` — `"none"` (default) | `"background"` | `"background-elevated"`.
+- `border` — `"none"` (default) | `"top"` | `"bottom"`. Both use `border-brand-primary/50`.
+- `media` — `MediaProp` discriminated union: `{ kind: "video"; src: string; thumbnail?: string }` or `{ kind: "image"; component: React.ComponentType<{ className?: string }> }`.
+- `className` — merged onto the inner `max-w-container` grid div.
+
+**`GridColumnContainer` props:**
+- `colSpan` — `1`–`12`, default `12`.
+- `className`.
 
 **`Section` props:**
-- `py` — spacing token for vertical padding: `"xs"` | `"sm"` | `"md"` | `"lg"` | `"xl"` | `"2xl"` | `"3xl"` | `"none"` (default).
-- `className` — additional classes merged onto the constrained div.
+- `py` — `"none"` (default) | `"xs"` | `"sm"` | `"md"` | `"lg"` | `"xl"` | `"2xl"` | `"3xl"`.
+- `className` — merged onto the `<section>` grid.
 
 ### Image Component Pattern
 
@@ -302,26 +327,32 @@ Export `MediaProp`, `ImageMedia`, `VideoMedia` from `@repo/ui` for typed consume
 
 ### Current Component Status
 
-| Component | Status | Notes |
+Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DESIGN.md` §3.1.
+
+| Component | Folder | Notes |
 |-----------|--------|-------|
-| Button | exists | filled/outlined/ghost × xs–xl × primary/secondary/neutral |
-| Card | exists | Composite: Card, CardIcon, CardImage, CardContent, CardCtaLink |
-| Tag | exists | default/small/xsmall variants |
-| Avatar | exists | Image with initials fallback |
-| Carousel3D | exists | Swiper-based 3D coverflow |
-| Code | exists | Minimal `<code>` wrapper |
-| Video | exists | HTML5 video wrapper |
-| Carousel | exists | Alias for Carousel3D — both names exported |
-| Image | removed | Replaced by `component: React.ComponentType<{ className?: string }>` prop on `ImageMedia` |
-| Background | exists | Absolute media overlay; `media: MediaProp` discriminated union — video renders inline, image renders via `media.component` with className injected |
-| Container | exists | Full-width outer surface (`bgColor`, `border`, `media`). Always wraps Section. |
-| Section | exists | Constrained inner content wrapper (`max-w-container`, `px-sm md:px-md`, `py`). Always inside Container. |
-| GridContainer | removed | Absorbed into Container/Section split |
-| Input | exists | Glass effect (`bg-background-elevated/80 backdrop-blur-sm`); size: sm/md/lg; lives in `form/` folder |
-| Textarea | exists | Same base as Input; no height variant — consumer controls rows/height |
-| Select | exists | Same base as Input + appearance-none + ChevronDown icon overlay; `isEmpty` prop for placeholder styling |
-| FormFieldset | exists | Label + children wrapper (`fieldset` element); lives in `form/` folder |
-| ProfileCard | exists | Compact craftsman card — Avatar + name/role/bio; lives in `profile-card/` folder |
+| Button | `button/` | `variant` filled/outlined/ghost × `size` xs–xl × `color` primary/secondary/neutral; defaults outlined/md/primary; `forwardRef` |
+| ButtonsContainer | `buttons-container/` | `layout` horizontal/vertical; `flex gap-sm` |
+| Card | `card/` | Composite: Card (`variant` vertical/horizontal), CardIcon, CardImage, CardContent, CardCtaLink (renders a `<span>`; `href` is accepted but unused) |
+| Tag | `tag/` | `variant` default/small/xsmall; uppercase pill eyebrow |
+| Avatar | `avatar/` | Image with initials fallback; size set by consumer |
+| ProfileCard | `profile-card/` | Compact craftsman card: Avatar + name/role/bio |
+| Breadcrumbs | `breadcrumbs/` | `items: {label, href?}[]`, `linkComponent?` |
+| Carousel3D / Carousel | `carousel/` | Swiper 3D coverflow; both names exported |
+| Code | `code/` | Minimal `<code>` wrapper |
+| Video | `video/` | HTML5 video wrapper |
+| Background | `background/` | Absolute media overlay with `.background-filter`. `media: MediaProp`: video renders inline, image renders `media.component` with className injected |
+| GridRowContainer | `container/` | Full-width row: `bgColor`, `border`, `media`; inner `max-w-container` 12-col grid |
+| GridColumnContainer | `container/` | `colSpan` 1–12 |
+| Section | `section/` | `<section>` 12-col grid + `py` |
+| Input | `form/` | Glass `bg-gray-500/20 backdrop-blur-sm`; `size` sm/md/lg; `forwardRef` |
+| Textarea | `form/` | Same base as Input; no size variant; `forwardRef` |
+| Select | `form/` | Same base as Input + ChevronDown overlay; `size` sm/md/lg; `isEmpty` prop for placeholder color; `forwardRef` |
+| FormFieldset | `form/` | `<fieldset>` + `<label>` wrapper |
+| Header, HeaderLogo, HeaderNav, HeaderNavItem, HeaderThemeToggle | `header/` | Sticky glass header in a `GridRowContainer border="bottom"`; nav items with hover dropdown; theme toggle |
+| Footer, FooterColumn, FooterLogo, FooterLinks, FooterText, FooterCopyright | `footer/` | Footer in a `GridRowContainer bgColor="background" border="top"` |
+
+Removed: `Image` (replaced by `ImageMedia.component`), `Container` / `GridContainer` (replaced by `GridRowContainer` + `GridColumnContainer` + `Section`).
 
 ### Next Components to Build (priority order)
 
@@ -342,9 +373,21 @@ Export `MediaProp`, `ImageMedia`, `VideoMedia` from `@repo/ui` for typed consume
 - Do not compose class names with template literals, string concatenation, or bare `clsx`. Always use `cn()`.
 - Do not create `tailwind.config.ts` — Tailwind v4 config lives in `@theme {}` in `apps/web/styles/theme.css`.
 - Never use `max-w-[1280px]` or any arbitrary max-width — use `max-w-container`.
-- Never wrap page sections in raw `div` grid wrappers — use `Container` + `Section` from `@repo/ui`.
-- Never put `bgColor`, `border`, or `media` on `Section` — those belong on `Container`.
-- Never nest `Section` inside another `Section` — one `Container` contains exactly one `Section`.
+- Never wrap page rows in raw `div` wrappers. Use `GridRowContainer` → `GridColumnContainer` → `Section` from `@repo/ui`.
+- Never put `bgColor`, `border` or `media` on `Section`. They belong on `GridRowContainer`.
+- Never add `max-w-container` or horizontal page padding inside a section. `GridRowContainer` already applies them.
+- Never nest `Section` inside another `Section`.
 - Never import `Background` from `apps/web/app/components/` — it has been moved to `@repo/ui`.
 - Do not run `pnpm build` on `packages/ui` — it has no build step; the web app transpiles it directly.
 - Never use `font-sans` or `font-serif` in component classNames — font families belong in `typography.css` only. Use the right HTML element instead.
+
+---
+
+## UI work
+
+For any UI, component, or styling change:
+
+- **`DESIGN.md`** — the visual system as it exists in code: tokens per theme, component inventory, layout patterns from the two reference templates (`apps/web/app/page.tsx`, `apps/web/app/guild/page.tsx`).
+- **`.claude/skills/project-style/SKILL.md`** — the rules to follow (library components first, theme tokens only, no arbitrary values without proposing a token, both themes, library vs app placement, match template density). It wins over any other design skill on conflict.
+
+The code is the source of truth. `DESIGN.md` and this file describe it as built. `guidelines/` holds design intent and content rules and can lag behind the code. When a doc and the code disagree, follow the code and update the doc.

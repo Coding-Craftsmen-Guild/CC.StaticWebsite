@@ -1,5 +1,10 @@
 # Design System
 
+> **As built.** This file is design intent. The implemented system is in `../DESIGN.md` (tokens per theme, components, layout), and the code is the source of truth. Where they differ today:
+> - **Themes**: two themes. Light is the default (`#f0edf8` page, purple `brand-primary`). Dark has a deep purple page and gold `brand-primary`. Image and video rows always use the dark palette.
+> - **Grid**: one 12-column grid at every width (`GridRowContainer` → `GridColumnContainer` → `Section`). There is no 8-column tablet or 4-column mobile grid. Most column spans do not change at breakpoints.
+> - **Interactive primitives**: custom components in `@repo/ui`. React Aria is not a dependency. Tables, tabs, accordions, dialogs and pagination do not exist yet.
+
 The website will be built using a **CMS component builder** that supports a **12-column layout grid**.
 
 All UI sections must be built as **composable components** that can be arranged within this grid system.
@@ -78,7 +83,7 @@ Color usage should remain **minimal and intentional**.
 The CMS builder uses a **12-column layout system**.
 
 Maximum content width
-1200px
+1280px (`max-w-container`)
 
 Layout behavior:
 
@@ -108,12 +113,12 @@ sm — 16px
 md — 24px
 lg — 40px
 xl — 64px
-xxl — 96px
-xxxl — 128px
+2xl — 96px
+3xl — 128px
 
 Typical section spacing:
 
-64px – 96px vertical spacing.
+64px – 96px vertical spacing (`py-xl` – `py-2xl`; the hero uses `py-3xl`).
 
 ---
 
@@ -163,7 +168,7 @@ This card style will power:
 Card characteristics:
 
 * strong border or subtle frame
-* minimal shadow usage
+* minimal shadow usage (as built: none; elevation comes from surface color, borders and glass)
 * structured layout
 * consistent padding
 * optional icon or image

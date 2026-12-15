@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "../../lib/utils";
 
@@ -8,17 +8,28 @@ interface HeaderThemeToggleProps {
   className?: string;
 }
 
-const HeaderThemeToggle: React.FC<HeaderThemeToggleProps> = ({ className }) => {
-  const [isDark, setIsDark] = useState(false);
+// The theme lives on <html data-theme>; read it as an external store so the
+// button stays in sync without setting state inside an effect.
+const subscribeToTheme = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+};
 
-  useEffect(() => {
-    setIsDark(document.documentElement.getAttribute("data-theme") === "dark");
-  }, []);
+const getIsDark = () =>
+  document.documentElement.getAttribute("data-theme") === "dark";
+
+const getServerIsDark = () => false;
+
+const HeaderThemeToggle: React.FC<HeaderThemeToggleProps> = ({ className }) => {
+  const isDark = useSyncExternalStore(subscribeToTheme, getIsDark, getServerIsDark);
 
   const toggle = () => {
     const next = isDark ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    setIsDark(!isDark);
   };
 
   return (

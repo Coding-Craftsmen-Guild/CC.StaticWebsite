@@ -1,5 +1,4 @@
-import type { ButtonColor, ButtonVariant, sectionVariants } from "@repo/ui";
-import { VariantProps } from "class-variance-authority";
+import type { ButtonColor, ButtonVariant } from "@repo/ui";
 import type { LucideIcon } from "lucide-react";
 import {
   BrainCircuit,

@@ -1,6 +1,6 @@
 import { Button, ButtonsContainer, GridColumnContainer, Section, Tag } from "@repo/ui";
 import type { ButtonData } from "../../../data/page-content";
-import { LucideIcon } from "@menode_modules/lucide-react/dist/lucide-react";
+import type { LucideIcon } from "lucide-react";
 import React from "react";
 
 interface HeroBannerProps {

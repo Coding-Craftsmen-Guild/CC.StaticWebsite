@@ -42,8 +42,10 @@ const buttonVariants = cva(
         variant: "filled",
         color: "primary",
         className:
-          // The one foil surface among controls. bg-none drops the gradient when disabled.
-          "bg-foil text-on-brand-primary border-transparent hover:brightness-110 active:brightness-95 disabled:bg-none aria-disabled:bg-none",
+          // The main action: a glass fill with a foil outline (edge-foil); its
+          // label carries the foil too (buttonLabelVariants). The outline is
+          // dropped when disabled.
+          "group edge-foil bg-background/60 backdrop-blur-sm border-transparent transition hover:bg-background/30 hover:brightness-125 active:bg-background/60 active:brightness-100 disabled:before:hidden disabled:brightness-100 aria-disabled:before:hidden aria-disabled:brightness-100",
       },
       {
         variant: "filled",
@@ -108,6 +110,39 @@ const buttonVariants = cva(
   }
 );
 
+// Foil text needs its own element: the gradient is clipped to the glyphs, so it
+// cannot share the button's background with the glass fill. Icons are not text
+// and take the flat accent. The global `span` rule sets a size and weight, so
+// the label repeats the button's own.
+const buttonLabelVariants = cva("", {
+  variants: {
+    variant: { filled: "", outlined: "", ghost: "" },
+    color: { primary: "", secondary: "", neutral: "" },
+    size: { xs: "", sm: "", md: "", lg: "", xl: "" },
+  },
+  compoundVariants: [
+    {
+      variant: "filled",
+      color: "primary",
+      className: [
+        "inline-flex items-center gap-xs font-medium bg-foil bg-clip-text text-transparent [&_svg]:text-brand-primary",
+        "group-disabled:bg-none group-disabled:text-on-disabled group-disabled:[&_svg]:text-on-disabled",
+        "group-aria-disabled:bg-none group-aria-disabled:text-on-disabled group-aria-disabled:[&_svg]:text-on-disabled",
+      ],
+    },
+    { variant: "filled", color: "primary", size: "xs", className: "text-xs" },
+    { variant: "filled", color: "primary", size: "sm", className: "text-sm" },
+    { variant: "filled", color: "primary", size: "md", className: "text-base" },
+    { variant: "filled", color: "primary", size: "lg", className: "text-lg" },
+    { variant: "filled", color: "primary", size: "xl", className: "text-xl" },
+  ],
+  defaultVariants: {
+    variant: "outlined",
+    color: "primary",
+    size: "md",
+  },
+});
+
 type ButtonVariant = NonNullable<VariantProps<typeof buttonVariants>["variant"]>;
 type ButtonSize = NonNullable<VariantProps<typeof buttonVariants>["size"]>;
 type ButtonColor = NonNullable<VariantProps<typeof buttonVariants>["color"]>;
@@ -130,18 +165,25 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const classes = buttonVariants({ variant, size, color, glass });
+    const labelClasses = buttonLabelVariants({ variant, color, size });
+    const wrapLabel = (label: React.ReactNode) =>
+      labelClasses ? <span className={labelClasses}>{label}</span> : label;
 
-    if (asChild && isValidElement<{ className?: string }>(children)) {
-      return cloneElement(children, {
-        ...props,
-        ref,
-        className: cn(classes, children.props.className, className),
-      } as React.Attributes & { className?: string });
+    if (asChild && isValidElement<{ className?: string; children?: React.ReactNode }>(children)) {
+      return cloneElement(
+        children,
+        {
+          ...props,
+          ref,
+          className: cn(classes, children.props.className, className),
+        } as React.Attributes & { className?: string },
+        wrapLabel(children.props.children)
+      );
     }
 
     return (
       <button ref={ref} type={type} className={cn(classes, className)} {...props}>
-        {children}
+        {wrapLabel(children)}
       </button>
     );
   }
@@ -149,5 +191,5 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
 Button.displayName = "Button";
 
-export { Button, buttonVariants };
+export { Button, buttonVariants, buttonLabelVariants };
 export type { ButtonProps, ButtonVariant, ButtonSize, ButtonColor };

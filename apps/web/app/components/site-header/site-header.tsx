@@ -16,8 +16,7 @@ const SiteHeader: React.FC = () => {
     <Header>
       <HeaderLogo
         component={GuildEmblem}
-        title="Coding Craftsman"
-        subtitle="Guild"
+        label="Coding Craftsman Guild, home"
         href="/"
         linkComponent={NextLink}
       />

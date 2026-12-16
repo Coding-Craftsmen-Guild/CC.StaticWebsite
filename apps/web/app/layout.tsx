@@ -70,7 +70,7 @@ export default function RootLayout({
         </main>
         <Footer>
           <FooterColumn colSpan={4}>
-            <FooterLogo component={GuildEmblem} title="Company Name" />
+            <FooterLogo component={GuildEmblem} label="Coding Craftsman Guild" />
             <FooterText>
               Engineered to last. A curated guild of senior practitioners
               building at the frontier of their disciplines.

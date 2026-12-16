@@ -61,7 +61,7 @@ Use as `bg-*`, `text-*`, `border-*`, with optional opacity `/NN`.
 |---|---|---|---|
 | `background` | page surface, media rows | `#f0edf8` | `#120E20` |
 | `background-elevated` | alternate sections, header | `#ffffff` | `#1C1634` |
-| `surface-raised` | cards, menus, mobile nav panel | `#ffffff` | `#2A2249` |
+| `surface-raised` | menus, mobile nav panel, skip link | `#ffffff` | `#2A2249` |
 | `foreground` | headings, strong text, input text | `#0D0A1A` | `#FFFFFF` |
 | `foreground-light` | body text, labels | `#44414e` | `#c7c4e1` |
 | `muted` | hints, placeholders, copyright, separators (AA on every surface) | `#615d70` | `#a29fc0` |
@@ -84,7 +84,7 @@ Use as `bg-*`, `text-*`, `border-*`, with optional opacity `/NN`.
 |---|---|---|---|
 | `border` | control and interactive-card borders (3:1 non-text contrast) | `#837d9a` | `#7a6eb0` |
 | `border-strong` | hover / focus border | `#4A2D9C` | `#D8B564` |
-| `hairline` | decorative edge: card outline, row divider, avatar ring | `#dcd7ec` | `rgb(255 255 255 / .09)` |
+| `hairline` | decorative edge: avatar ring, divider inside a card | `#dcd7ec` | `rgb(255 255 255 / .09)` |
 | `focus` | global `:focus-visible` outline | `#4A2D9C` | `#D8B564` |
 | `field` | input / select / textarea fill | `#f7f5fc` | `#2E2652` |
 | `error` | invalid border, error text, required `*` | `#b42318` | `#f97066` |
@@ -102,17 +102,18 @@ The accent is rare on purpose. Dark surfaces are matte and separate by their own
 
 | Use | Classes |
 |---|---|
-| Foil (`bg-foil`, a 135° gradient of the three `foil` stops) | Only: the emblem stroke, the Tag rule, filled primary buttons (hero action, form submit). At most one foil button per screen |
+| Foil (the three `foil` stops, bright in the middle) | Only: the emblem stroke, the Tag rule (`bg-foil`, 135°), the main-action button's outline and label (`edge-foil`, `bg-foil bg-clip-text`) and the line between page rows (`rule-foil`, left to right). At most one foil button per screen |
 | Accent text | `text-brand-primary`: Tag label, outlined-primary button, card icons, check icons |
-| Decorative edge (Card, Avatar, row divider, inner divider) | `border-hairline` |
+| Row divider (`GridRowContainer border`) | `border-t` / `border-b` + `rule-foil` |
+| Decorative edge (Avatar, inner divider) | `border-hairline` |
 | Interactive border (form controls) | `border-border`, hover/focus `border-border-strong` |
-| Interactive card | `border-hairline` → `border-border-strong` on hover and while its link has focus |
+| Card edge | `border-brand-primary/30`; interactive cards go to `/80` on hover and while their link has focus |
 | Card link | `text-foreground-light` → `hover:text-brand-primary` |
 | Roles and meta text | `text-muted` |
 | Outlined button | no fill; `border-brand-primary/40` → hover `bg-brand-primary/10 border-brand-primary` |
 | Hover wash (nav items, toggle, menu button) | `hover:bg-foreground/10` |
 | Faint fill (ghost button) | `bg-*/5`, hover `/15` |
-| Glass | Header only: `bg-background-elevated/80 backdrop-blur-sm`. Cards and tags are solid |
+| Glass | Header `bg-background-elevated/80 backdrop-blur-sm`; cards `bg-background/80 backdrop-blur-sm`; main-action button `bg-background/60 backdrop-blur-sm`. Tags, menus and form controls are solid |
 
 No Tailwind palette colors (`white`, `gray-*`) are used in components.
 
@@ -206,10 +207,10 @@ One corner for every box. Tailwind's own radius scale is cleared (`--radius-*: i
 
 | Token | Light | Dark | Used by |
 |---|---|---|---|
-| `shadow-raised` | `0 1px 2px rgb(13 10 26/.06), 0 4px 12px rgb(13 10 26/.08)` | `inset 0 1px 0 rgb(255 255 255/.05), 0 1px 2px rgb(0 0 0/.3), 0 12px 32px rgb(0 0 0/.28)` | Card |
+| `shadow-raised` | `0 1px 2px rgb(13 10 26/.06), 0 4px 12px rgb(13 10 26/.08)` | `inset 0 1px 0 rgb(255 255 255/.05), 0 1px 2px rgb(0 0 0/.3), 0 12px 32px rgb(0 0 0/.28)` | not used at the moment (cards are glass) |
 | `shadow-overlay` | `0 8px 24px rgb(13 10 26/.16), 0 2px 6px rgb(13 10 26/.08)` | `inset 0 1px 0 rgb(255 255 255/.06), 0 16px 40px rgb(0 0 0/.5), 0 2px 8px rgb(0 0 0/.3)` | nav dropdown, mobile nav panel, skip link |
 
-Elevation comes first from surface color (`background` → `background-elevated` → `surface-raised`, each clearly lighter in dark), then the shadow (in dark: a faint top edge plus a deep soft drop) and a `hairline` edge. Cards are solid, not glass. Swiper slide shadows are disabled. Do not use Tailwind's default `shadow-*` scale.
+Elevation comes first from surface color (`background` → `background-elevated` → `surface-raised`, each clearly lighter in dark), then the shadow (in dark: a faint top edge plus a deep soft drop). Cards are glass with a thin accent edge and no shadow. Swiper slide shadows are disabled. Do not use Tailwind's default `shadow-*` scale.
 
 ### 2.6 Layout tokens
 
@@ -246,9 +247,9 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 
 | Component | Folder | Variants (CVA) | Key props | Notes |
 |---|---|---|---|---|
-| `Button` | `button/` | `variant`: filled · outlined · ghost; `color`: primary · secondary · neutral; `size`: xs · sm · md · lg · xl; `glass`: bool. Defaults: outlined / primary / md / false | all `<button>` attrs (`color` omitted), `type` defaults to `button`, `asChild?`; `forwardRef` | Not a client component, so `asChild` works from server sections. `asChild` clones its single child (e.g. `next/link`) with the button classes, so links are never nested in buttons. All sizes `rounded-sm font-medium`. Filled primary is the foil: `bg-foil text-on-brand-primary`, hover `brightness-110`; use it for the one main action on a screen. Outlined has no fill (primary: `text-brand-primary border-brand-primary/40`; neutral: `text-foreground border-foreground/30`). Other filled text uses `on-brand-*`. Ghost secondary uses `text-foreground` (gold text fails contrast on light). Sizes use `min-h-control-*`. Disabled / `aria-disabled`: `bg-disabled text-on-disabled`. Exports `ButtonVariant`, `ButtonSize`, `ButtonColor` |
+| `Button` | `button/` | `variant`: filled · outlined · ghost; `color`: primary · secondary · neutral; `size`: xs · sm · md · lg · xl; `glass`: bool. Defaults: outlined / primary / md / false | all `<button>` attrs (`color` omitted), `type` defaults to `button`, `asChild?`; `forwardRef` | Not a client component, so `asChild` works from server sections. `asChild` clones its single child (e.g. `next/link`) with the button classes, so links are never nested in buttons. All sizes `rounded-sm font-medium`. Filled primary is the main action (the variant name is historical; it is not filled): glass fill `bg-background/60 backdrop-blur-sm`, a 1px foil outline (`edge-foil`) and a foil label (the children are wrapped in a `<span>` with `bg-foil bg-clip-text`, classes from `buttonLabelVariants`; icons in it take `text-brand-primary`). Hover lightens the fill and brightens the button. Use it for the one main action on a screen. Outlined has no fill (primary: `text-brand-primary border-brand-primary/40`; neutral: `text-foreground border-foreground/30`). Other filled text uses `on-brand-*`. Ghost secondary uses `text-foreground` (gold text fails contrast on light). Sizes use `min-h-control-*`. Disabled / `aria-disabled`: `bg-disabled text-on-disabled`. Exports `ButtonVariant`, `ButtonSize`, `ButtonColor` |
 | `ButtonsContainer` | `buttons-container/` | `layout`: horizontal · vertical (default horizontal) | div attrs | `flex gap-sm` |
-| `Card` | `card/` | `variant`: vertical · horizontal (default vertical); `interactive`: bool (default false) | div attrs | `relative rounded-sm p-md gap-md bg-surface-raised shadow-raised border border-hairline` (solid, no blur). Interactive: `hover:border-border-strong` and `has-[a:focus-visible]:border-border-strong`. Put a `CardCtaLink` with `href` inside an interactive card |
+| `Card` | `card/` | `variant`: vertical · horizontal (default vertical); `interactive`: bool (default false) | div attrs | `relative rounded-sm p-md gap-md bg-background/80 backdrop-blur-sm border border-brand-primary/30` (glass). Interactive: `hover:bg-background-elevated/60 hover:border-brand-primary/80` and `has-[a:focus-visible]:border-brand-primary/80`. Put a `CardCtaLink` with `href` inside an interactive card |
 | `CardIcon` | `card/` | none | `children` (icon) | Bare line icon in `text-brand-primary`; no tile, fill or border |
 | `CardImage` | `card/` | none | `src?`, `alt?` (default `""`), `width?` 640, `height?` 384, `fallback?: ReactNode` | `h-48 rounded-sm`; lazy `<img>`. No `src` → `bg-background` plate with the `fallback` slot centered |
 | `CardContent` | `card/` | none | `title?`, `description?`, `as?`: h2–h5 (default h3) | Title `text-xl`, description `p.text-sm`, `gap-xs`. Exports `CardHeadingLevel` |
@@ -257,7 +258,7 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 | `Avatar` | `avatar/` | none | `src?`, `alt?`, `name?` | `<span role="img" aria-label={name}>`, circle, `border-hairline bg-background`, initials fallback in `font-medium text-foreground`. Consumer sets size and initials size (`size-14 text-lg`, `size-20 text-xl`) |
 | `ProfileCard` | `profile-card/` | none | `name`, `role`, `bio?`, `as?` (default h3) | Card horizontal + Avatar `size-14` + `text-lg` heading + role `p` + truncated bio |
 | `Breadcrumbs` | `breadcrumbs/` | none | `items: {label, href?}[]`, `linkComponent?` | `<nav aria-label="Breadcrumb"><ol>`; `/` separators `text-muted`, `aria-hidden`; last item `aria-current="page"` |
-| `GridRowContainer` | `container/` | `bgColor`: none · background · background-elevated (default none); `border`: none · top · bottom (default none) | `media?: MediaProp`, `children` | Full-width row. Inner div: `max-w-container mx-auto px-sm md:px-md grid grid-cols-12` (`className` goes to the inner div). `media` adds `data-has-background` → forced dark palette |
+| `GridRowContainer` | `container/` | `bgColor`: none · background · background-elevated (default none); `border`: none · top · bottom (default none) | `media?: MediaProp`, `children` | Full-width row. Inner div: `max-w-container mx-auto px-sm md:px-md grid grid-cols-12` (`className` goes to the inner div). `border` draws a 1px foil rule (`rule-foil`). `media` adds `data-has-background` → forced dark palette |
 | `GridColumnContainer` | `container/` | none | `colSpan?: ResponsiveColSpan` (default 12) | `min-w-0`. A number N < 12 → `col-span-12 md:col-span-N`. An object `{base?, sm?, md?, lg?}` sets each breakpoint (base defaults to 12). Exports `ColSpan`, `ResponsiveColSpan` |
 | `Section` | `section/` | `py`: none · xs · sm · md · lg · xl · 2xl · 3xl (default none) | `children` | `<section class="grid grid-cols-12 relative z-20">`. No max-width or horizontal padding of its own |
 | `Background` | `background/` | none | `media: MediaProp` | `absolute inset-0 z-10 background-filter`. `MediaProp = {kind:"video", src, thumbnail?} \| {kind:"image", component}`. Video goes through `BackgroundVideo` (reduced-motion aware) |
@@ -273,13 +274,13 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 | `FormRootError` | `form/` | none | `className?` | Client. Form-level error (`root` or `root.submit`) as `p role="alert" text-sm text-error`; renders nothing without one |
 | `FormFieldset` | `form/` | none | `legend?`, `children` | `<fieldset>` + `<legend>` for groups (radio/checkbox sets), `gap-sm`. Use `FormField` for a single control |
 | `Header` | `header/` | none | `children` | Sticky, `z-50`, `bg-background-elevated/80 backdrop-blur-sm`, wraps `GridRowContainer border="bottom"`, `h-header` |
-| `HeaderLogo` | `header/` | none | `component`, `title?`, `subtitle?`, `href?`, `linkComponent?` | Mark `h-10` + two-line wordmark: `title` in `text-xs font-medium uppercase tracking-label`, `subtitle` lowercase in `text-muted`. Without `title`, give the mark an accessible name |
+| `HeaderLogo` | `header/` | none | `component`, `title?`, `subtitle?`, `label?`, `href?`, `linkComponent?` | Mark `h-10`, optionally with a two-line wordmark: `title` in `text-xs font-medium uppercase tracking-label`, `subtitle` lowercase in `text-muted`. The site uses the mark alone; `label` is then the link's accessible name (`sr-only`) |
 | `HeaderNav` | `header/` | `open` (internal) | `children`, `actions?`, `label?` ("Main") | Client. `<nav aria-label>`. Row from `md`. Below `md` a menu button (`aria-expanded`, `aria-controls`) opens a `bg-surface-raised shadow-overlay` panel; Esc or following a link closes it. `actions` (e.g. `HeaderThemeToggle`) stay visible at every width |
 | `HeaderNavItem` | `header/` | `open` (internal) | `label`, `href?`, `items?: {label, href, description?}[]`, `linkComponent?` | Client. Link + chevron button (`aria-expanded`, `aria-label="{label} menu"`) that opens the dropdown by keyboard or tap; hover also opens it from `md`. Esc closes and returns focus; focus leaving closes it. Panel `min-w-menu shadow-overlay` |
 | `HeaderThemeToggle` | `header/` | none | none | Client. `type="button"`, Moon/Sun icon, `text-foreground-light`, `aria-label` names the target mode. Stores the choice in `localStorage.theme` and updates the `theme-color` meta |
 | `Footer` | `footer/` | none | `children` | `GridRowContainer bgColor="background" border="top"`, `py-xl gap-y-xl sm:gap-x-md` |
 | `FooterColumn` | `footer/` | none | `colSpan?: ResponsiveColSpan` (default 3) | A number N < 12 → `col-span-12 sm:col-span-6 md:col-span-N`; `gap-sm min-w-0` |
-| `FooterLogo` | `footer/` | none | `component`, `title` | Mark `h-8` + `title` in `text-xs font-medium uppercase tracking-label` |
+| `FooterLogo` | `footer/` | none | `component`, `title?`, `label?` | Mark `h-8`, optionally with `title` in `text-xs font-medium uppercase tracking-label`. The site uses the mark alone with `label` as its accessible name (`sr-only`) |
 | `FooterLinks` | `footer/` | none | `title`, `links[]`, `as?` (default h3), `linkComponent?` | `text-lg` heading + `text-sm` links |
 | `FooterText` | `footer/` | none | `children` | `p.text-sm` |
 | `FooterCopyright` | `footer/` | none | `children` | `p.text-xs.text-muted` |
@@ -290,7 +291,7 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 
 Pattern for link-capable components: `linkComponent` prop (pass `next/link`), defaulting to `DefaultLink`. Pattern for buttons that navigate: `<Button asChild><NextLink href=…>…</NextLink></Button>`. Pattern for images: `component: React.ComponentType<{className}>` (pass a `next/image` wrapper).
 
-**Brand mark:** `GuildEmblem` (`apps/web/app/components/guild-emblem/`, app-specific). Inline SVG line art: square frame, two mirrored C's and the line between them, stroked with the foil gradient (gold in dark, purple in light). Props `title?` (accessible name; omit next to the wordmark), `className` (set a height). Used in the header, the footer and as the `CardImage` fallback.
+**Brand mark:** `GuildEmblem` (`apps/web/app/components/guild-emblem/`, app-specific). Inline SVG of the logo artwork (frame, two mirrored C's on a bar, the word GUILD; `viewBox 0 0 82.8 82.8`), filled with one foil gradient across the whole mark (gold in dark, purple in light; stops at 0 / 40 / 50 / 60 / 100%, a narrower highlight than `bg-foil` because the shapes are heavy). Props `title?` (accessible name; omit when a name sits next to it), `className` (set a height). Used in the header (`h-10`), the footer (`h-8`) and as the portfolio image fallback (`h-16`). The same paths with fixed gold stops are in `apps/web/public/imagery/logo.svg` for use outside the app.
 
 ### 3.2 App sections (`apps/web/app/components/sections/`)
 
@@ -367,7 +368,7 @@ Horizontal page padding: `px-sm` (16px) below `md`, `px-md` (24px) from `md`. Co
 
 ### 4.4 Surface alternation and dividers
 
-- **Home**: hero (`background` + video) → then sections alternate `background-elevated` (plain) and `background` (image media). Every section after the hero has `border="top"` (`border-hairline`).
+- **Home**: hero (`background` + video) → then sections alternate `background-elevated` (plain) and `background` (image media). Every section after the hero has `border="top"` (a foil rule, `rule-foil`).
 - **Guild**: banner (`background` + image) → alternating `TextImageSection` (`background-elevated`, image right/left alternating) and `TextBackgroundSection` (`background` + image, centered text), all `border="top"` → closing `ContactSection` on `background` + image (Philosophy adds `PortfolioSection` on elevated; How-it-works adds `PeopleSection` on background + image).
 - Rule observed: **image/video media rows sit on `background`; plain rows sit on `background-elevated`.** Media rows are always dark-palette (see §1).
 

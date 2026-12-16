@@ -12,8 +12,9 @@ const gridRowContainerVariants = cva("relative w-full", {
     },
     border: {
       none: "",
-      top: "border-t border-hairline",
-      bottom: "border-b border-hairline",
+      // The line between rows is a foil rule (theme.css).
+      top: "border-t rule-foil",
+      bottom: "border-b rule-foil",
     },
   },
   defaultVariants: {

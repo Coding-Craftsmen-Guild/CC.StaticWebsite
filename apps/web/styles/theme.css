@@ -144,6 +144,48 @@
   );
 }
 
+/* A 1px foil outline that follows the corner radius. The element needs a 1px
+   transparent border; the ring is drawn over it, so the fill stays see-through. */
+@utility edge-foil {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: linear-gradient(
+      135deg,
+      var(--color-foil-deep) 0%,
+      var(--color-foil) 30%,
+      var(--color-foil-bright) 50%,
+      var(--color-foil) 70%,
+      var(--color-foil-deep) 100%
+    );
+    /* Keep only the 1px frame: the content box is cut out of the mask. */
+    -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+    mask-composite: exclude;
+  }
+}
+
+/* Foil as a straight rule: paints whichever border sides the element has
+   (border-t, border-b). Runs left to right, brightest in the middle. */
+@utility rule-foil {
+  border-image: linear-gradient(
+      90deg,
+      var(--color-foil-deep) 0%,
+      var(--color-foil) 30%,
+      var(--color-foil-bright) 50%,
+      var(--color-foil) 70%,
+      var(--color-foil-deep) 100%
+    )
+    1;
+}
+
 @layer utilities {
     .background-filter {
       filter: brightness(0.7);

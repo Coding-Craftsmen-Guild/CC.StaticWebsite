@@ -2,7 +2,7 @@
 
 ## Run locally
 
-Node and pnpm versions are pinned in `mise.toml`. Install [mise](https://mise.jdx.dev/getting-started.html), then from this folder:
+Node and pnpm versions are pinned in `mise.toml`. Install [mise](https://mise.jdx.dev/getting-started.html) 2026.10.17 or newer (`mise self-update` updates an older one), then from this folder:
 
 ```sh
 mise trust        # once, to allow this repo's mise.toml

@@ -22,7 +22,6 @@ export const philosophySections: PhilosophySectionEntry[] = [
     imageSrc: imageUrl(s("origin").backgroundImage!.query),
     imagePosition: "right",
     bgColor: "background-elevated",
-    border: "top",
   },
   {
     style: "full_background",

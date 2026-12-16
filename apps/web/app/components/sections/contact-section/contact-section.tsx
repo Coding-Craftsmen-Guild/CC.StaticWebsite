@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { Section, GridColumnContainer, ProfileCard, Card } from "@repo/ui";
+import { Card, GridColumnContainer, ProfileCard, Reveal, Section } from "@repo/ui";
 import TextSection from "../text-section";
 import ContactForm from "../../forms/contact-form";
 
@@ -36,26 +36,32 @@ const ContactSection: React.FC<ContactSectionProps> = ({
     <Section py="2xl" className="gap-y-xl lg:gap-x-xl items-start">
       <GridColumnContainer colSpan={{ base: 12, lg: 6 }} className="flex flex-col gap-md">
         <TextSection py="none" tag={label} heading={headline} paragraph={text} />
-        <ProfileCard name={cs.name} role={cs.role} bio={cs.bio} />
+        <Reveal step={3}>
+          <ProfileCard name={cs.name} role={cs.role} bio={cs.bio} />
+        </Reveal>
         {trustIndicators.length > 0 && (
-          <ul className="flex flex-col gap-xs">
-            {trustIndicators.map((item) => (
-              <li key={item} className="flex items-center gap-xs text-sm text-foreground-light">
-                <Check size={16} className="text-brand-primary shrink-0" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
+          <Reveal step={4}>
+            <ul className="flex flex-col gap-xs">
+              {trustIndicators.map((item) => (
+                <li key={item} className="flex items-center gap-xs text-sm text-foreground-light">
+                  <Check size={16} className="text-brand-primary shrink-0" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         )}
       </GridColumnContainer>
       <GridColumnContainer colSpan={{ base: 12, lg: 6 }}>
-        <Card className="flex flex-col gap-md">
-          <ContactForm
-            submitLabel={submitLabel}
-            subjectOptions={subjectOptions}
-            subjectPlaceholder={subjectPlaceholder}
-          />
-        </Card>
+        <Reveal step={1}>
+          <Card className="flex flex-col gap-md">
+            <ContactForm
+              submitLabel={submitLabel}
+              subjectOptions={subjectOptions}
+              subjectPlaceholder={subjectPlaceholder}
+            />
+          </Card>
+        </Reveal>
       </GridColumnContainer>
     </Section>
   );

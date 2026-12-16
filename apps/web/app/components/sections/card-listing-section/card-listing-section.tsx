@@ -7,6 +7,7 @@ import {
   CardCtaLink,
   CardIcon,
   GridColumnContainer,
+  Reveal,
   Section,
 } from "@repo/ui";
 import type { ButtonData, CraftCardData } from "../../../data/page-content";
@@ -42,10 +43,15 @@ const CardListingSection: React.FC<CardListingSectionProps> = ({
       </GridColumnContainer>
       <GridColumnContainer colSpan={12}>
         <ul className="grid grid-cols-12 gap-md list-none">
-          {cards.map((card) => {
+          {cards.map((card, index) => {
             const Icon = card.icon;
             return (
-              <li key={card.title} className="col-span-12 md:col-span-6 lg:col-span-4 flex">
+              <Reveal
+                as="li"
+                key={card.title}
+                step={(index % 3) as 0 | 1 | 2}
+                className="col-span-12 md:col-span-6 lg:col-span-4 flex"
+              >
                 <Card interactive={Boolean(card.href)} className="w-full">
                   <CardIcon>
                     <Icon size={20} aria-hidden="true" />
@@ -58,23 +64,25 @@ const CardListingSection: React.FC<CardListingSectionProps> = ({
                     linkComponent={NextLink}
                   />
                 </Card>
-              </li>
+              </Reveal>
             );
           })}
         </ul>
       </GridColumnContainer>
       <GridColumnContainer colSpan={12}>
-        <ButtonsContainer>
-          {button.href ? (
-            <Button asChild color={button.color} variant={button.variant}>
-              <NextLink href={button.href}>{buttonContent}</NextLink>
-            </Button>
-          ) : (
-            <Button color={button.color} variant={button.variant}>
-              {buttonContent}
-            </Button>
-          )}
-        </ButtonsContainer>
+        <Reveal>
+          <ButtonsContainer>
+            {button.href ? (
+              <Button asChild color={button.color} variant={button.variant}>
+                <NextLink href={button.href}>{buttonContent}</NextLink>
+              </Button>
+            ) : (
+              <Button color={button.color} variant={button.variant}>
+                {buttonContent}
+              </Button>
+            )}
+          </ButtonsContainer>
+        </Reveal>
       </GridColumnContainer>
     </Section>
   );

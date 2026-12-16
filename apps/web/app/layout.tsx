@@ -56,6 +56,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Reveal (motion) renders its hidden state into the HTML; without scripts, show the content. */}
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
       </head>
       <body className={`antialiased`}>
         <a

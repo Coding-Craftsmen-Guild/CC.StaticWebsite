@@ -22,7 +22,6 @@ export const howItWorksSections: HowItWorksSectionEntry[] = [
     imageSrc: imageUrl(s("network").backgroundImage!.query),
     imagePosition: "right",
     bgColor: "background-elevated",
-    border: "top",
   },
   {
     style: "full_background",

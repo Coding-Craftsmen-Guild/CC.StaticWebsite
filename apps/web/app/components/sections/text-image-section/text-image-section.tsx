@@ -1,5 +1,5 @@
 import NextImage from "next/image";
-import { GridRowContainer, GridColumnContainer, cn } from "@repo/ui";
+import { GridColumnContainer, GridRowContainer, Reveal, cn } from "@repo/ui";
 import type { SectionProps, GridRowContainerProps } from "@repo/ui";
 import type { ButtonData } from "../../../data/page-content";
 import TextSection from "../text-section";
@@ -36,14 +36,16 @@ const TextImageSection: React.FC<TextImageSectionProps> = ({
         colSpan={6}
         className={cn("flex items-center pb-2xl md:pb-0", imagePosition === "left" && "md:order-1")}
       >
-        <NextImage
-          src={imageSrc}
-          alt=""
-          width={0}
-          height={0}
-          sizes="100vw"
-          className="w-full h-auto rounded-sm"
-        />
+        <Reveal step={1} className="w-full">
+          <NextImage
+            src={imageSrc}
+            alt=""
+            width={0}
+            height={0}
+            sizes="100vw"
+            className="w-full h-auto rounded-sm"
+          />
+        </Reveal>
       </GridColumnContainer>
     </GridRowContainer>
   );

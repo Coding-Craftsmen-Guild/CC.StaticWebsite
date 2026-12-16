@@ -208,6 +208,30 @@
     }
 }
 
+/* ===== MOTION ===== */
+/* Background media drifts against the scroll while its row crosses the viewport:
+   a CSS scroll-driven animation (animation-timeline), no script. The media is
+   scaled up by the same amount it travels, so its edges never show. Browsers
+   without animation-timeline, and reduced-motion users, get the still image. */
+@keyframes media-drift {
+  from {
+    translate: 0 -10%;
+  }
+  to {
+    translate: 0 10%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .background-filter > :is(img, video) {
+      scale: 1.2;
+      animation: media-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
 :root {
   color-scheme: light;
 }

@@ -40,7 +40,9 @@ const GridRowContainer: React.FC<GridRowContainerProps> = ({
 }) => {
   return (
     <div
-      className={cn(gridRowContainerVariants({ bgColor, border }), media && "overflow-hidden")}
+      // clip, not hidden: `overflow: hidden` would make the row a scroll container,
+      // and the media's scroll-driven drift (theme.css) must follow the page scroll.
+      className={cn(gridRowContainerVariants({ bgColor, border }), media && "overflow-clip")}
       {...(media ? { "data-has-background": true } : {})}
     >
       {media && <Background media={media} />}

@@ -1,4 +1,4 @@
-import { GridColumnContainer, GridRowContainer, cn } from "@repo/ui";
+import { GridColumnContainer, GridRowContainer, Reveal, cn } from "@repo/ui";
 import type { MediaProp } from "@repo/ui";
 import NextImage from "next/image";
 import {
@@ -55,14 +55,16 @@ export default function Home() {
           <TextSection {...historyProps} />
         </GridColumnContainer>
         <GridColumnContainer colSpan={6} className="flex items-center pb-2xl md:pb-0">
-          <NextImage
-            src={historyImage}
-            alt=""
-            width={0}
-            height={0}
-            sizes="100vw"
-            className="w-full h-auto rounded-sm"
-          />
+          <Reveal step={1} className="w-full">
+            <NextImage
+              src={historyImage}
+              alt=""
+              width={0}
+              height={0}
+              sizes="100vw"
+              className="w-full h-auto rounded-sm"
+            />
+          </Reveal>
         </GridColumnContainer>
       </GridRowContainer>
 

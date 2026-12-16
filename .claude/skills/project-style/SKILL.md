@@ -60,6 +60,7 @@ The style of this project is already defined by real code. Your job is to **matc
 - Navigation is a link; actions are `<button type="button">`. Never nest one in the other.
 - Forms use `useZodForm` + `Form` + `FormField name=` + `FormRootError` + `FormSubmit` from `@repo/ui`, with the zod schema in its own file (CLAUDE.md → Forms). Every control goes in a `FormField` (label, hint, error, `aria-invalid`). Errors are text messages, never color alone.
 - Motion that runs on its own (autoplay, video) must pause and respect `prefers-reduced-motion`.
+- Scroll motion is already built: media rows drift on scroll by themselves (CSS), and `Reveal` from `@repo/ui` (a `motion.div`, `step` 0–5 to stagger) fades content up when it scrolls in (CLAUDE.md → Motion). Use `Reveal` rather than per-section `motion.*` props or new keyframes, and do not use it on the hero or banner.
 - Decorative icons and dots get `aria-hidden="true"`.
 
 ## On conflict

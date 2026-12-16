@@ -22,7 +22,6 @@ export const historySections: HistorySectionEntry[] = [
     imageSrc: imageUrl(s("prehistoric").image!.query),
     imagePosition: "right",
     bgColor: "background-elevated",
-    border: "top",
     button: { label: "Enter the Philosophy", href: "/guild/philosophy" },
   },
   {

@@ -36,7 +36,7 @@ const StandardBannerSection: React.FC<StandardBannerProps> = ({
   const media: MediaProp = { kind: "image", component: BannerBg };
 
   return (
-    <GridRowContainer bgColor="background" className="pt-header" media={media} border="top">
+    <GridRowContainer bgColor="background" className="pt-header" media={media}>
       <GridColumnContainer colSpan={12}>
         <Section py="xl">
           <GridColumnContainer colSpan={{ base: 12, lg: 8 }} className="flex flex-col gap-md">

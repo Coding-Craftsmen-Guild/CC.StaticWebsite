@@ -24,7 +24,7 @@ mise run check-types    # web: next typegen && tsc --noEmit
 
 Each task runs `pnpm install` first (`deps`). For any other command use `mise exec -- pnpm …`. On this dev box mise is not activated in the shell, so call it as `~/.local/bin/mise`.
 
-Versions: Next 16.5, React 19.3, Tailwind 4.3, react-hook-form 7 + zod 4 + @hookform/resolvers 7 (forms), TypeScript 6.0 (held below 7: `typescript-eslint` and `eslint-config-next` support `<6.1`, and the TS 7 package ships no compiler API, which `next build`'s type check loads), ESLint 9.39 (held below 10: `eslint-config-next`'s react / jsx-a11y / import plugins do not support ESLint 10 yet).
+Versions: Next 16.5, React 19.3, Tailwind 4.3, react-hook-form 7 + zod 4 + @hookform/resolvers 7 (forms), Motion 15 (`motion`, scroll-in reveals), TypeScript 6.0 (held below 7: `typescript-eslint` and `eslint-config-next` support `<6.1`, and the TS 7 package ships no compiler API, which `next build`'s type check loads), ESLint 9.39 (held below 10: `eslint-config-next`'s react / jsx-a11y / import plugins do not support ESLint 10 yet).
 
 ---
 
@@ -279,7 +279,7 @@ Every component in `packages/ui` must consume theme tokens. Never hardcode value
 
 Every page row is built from three `@repo/ui` components, nested row → column → section:
 
-- **`GridRowContainer`** (`components/container/grid-row-container.tsx`) — full-width outer surface. Owns `bgColor`, `border` and `media`. Its inner div owns the page constraint and grid: `max-w-container mx-auto px-sm md:px-md grid grid-cols-12`. `className` is applied to that **inner** div. With `media` it renders `Background`, adds `overflow-hidden`, and sets `data-has-background`, which forces the dark palette.
+- **`GridRowContainer`** (`components/container/grid-row-container.tsx`) — full-width outer surface. Owns `bgColor`, `border` and `media`. Its inner div owns the page constraint and grid: `max-w-container mx-auto px-sm md:px-md grid grid-cols-12`. `className` is applied to that **inner** div. With `media` it renders `Background`, adds `overflow-clip` (not `overflow-hidden`, which would stop the media's scroll-driven drift), and sets `data-has-background`, which forces the dark palette.
 - **`GridColumnContainer`** (`components/container/grid-column-container.tsx`) — column span on the row grid. Responsive: a number N < 12 is full width below `md` and N columns from `md`; an object sets breakpoints (`{ base: 12, lg: 8 }`).
 - **`Section`** (`components/section/section.tsx`) — `<section class="grid grid-cols-12 relative z-20">` plus `py`. It has no max-width or horizontal padding; those come from `GridRowContainer`.
 
@@ -384,6 +384,7 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | Footer, FooterColumn, FooterLogo, FooterLinks, FooterText, FooterCopyright | `footer/` | Footer in a `GridRowContainer bgColor="background" border="top"`; FooterColumn takes a responsive `colSpan`; FooterLinks `as` heading (default h3) |
 | useZodForm | `lib/use-zod-form.ts` | `useForm` + zod resolver; validate on submit, re-validate on change, focus first error |
 | validation rules | `lib/validation.ts` | `requiredText`, `optionalText`, `emailAddress`, `requiredChoice`, `requiredCheckbox` |
+| Reveal | `reveal/` | `motion.div` (Motion library) that fades up once when scrolled into view; `step` 0–5 staggers, `as` div/li/h2; client component |
 | DefaultLink | `lib/link.tsx` | Plain `<a>` fallback for every `linkComponent` prop; exports `LinkComponent`, `LinkComponentProps` |
 
 Removed: `Image` (replaced by `ImageMedia.component`), `Container` / `GridContainer` (replaced by `GridRowContainer` + `GridColumnContainer` + `Section`), the `Carousel` alias, Tag `xsmall`, Select `isEmpty`.
@@ -409,6 +410,23 @@ const form = useZodForm(createContactFormSchema(subjectOptions), { defaultValues
 ```
 
 Inside `packages/ui`, form components read form state with `useFormState({ control })`, not `form.formState` from context: the React Compiler memoizes `<FormProvider {...form}>`, so state read through context goes stale.
+
+### Motion
+
+Two scroll effects, both off or reduced under `prefers-reduced-motion`:
+
+- **Background drift** — automatic for every media row: the image or video moves against the scroll. CSS only (`animation-timeline: view()` in `apps/web/styles/theme.css`). Nothing to add in components.
+- **Scroll-in reveal** — `Reveal` from `@repo/ui`, a `motion.div` from the Motion library (`motion`, imported as `motion/react`) that fades up once when scrolled into view. `step` (0–5) staggers siblings in 100ms steps; `as` renders `li` or `h2`.
+
+```tsx
+<Reveal><Tag label={tag} /></Reveal>
+<Reveal as="h2" step={1}>{heading}</Reveal>
+<Reveal as="li" step={(index % 3) as 0 | 1 | 2} className="col-span-12 lg:col-span-4 flex">
+  <Card className="w-full">…</Card>
+</Reveal>
+```
+
+Rules: use `Reveal` for scroll-in effects instead of writing `motion.*` props or keyframes per section, so timing stays the same everywhere. `Reveal` is a client component; the sections that use it stay server components. Do not use it on the hero, the page banner or anything else in the first screen. Other Motion animations go in a `"use client"` component.
 
 ### Next Components to Build (priority order)
 

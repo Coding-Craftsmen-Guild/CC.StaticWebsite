@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import NextLink from "next/link";
-import { Button, ButtonsContainer, GridColumnContainer, Section, Tag, cn } from "@repo/ui";
+import { Button, ButtonsContainer, GridColumnContainer, Reveal, Section, Tag, cn } from "@repo/ui";
 import type { SectionProps } from "@repo/ui";
 import type { ButtonData } from "../../../data/page-content";
 
@@ -35,27 +35,33 @@ const TextSection: React.FC<TextSectionProps> = ({
   return (
     <Section py={py}>
       <GridColumnContainer colSpan={12} className={cn(textSectionVariants({ textAlign }))}>
-        <Tag label={tag} />
-        <h2>{heading}</h2>
-        <div className="flex flex-col gap-sm">
+        <Reveal>
+          <Tag label={tag} />
+        </Reveal>
+        <Reveal as="h2" step={1}>
+          {heading}
+        </Reveal>
+        <Reveal step={2} className="flex flex-col gap-sm">
           {paragraph.split("\n\n").map((text, i) => (
             <p key={i} className="max-w-measure">
               {text}
             </p>
           ))}
-        </div>
+        </Reveal>
         {button && (
-          <ButtonsContainer>
-            {button.href ? (
-              <Button asChild color={button.color} variant={button.variant}>
-                <NextLink href={button.href}>{button.label}</NextLink>
-              </Button>
-            ) : (
-              <Button color={button.color} variant={button.variant}>
-                {button.label}
-              </Button>
-            )}
-          </ButtonsContainer>
+          <Reveal step={3}>
+            <ButtonsContainer>
+              {button.href ? (
+                <Button asChild color={button.color} variant={button.variant}>
+                  <NextLink href={button.href}>{button.label}</NextLink>
+                </Button>
+              ) : (
+                <Button color={button.color} variant={button.variant}>
+                  {button.label}
+                </Button>
+              )}
+            </ButtonsContainer>
+          </Reveal>
         )}
       </GridColumnContainer>
     </Section>

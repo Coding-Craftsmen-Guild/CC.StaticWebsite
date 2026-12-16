@@ -1,3 +1,35 @@
 [tools]
 node = "26.15.0"
-"npm:pnpm" = "12.29.0"
+pnpm = "12.29.0"
+
+# Run with `mise run <task>`. Each task uses the Node and pnpm versions above.
+
+[tasks.deps]
+description = "Install workspace packages"
+run = "pnpm install"
+
+[tasks.dev]
+description = "Start the site on http://localhost:3000"
+depends = ["deps"]
+run = "pnpm dev"
+
+[tasks.build]
+description = "Production build"
+depends = ["deps"]
+run = "pnpm build"
+
+[tasks.start]
+description = "Serve the production build on http://localhost:3000"
+depends = ["build"]
+dir = "apps/web"
+run = "pnpm start"
+
+[tasks.lint]
+description = "ESLint in every package"
+depends = ["deps"]
+run = "pnpm lint"
+
+[tasks.check-types]
+description = "TypeScript check"
+depends = ["deps"]
+run = "pnpm check-types"

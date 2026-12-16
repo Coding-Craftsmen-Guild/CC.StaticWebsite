@@ -1,4 +1,20 @@
-# Turborepo starter
+# CC.StaticWebsite
+
+## Run locally
+
+Node and pnpm versions are pinned in `mise.toml`. Install [mise](https://mise.jdx.dev/getting-started.html), then from this folder:
+
+```sh
+mise trust        # once, to allow this repo's mise.toml
+mise install      # Node 26.15.0 and pnpm 12.29.0
+mise run dev      # installs packages, then starts http://localhost:3000
+```
+
+Other tasks: `mise run build`, `mise run start`, `mise run lint`, `mise run check-types`. List them with `mise tasks`.
+
+The rest of this file is the original Turborepo starter README.
+
+## Turborepo starter
 
 This Turborepo starter is maintained by the Turborepo core team.
 

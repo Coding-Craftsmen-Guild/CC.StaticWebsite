@@ -11,15 +11,18 @@ pnpm + Turbo monorepo. Two workspace apps, three packages:
 
 `packages/ui` is consumed in `apps/web` as `@repo/ui`. The web app transpiles it directly (no build step needed for the package).
 
-**Toolchain:** Node 26.15.0 and pnpm 12.29.0, pinned in `mise.toml` (and `packageManager` / `engines` in `package.json`). mise is not activated in the shell, so run tools through it:
+**Toolchain:** Node 26.15.0 and pnpm 12.29.0, pinned in `mise.toml` (and `packageManager` / `engines` in `package.json`). pnpm is mise's standalone binary (`pnpm`, not `npm:pnpm`: installed through npm, pnpm failed to start on Windows because its install step had not run). `mise.toml` also defines the tasks:
 
 ```bash
-~/.local/bin/mise exec -- pnpm install
-~/.local/bin/mise exec -- pnpm dev          # turbo → next dev --port 3000
-~/.local/bin/mise exec -- pnpm build
-~/.local/bin/mise exec -- pnpm lint         # eslint --max-warnings 0 in every package
-~/.local/bin/mise exec -- pnpm check-types  # web: next typegen && tsc --noEmit
+mise install            # Node + pnpm
+mise run dev            # pnpm install, then turbo → next dev --port 3000
+mise run build
+mise run start          # build, then next start on port 3000
+mise run lint           # eslint --max-warnings 0 in every package
+mise run check-types    # web: next typegen && tsc --noEmit
 ```
+
+Each task runs `pnpm install` first (`deps`). For any other command use `mise exec -- pnpm …`. On this dev box mise is not activated in the shell, so call it as `~/.local/bin/mise`.
 
 Versions: Next 16.5, React 19.3, Tailwind 4.3, react-hook-form 7 + zod 4 + @hookform/resolvers 7 (forms), TypeScript 6.0 (held below 7: `typescript-eslint` and `eslint-config-next` support `<6.1`, and the TS 7 package ships no compiler API, which `next build`'s type check loads), ESLint 9.39 (held below 10: `eslint-config-next`'s react / jsx-a11y / import plugins do not support ESLint 10 yet).
 

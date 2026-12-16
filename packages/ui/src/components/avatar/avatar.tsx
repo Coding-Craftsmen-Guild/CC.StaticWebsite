@@ -20,7 +20,7 @@ const Avatar: React.FC<AvatarProps> = ({ src, alt = "Avatar", name, className })
       role="img"
       aria-label={name ?? alt}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center border border-brand-primary/30 bg-brand-primary/10 text-foreground font-semibold select-none overflow-hidden",
+        "inline-flex shrink-0 items-center justify-center border border-hairline bg-background text-foreground font-medium select-none overflow-hidden",
         "rounded-full",
         className
       )}

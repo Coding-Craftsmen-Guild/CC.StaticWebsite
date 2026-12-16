@@ -16,7 +16,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ name, role, bio, as: Heading 
       <Avatar name={name} className="size-14" />
       <div className="flex flex-col min-w-0">
         <Heading className="text-lg">{name}</Heading>
-        <p className="text-brand-primary text-xs uppercase tracking-wide">{role}</p>
+        <p className="text-muted text-xs uppercase tracking-wide">{role}</p>
         {bio && <p className="text-sm truncate pt-xs">{bio}</p>}
       </div>
     </Card>

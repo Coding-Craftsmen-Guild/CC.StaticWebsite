@@ -24,8 +24,17 @@
   --color-border: #837d9a;
   --color-border-strong: #4A2D9C;
 
+  /* Decorative edge: card outlines, row dividers, avatar rings. Not for controls. */
+  --color-hairline: #dcd7ec;
+
   /* Focus outline: >= 3:1 on every surface */
   --color-focus: #4A2D9C;
+
+  /* Foil: the one filled-brand gradient (bg-foil). Purple in light, gold in dark.
+     Reserved for the emblem, the Tag rule and filled primary buttons. */
+  --color-foil-deep: #3d2487;
+  --color-foil: #4A2D9C;
+  --color-foil-bright: #6B47C4;
 
   /* Form controls */
   --color-field: #f7f5fc;
@@ -48,6 +57,7 @@
   --font-serif: var(--font-sora);
   
   /* Font weights */
+  --font-weight-light: 300;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -67,6 +77,10 @@
   --text-6xl: 72px;
   --text-7xl: 96px;
   
+  /* Letter spacing */
+  --tracking-display: -0.02em; /* h1, h2 */
+  --tracking-label: 0.2em;     /* uppercase labels: Tag, wordmark */
+
   /* Line heights */
   --text-2xs--line-height: 14px;
   --text-xs--line-height: 16px;
@@ -105,16 +119,29 @@
   --spacing-header: 64px;
 
   /* ===== BORDER RADIUS ===== */
+  /* One corner for every box (cards, buttons, fields, images, menus): rounded-sm.
+     rounded-full is for circles only (avatars). Tailwind's own scale is cleared. */
+  --radius-*: initial;
   --radius-none: 0px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 2px;
   --radius-full: 999px;
 
   /* ===== SHADOWS ===== */
-  /* Same in both themes; they read as edge depth in dark. */
+  /* Light values. Dark overrides both below. */
   --shadow-raised: 0 1px 2px rgb(13 10 26 / 0.06), 0 4px 12px rgb(13 10 26 / 0.08);
   --shadow-overlay: 0 8px 24px rgb(13 10 26 / 0.16), 0 2px 6px rgb(13 10 26 / 0.08);
+}
+
+/* The foil fill. Light: purple. Dark: gold. */
+@utility bg-foil {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-foil-deep) 0%,
+    var(--color-foil) 30%,
+    var(--color-foil-bright) 50%,
+    var(--color-foil) 70%,
+    var(--color-foil-deep) 100%
+  );
 }
 
 @layer utilities {
@@ -160,30 +187,43 @@
 [data-has-background] {
   color-scheme: dark;
 
-  --color-background: #150F2E;
-  --color-background-elevated: #1E1640;
-  --color-surface-raised: #241b4a;
+  /* Matte aubergine. Each step is clearly lighter than the last, so surfaces
+     separate without outlines. */
+  --color-background: #120E20;
+  --color-background-elevated: #1C1634;
+  --color-surface-raised: #2A2249;
 
   --color-foreground: #FFFFFF;
   --color-foreground-light: #c7c4e1;
 
-  --color-brand-primary: #e8b527;
-  --color-brand-primary-light: #E0C068;
+  /* Text gold: labels, links on hover, outlined buttons, small icons. */
+  --color-brand-primary: #D8B564;
+  --color-brand-primary-light: #EBD292;
   --color-brand-secondary: #4A2D9C;
   --color-brand-secondary-light: #6B47C4;
 
-  --color-on-brand-primary: #150F2E;
+  --color-on-brand-primary: #120E20;
   --color-on-brand-secondary: #FFFFFF;
 
   --color-muted: #a29fc0;
   --color-border: #7a6eb0;
-  --color-border-strong: #e8b527;
-  --color-focus: #e8b527;
-  --color-field: #2a2450;
+  --color-border-strong: #D8B564;
+  --color-hairline: rgb(255 255 255 / 0.09);
+  --color-focus: #D8B564;
+  --color-field: #2E2652;
+
+  /* Gold foil gradient stops (bg-foil). Dark text stays >= 4.5:1 on the deepest stop. */
+  --color-foil-deep: #B38D3C;
+  --color-foil: #D9B45A;
+  --color-foil-bright: #F5E4AC;
 
   --color-error: #f97066;
   --color-success: #47cd89;
 
   --color-disabled: #2a2348;
   --color-on-disabled: #8f8aad;
+
+  /* Matte stock: a faint top edge catching light, and a deep soft drop. */
+  --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.28);
+  --shadow-overlay: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 16px 40px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.3);
 }

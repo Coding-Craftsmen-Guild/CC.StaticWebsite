@@ -1,6 +1,5 @@
 "use client";
 
-import NextImage from "next/image";
 import NextLink from "next/link";
 import {
   Header,
@@ -10,22 +9,15 @@ import {
   HeaderThemeToggle,
 } from "@repo/ui";
 import nav from "../../data/navigation.json";
-
-const LogoImage = ({ className }: { className?: string }) => (
-  <NextImage
-    src="/imagery/logo.webp"
-    alt="Coding Craftsman Guild"
-    width={40}
-    height={40}
-    className={className}
-  />
-);
+import GuildEmblem from "../guild-emblem";
 
 const SiteHeader: React.FC = () => {
   return (
     <Header>
       <HeaderLogo
-        component={LogoImage}
+        component={GuildEmblem}
+        title="Coding Craftsman"
+        subtitle="Guild"
         href="/"
         linkComponent={NextLink}
       />

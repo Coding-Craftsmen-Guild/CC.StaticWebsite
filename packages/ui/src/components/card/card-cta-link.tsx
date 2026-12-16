@@ -4,13 +4,13 @@ import { cn } from "../../lib/utils";
 import { DefaultLink, type LinkComponent } from "../../lib/link";
 
 const cardCtaLinkVariants = cva(
-  "flex items-center gap-xs justify-end text-sm mt-auto text-brand-primary transition-colors duration-200",
+  "flex items-center gap-xs justify-end text-sm mt-auto text-foreground-light transition-colors duration-200",
   {
     variants: {
       // stretched: the link's hit area covers the whole parent Card (Card is `relative`).
       stretched: {
-        true: "after:absolute after:inset-0 after:rounded-lg hover:text-brand-primary-light",
-        false: "hover:text-brand-primary-light",
+        true: "after:absolute after:inset-0 after:rounded-sm hover:text-brand-primary",
+        false: "hover:text-brand-primary",
       },
     },
     defaultVariants: {

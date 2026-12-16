@@ -66,7 +66,7 @@ const HeaderNav: React.FC<HeaderNavProps> = ({ children, actions, label = "Main"
         aria-controls={navId}
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((value) => !value)}
-        className="flex items-center justify-center p-xs rounded-md cursor-pointer text-foreground hover:bg-brand-primary/10 transition-colors md:hidden"
+        className="flex items-center justify-center p-xs rounded-sm cursor-pointer text-foreground hover:bg-foreground/10 transition-colors md:hidden"
       >
         {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
       </button>

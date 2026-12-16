@@ -42,7 +42,7 @@ const TextImageSection: React.FC<TextImageSectionProps> = ({
           width={0}
           height={0}
           sizes="100vw"
-          className="w-full h-auto rounded-lg"
+          className="w-full h-auto rounded-sm"
         />
       </GridColumnContainer>
     </GridRowContainer>

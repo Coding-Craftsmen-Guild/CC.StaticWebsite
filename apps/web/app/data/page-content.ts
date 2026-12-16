@@ -58,11 +58,13 @@ export const heroContent = {
     "A curated network of elite craftsmen specializing in software, cloud, design, and delivery.",
   buttons: [{
     label: "Explore our Crafts",
-    color: "secondary" as ButtonColor,
+    variant: "filled",
+    color: "primary" as ButtonColor,
     href: "/crafts",
   } satisfies ButtonData,
   {
     label: "Watch video",
+    color: "neutral",
     icon: Video,
   } satisfies ButtonData],
   bgVideo: "/imagery/ccg-hero_video.webm",

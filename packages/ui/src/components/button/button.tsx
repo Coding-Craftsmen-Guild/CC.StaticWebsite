@@ -1,5 +1,3 @@
-"use client";
-
 import { cloneElement, forwardRef, isValidElement } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
@@ -22,10 +20,10 @@ const buttonVariants = cva(
       },
       size: {
         xs: "px-xs py-2xs text-xs font-medium rounded-sm min-h-control-xs",
-        sm: "px-sm py-xs text-sm font-medium rounded-md min-h-control-sm",
-        md: "px-md py-xs text-base font-semibold rounded-md min-h-control-md",
-        lg: "px-lg py-md text-lg font-semibold rounded-lg min-h-control-lg",
-        xl: "px-xl py-lg text-xl font-bold rounded-lg min-h-control-xl",
+        sm: "px-sm py-xs text-sm font-medium rounded-sm min-h-control-sm",
+        md: "px-md py-xs text-base font-medium rounded-sm min-h-control-md",
+        lg: "px-lg py-sm text-lg font-medium rounded-sm min-h-control-lg",
+        xl: "px-xl py-md text-xl font-medium rounded-sm min-h-control-xl",
       },
       color: {
         primary: "",
@@ -44,7 +42,8 @@ const buttonVariants = cva(
         variant: "filled",
         color: "primary",
         className:
-          "bg-brand-primary text-on-brand-primary border-brand-primary hover:bg-brand-primary-light hover:border-brand-primary-light active:bg-brand-primary",
+          // The one foil surface among controls. bg-none drops the gradient when disabled.
+          "bg-foil text-on-brand-primary border-transparent hover:brightness-110 active:brightness-95 disabled:bg-none aria-disabled:bg-none",
       },
       {
         variant: "filled",
@@ -63,7 +62,8 @@ const buttonVariants = cva(
         variant: "outlined",
         color: "primary",
         className:
-          "bg-brand-primary/10 text-brand-primary border-brand-primary/30 hover:bg-brand-primary/20 hover:border-brand-primary/50 active:bg-brand-primary/30",
+          // A thin keyline with no fill, so it never tints the surface behind it.
+          "bg-transparent text-brand-primary border-brand-primary/40 hover:bg-brand-primary/10 hover:border-brand-primary active:bg-brand-primary/20",
       },
       {
         variant: "outlined",
@@ -75,7 +75,7 @@ const buttonVariants = cva(
         variant: "outlined",
         color: "neutral",
         className:
-          "bg-foreground/10 text-foreground border-foreground/30 hover:bg-foreground/20 hover:border-foreground/50 active:bg-foreground/30",
+          "bg-transparent text-foreground border-foreground/30 hover:bg-foreground/10 hover:border-foreground/60 active:bg-foreground/20",
       },
       // ─── Ghost ──────────────────────────────────────────────────────────
       {

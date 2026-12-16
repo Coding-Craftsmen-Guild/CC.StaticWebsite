@@ -60,12 +60,12 @@ This project uses **Tailwind CSS v4+** exclusively. Always write v4-style utilit
 Theme defined in `apps/web/styles/theme.css` using Tailwind v4 `@theme {}` block.
 CSS variables are automatically available as Tailwind utility classes.
 
-**Themes:** two, light and dark. Only color tokens change between them.
-- **Light is the default**: the values in `@theme {}`. It applies whenever `data-theme` is not `dark`.
-- **Dark**: `[data-theme="dark"]` on `<html>` overrides the color variables.
+**Themes:** two, dark and light. Color tokens and the two shadows change between them.
+- **Dark is the default**: `[data-theme="dark"]` on `<html>` overrides the color variables. Matte aubergine surfaces, gold accent.
+- **Light**: the values in `@theme {}`. It applies whenever `data-theme` is not `dark`.
 - **Media zones**: `[data-has-background]` re-declares the dark palette. `GridRowContainer` sets it whenever it has a `media` prop, so image/video rows are dark in both themes.
-- **Initial value**: `apps/web/app/layout.tsx` renders `data-theme="light"`. `color-scheme` is `light` on `:root` and `dark` in the dark block, so native controls and scrollbars follow the theme. `viewport.themeColor` sets the browser chrome color per OS scheme.
-- **Switching**: `HeaderThemeToggle` (`@repo/ui`) sets `data-theme` to `light` / `dark`. It is not persisted and does not read `prefers-color-scheme`.
+- **Initial value**: `apps/web/app/layout.tsx` renders `data-theme="dark"`. An inline script in `<head>` switches to light before first paint when `localStorage.theme` is `"light"`. `color-scheme` is `light` on `:root` and `dark` in the dark block, so native controls and scrollbars follow the theme. `viewport.themeColor` is the dark background.
+- **Switching**: `HeaderThemeToggle` (`@repo/ui`) sets `data-theme`, stores the choice in `localStorage.theme` and updates the `theme-color` meta. It does not read `prefers-color-scheme`.
 - **Brand roles swap**: purple is `brand-primary` in light, gold is `brand-primary` in dark.
 
 Per-theme values for every token: `DESIGN.md` §1–2.
@@ -81,17 +81,21 @@ Per-theme values for every token: `DESIGN.md` §1–2.
 - `foreground` — primary text
 - `foreground-light` — body / secondary text
 - `muted` — hints, placeholders, copyright, separators
-- `brand-primary` — primary brand color (swaps between purple/gold per theme)
+- `brand-primary` — accent text color (purple in light, text gold in dark)
 - `brand-primary-light` — lighter variant of primary
 - `brand-secondary` — secondary brand color
 - `brand-secondary-light` — lighter variant of secondary
 - `on-brand-primary` / `on-brand-secondary` — text on a filled brand surface
-- `border` / `border-strong` — control and interactive-card borders; hover/focus border
+- `border` / `border-strong` — form control borders; hover/focus border
+- `hairline` — decorative edges: card outline, row dividers, avatar ring
+- `foil-deep` / `foil` / `foil-bright` — stops of the `bg-foil` gradient (purple in light, gold in dark)
 - `focus` — the global `:focus-visible` outline
 - `field` — form control fill
 - `error` / `success` — validation and status
 - `disabled` / `on-disabled` — disabled fill and text
 - `media-scrim` / `media-scrim-strong` — not themed; only for the `.background-filter` overlay
+
+**Accent budget:** the accent is rare. `bg-foil` is only for the emblem, the Tag rule and filled primary buttons (one main action per screen). Accent text (`text-brand-primary`) is for Tag labels, outlined buttons and small icons. Card outlines, dividers and avatar rings use `border-hairline`; roles and meta use `text-muted`; card links are `text-foreground-light` and turn accent on hover. No tinted accent fills behind content.
 
 Opacity variants are supported: `brand-primary/30`, `surface-raised/80`, etc. Never use Tailwind palette colors (`white`, `gray-*`).
 
@@ -103,17 +107,18 @@ Opacity variants are supported: `brand-primary/30`, `surface-raised/80`, etc. Ne
 - `font-sans` → Inter (body text)
 - `font-serif` → Sora (headings)
 
-**Font weights** — use as `font-normal`, `font-medium`, `font-semibold`, `font-bold`
+**Font weights** — use as `font-light`, `font-normal`, `font-medium`, `font-semibold`, `font-bold`. Display headings are light (h1 300, h2 and h3 400); do not bold them.
+
+**Tracking** — `tracking-display` (-0.02em, h1/h2) and `tracking-label` (0.2em, uppercase labels: Tag, wordmark)
 
 **Spacing** — use as `p-{token}`, `m-{token}`, `gap-{token}`:
 `2xs` (4px), `xs` (8px), `sm` (16px), `md` (24px), `lg` (40px), `xl` (64px), `2xl` (96px), `3xl` (128px), `header` (64px — `h-header`, `pt-header`, `-mt-header`)
 
 **Control heights** — use as `h-control-{size}` / `min-h-control-{size}`: `xs` (28px), `sm` (36px), `md` (44px), `lg` (52px), `xl` (60px). Buttons and form controls use these; `md` is the minimum touch target.
 
-**Shadows** — `shadow-raised` (cards) and `shadow-overlay` (dropdowns, mobile nav panel, skip link). Do not use Tailwind's default `shadow-*` scale. Elevation also comes from surface color (`background` → `background-elevated` → `surface-raised`), borders and glass (`/80` fill + `backdrop-blur-sm`).
+**Shadows** — `shadow-raised` (cards) and `shadow-overlay` (dropdowns, mobile nav panel, skip link); each has a dark value. Do not use Tailwind's default `shadow-*` scale. Elevation comes first from surface color (`background` → `background-elevated` → `surface-raised`), then the shadow and a `hairline` edge. Surfaces are solid; glass (`/80` fill + `backdrop-blur-sm`) is for the sticky header only.
 
-**Border radius** — use as `rounded-{token}`:
-`none` (0), `sm` (4px), `md` (8px), `lg` (12px), `full` (999px)
+**Border radius** — one corner for every box: `rounded-sm` (2px). `rounded-full` is for circles only (avatars); `rounded-none` is 0. Tailwind's own scale is cleared, so `rounded-md` / `rounded-lg` do not exist.
 
 **Layout** — special utility classes:
 - `max-w-container` → `1280px` — the standard max-width constraint for all page content. Never use `max-w-[1280px]` or any other arbitrary max-width. New design tokens go in `@theme {}` in `apps/web/styles/theme.css`.
@@ -306,7 +311,7 @@ Some app sections own their row: `StandardBannerSection`, `TextImageSection` and
 
 **`GridRowContainer` props:**
 - `bgColor` — `"none"` (default) | `"background"` | `"background-elevated"`.
-- `border` — `"none"` (default) | `"top"` | `"bottom"`. Both use `border-brand-primary/50`.
+- `border` — `"none"` (default) | `"top"` | `"bottom"`. Both use `border-hairline`.
 - `media` — `MediaProp` discriminated union: `{ kind: "video"; src: string; thumbnail?: string }` or `{ kind: "image"; component: React.ComponentType<{ className?: string }> }`.
 - `className` — merged onto the inner `max-w-container` grid div.
 
@@ -348,10 +353,10 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 
 | Component | Folder | Notes |
 |-----------|--------|-------|
-| Button | `button/` | `variant` filled/outlined/ghost × `size` xs–xl × `color` primary/secondary/neutral, `glass` bool; defaults outlined/md/primary/false; `asChild` renders the child link with button styles; `forwardRef` |
+| Button | `button/` | `variant` filled/outlined/ghost × `size` xs–xl × `color` primary/secondary/neutral, `glass` bool; defaults outlined/md/primary/false; filled primary is the foil (one main action per screen), outlined has no fill; `asChild` renders the child link with button styles; `forwardRef`; not a client component |
 | ButtonsContainer | `buttons-container/` | `layout` horizontal/vertical; `flex gap-sm` |
-| Card | `card/` | Composite: Card (`variant` vertical/horizontal, `interactive` bool), CardIcon, CardImage (`fallback` slot), CardContent (`as` heading, default h3), CardCtaLink (real link when `href` is set; `context` sr-only suffix; `stretched` makes the card clickable; `linkComponent`) |
-| Tag | `tag/` | `variant` default/small; uppercase pill eyebrow |
+| Card | `card/` | Composite: Card (solid `surface-raised`, hairline edge; `variant` vertical/horizontal, `interactive` bool), CardIcon (bare accent icon), CardImage (`fallback` slot), CardContent (`as` heading, default h3), CardCtaLink (real link when `href` is set; `context` sr-only suffix; `stretched` makes the card clickable; `linkComponent`) |
+| Tag | `tag/` | Wide-tracked uppercase label; `variant` default (with a short foil rule) / small (label plate for use over images) |
 | Avatar | `avatar/` | `role="img"` span, image or initials; size and initials size set by consumer |
 | ProfileCard | `profile-card/` | Compact craftsman card: Avatar + name/role/bio; `as` heading (default h3) |
 | Breadcrumbs | `breadcrumbs/` | `items: {label, href?}[]`, `linkComponent?`; `<ol>`, last item `aria-current="page"` |
@@ -370,7 +375,7 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | FormSubmit | `form/` | Submit `Button`; disabled + `aria-busy` while submitting; `pendingLabel` |
 | FormRootError | `form/` | Form-level / submit error, `role="alert"` |
 | FormFieldset | `form/` | `<fieldset>` + `<legend>` for groups |
-| Header, HeaderLogo, HeaderNav, HeaderNavItem, HeaderThemeToggle | `header/` | Sticky glass header in a `GridRowContainer border="bottom"`; HeaderNav has `actions` and a mobile menu panel below `md`; nav items open by hover, keyboard or tap; theme toggle |
+| Header, HeaderLogo, HeaderNav, HeaderNavItem, HeaderThemeToggle | `header/` | Sticky glass header in a `GridRowContainer border="bottom"`; HeaderLogo takes a mark plus `title` / `subtitle` wordmark; HeaderNav has `actions` and a mobile menu panel below `md`; nav items open by hover, keyboard or tap; theme toggle |
 | Footer, FooterColumn, FooterLogo, FooterLinks, FooterText, FooterCopyright | `footer/` | Footer in a `GridRowContainer bgColor="background" border="top"`; FooterColumn takes a responsive `colSpan`; FooterLinks `as` heading (default h3) |
 | useZodForm | `lib/use-zod-form.ts` | `useForm` + zod resolver; validate on submit, re-validate on change, focus first error |
 | validation rules | `lib/validation.ts` | `requiredText`, `optionalText`, `emailAddress`, `requiredChoice`, `requiredCheckbox` |
@@ -429,6 +434,9 @@ Inside `packages/ui`, form components read form state with `useFormState({ contr
 - Never remove the focus outline (`outline-none`, `focus:outline-none`). The global `:focus-visible` rule styles focus.
 - Never wrap a link in a `<button>` or a button in a link. Use `Button asChild`.
 - Never skip heading levels to get a smaller size. Pick the level from the outline and set `text-*`.
+- Never use `rounded-md`, `rounded-lg` or an arbitrary radius. Boxes are `rounded-sm`; circles are `rounded-full`.
+- Never add accent-tinted fills, accent outlines on static surfaces, pill tags or `backdrop-blur` on cards. See the accent budget.
+- Never use the old raster logo (`/imagery/logo.webp`) in the UI. Use `GuildEmblem` (`apps/web/app/components/guild-emblem/`).
 
 ---
 

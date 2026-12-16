@@ -12,8 +12,8 @@ const gridRowContainerVariants = cva("relative w-full", {
     },
     border: {
       none: "",
-      top: "border-t border-brand-primary/50",
-      bottom: "border-b border-brand-primary/50",
+      top: "border-t border-hairline",
+      bottom: "border-b border-hairline",
     },
   },
   defaultVariants: {

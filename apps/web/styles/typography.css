@@ -1,7 +1,7 @@
 @layer base {
   /* Body - Uses Tailwind's text-base (16px/24px) */
   body {
-    @apply text-foreground-light font-sans text-base font-normal;
+    @apply bg-background text-foreground-light font-sans text-base font-normal;
   }
 
   h1, h2, h3, h4, h5 {
@@ -12,21 +12,24 @@
     text-wrap: pretty;
   }
 
+  /* Display headings are light and slightly tightened; hierarchy comes from
+     size and tracking, not weight. */
+
   /* H1 - Responsive: text-6xl on desktop, text-4xl on mobile */
   h1 {
-    @apply text-foreground font-serif text-4xl font-bold;
+    @apply text-foreground font-serif text-4xl font-light tracking-display;
     @apply md:text-6xl;
   }
 
-  /* H2 - Responsive: text-5xl on desktop, text-2xl on mobile */
+  /* H2 - Responsive: text-4xl on desktop, text-2xl on mobile */
   h2 {
-    @apply text-foreground font-serif text-2xl font-semibold;
-    @apply md:text-5xl;
+    @apply text-foreground font-serif text-2xl font-normal tracking-display;
+    @apply md:text-4xl;
   }
 
   /* H3 - Responsive: text-3xl on desktop, text-xl on mobile */
   h3 {
-    @apply text-foreground font-serif text-xl font-medium;
+    @apply text-foreground font-serif text-xl font-normal;
     @apply md:text-3xl;
   }
 
@@ -54,9 +57,9 @@
     @apply text-foreground-light font-sans text-lg font-normal;
   }
 
-  /* Buttons - text-base with semibold weight and wide letter spacing */
+  /* Buttons - text-base with medium weight and wide letter spacing */
   button {
-    @apply text-foreground font-sans text-base font-semibold;
+    @apply text-foreground font-sans text-base font-medium;
     letter-spacing: 0.2px;
   }
 

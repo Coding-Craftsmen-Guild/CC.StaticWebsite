@@ -4,7 +4,7 @@
  * Focus uses the global :focus-visible outline from theme.css plus a border step.
  */
 const fieldBase = [
-  "w-full box-border rounded-md border transition-colors",
+  "w-full box-border rounded-sm border transition-colors",
   "bg-field border-border text-foreground",
   "hover:border-border-strong focus:border-border-strong",
   "aria-invalid:border-error",

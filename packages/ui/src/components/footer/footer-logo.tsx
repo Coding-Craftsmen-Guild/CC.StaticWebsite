@@ -8,9 +8,9 @@ interface FooterLogoProps {
 
 const FooterLogo: React.FC<FooterLogoProps> = ({ component: Component, title, className }) => {
   return (
-    <div className={cn("flex items-center gap-xs", className)}>
+    <div className={cn("flex items-center gap-sm", className)}>
       <Component className="h-8 w-auto" />
-      <span className="text-base text-foreground font-semibold">{title}</span>
+      <span className="text-xs font-medium uppercase tracking-label text-foreground">{title}</span>
     </div>
   );
 };

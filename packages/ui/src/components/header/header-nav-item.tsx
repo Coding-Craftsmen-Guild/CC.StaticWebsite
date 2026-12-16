@@ -86,7 +86,7 @@ const HeaderNavItem: React.FC<HeaderNavItemProps> = ({
         <Link
           href={href}
           className={cn(
-            "flex items-center px-sm py-xs text-sm text-foreground-light hover:text-foreground transition-colors rounded-md hover:bg-brand-primary/10",
+            "flex items-center px-sm py-xs text-sm text-foreground-light hover:text-foreground transition-colors rounded-sm hover:bg-foreground/10",
             hasMenu && "pr-2xs"
           )}
         >
@@ -100,7 +100,7 @@ const HeaderNavItem: React.FC<HeaderNavItemProps> = ({
             aria-controls={menuId}
             aria-label={`${label} menu`}
             onClick={() => setOpen((value) => !value)}
-            className="flex items-center justify-center p-2xs rounded-md cursor-pointer text-foreground-light hover:text-foreground hover:bg-brand-primary/10 transition-colors"
+            className="flex items-center justify-center p-2xs rounded-sm cursor-pointer text-foreground-light hover:text-foreground hover:bg-foreground/10 transition-colors"
           >
             <ChevronDown size={14} aria-hidden="true" className={headerNavChevronVariants({ open })} />
           </button>
@@ -109,12 +109,12 @@ const HeaderNavItem: React.FC<HeaderNavItemProps> = ({
 
       {hasMenu && (
         <div id={menuId} className={headerNavMenuVariants({ open })}>
-          <ul className="flex flex-col gap-2xs list-none pl-sm md:p-xs md:min-w-menu md:bg-surface-raised md:border md:border-border md:rounded-md md:shadow-overlay">
+          <ul className="flex flex-col gap-2xs list-none pl-sm md:p-xs md:min-w-menu md:bg-surface-raised md:border md:border-border md:rounded-sm md:shadow-overlay">
             {items!.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="flex flex-col px-sm py-xs rounded-sm hover:bg-brand-primary/10 transition-colors"
+                  className="flex flex-col px-sm py-xs rounded-sm hover:bg-foreground/10 transition-colors"
                 >
                   <span className="text-sm text-foreground">{item.label}</span>
                   {item.description && <span className="text-xs text-muted">{item.description}</span>}

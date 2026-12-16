@@ -35,7 +35,7 @@ const ReviewsSection: React.FC<ReviewsSectionProps> = ({
           {reviews.map((review) => (
             <Card key={review.reviewerName}>
               <div className="flex-1 flex flex-col justify-center items-center gap-md">
-                <p className="text-xl text-center font-medium text-foreground">
+                <p className="text-xl text-center font-normal text-foreground">
                   &ldquo;{review.text}&rdquo;
                 </p>
                 <div className="flex flex-col items-center gap-xs w-full">
@@ -49,7 +49,7 @@ const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                   </div>
                 </div>
               </div>
-              <div className="flex flex-row gap-md items-center pt-md border-t border-brand-primary/20">
+              <div className="flex flex-row gap-md items-center pt-md border-t border-hairline">
                 <div className="shrink-0">
                   <Avatar name={reviewerName} className="size-14 text-lg" />
                 </div>
@@ -57,7 +57,7 @@ const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                   <span className="font-semibold text-foreground">
                     {reviewerName}
                   </span>
-                  <p className="text-brand-primary text-sm">{reviewerTitle}</p>
+                  <p className="text-muted text-sm">{reviewerTitle}</p>
                 </div>
               </div>
             </Card>

@@ -3,9 +3,9 @@ import { cn } from "../../lib/utils";
 
 const cardVariants = cva(
   [
-    "relative flex gap-md rounded-lg p-md",
-    "bg-surface-raised/80 backdrop-blur-sm shadow-raised",
-    "border",
+    "relative flex gap-md rounded-sm p-md",
+    "bg-surface-raised shadow-raised",
+    "border border-hairline",
   ],
   {
     variants: {
@@ -13,11 +13,12 @@ const cardVariants = cva(
         vertical: "flex-col",
         horizontal: "flex-row items-center",
       },
-      // Interactive cards hold a stretched link (CardCtaLink with href) and get
-      // a 3:1 border plus hover and focus feedback. Static cards stay quiet.
+      // Every card is a matte surface with a hairline edge. Interactive cards
+      // hold a stretched link (CardCtaLink with href); their edge turns to the
+      // accent on hover and while the link has focus.
       interactive: {
-        true: "border-border transition-colors duration-200 hover:border-border-strong hover:bg-surface-raised has-[a:focus-visible]:border-border-strong",
-        false: "border-brand-primary/30",
+        true: "transition-colors duration-200 hover:border-border-strong has-[a:focus-visible]:border-border-strong",
+        false: "",
       },
     },
     defaultVariants: {

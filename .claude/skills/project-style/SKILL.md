@@ -24,19 +24,19 @@ The style of this project is already defined by real code. Your job is to **matc
 - If no library component fits, say so and name the closest one before adding new markup.
 
 ### 2. Colors only through theme tokens
-- Use only the color tokens in `DESIGN.md` §2.1: surfaces and text (`background`, `background-elevated`, `surface-raised`, `foreground`, `foreground-light`, `muted`), brand (`brand-primary(-light)`, `brand-secondary(-light)`, `on-brand-primary`, `on-brand-secondary`), and controls and states (`border`, `border-strong`, `focus`, `field`, `error`, `success`, `disabled`, `on-disabled`), with `/NN` opacity where needed.
+- Use only the color tokens in `DESIGN.md` §2.1: surfaces and text (`background`, `background-elevated`, `surface-raised`, `foreground`, `foreground-light`, `muted`), brand (`brand-primary(-light)`, `brand-secondary(-light)`, `on-brand-primary`, `on-brand-secondary`), and edges and foil (`hairline`, `foil-deep`, `foil`, `foil-bright`), and controls and states (`border`, `border-strong`, `focus`, `field`, `error`, `success`, `disabled`, `on-disabled`), with `/NN` opacity where needed.
 - Text on a filled brand surface uses `on-brand-*`, never `text-white`. Secondary-level text that must pass contrast (hints, placeholders, captions) uses `text-muted`, not `foreground-light/NN`.
 - No hex, rgb or hsl values, no `[#...]` arbitrary colors, and no Tailwind palette colors (`gray-*`, `white`, `black`, `slate-*` and so on).
-- Follow the opacity conventions in `DESIGN.md` §2.1: decorative borders `/30`, section dividers `/50`, tinted fills `/10`, glass `/80`. Interactive borders (form controls, clickable cards) use `border-border` → `border-border-strong`.
+- Follow the accent and edge conventions in `DESIGN.md` §2.1. The accent is rare: `bg-foil` only on the emblem, the Tag rule and filled primary buttons (one main action per screen); `text-brand-primary` only for Tag labels, outlined buttons and small icons. Cards, dividers and avatars use `border-hairline`; roles and meta use `text-muted`; form controls use `border-border` → `border-border-strong`. No accent-tinted fills, no pill tags, no `backdrop-blur` outside the header.
 
 ### 3. No arbitrary Tailwind values unless a token is missing
-- Spacing uses the named tokens `2xs` `xs` `sm` `md` `lg` `xl` `2xl` `3xl` `header`. Control heights use `h-control-*` / `min-h-control-*` (`xs`–`xl`). Type uses `text-2xs` … `text-7xl`. Radius uses `rounded-sm|md|lg|full`. Width uses `max-w-container`, `max-w-measure` (long-form text) and `min-w-menu`.
+- Spacing uses the named tokens `2xs` `xs` `sm` `md` `lg` `xl` `2xl` `3xl` `header`. Control heights use `h-control-*` / `min-h-control-*` (`xs`–`xl`). Type uses `text-2xs` … `text-7xl`. Radius is one corner, `rounded-sm` (2px), for every box; `rounded-full` only for circles. `rounded-md` and `rounded-lg` do not exist. Width uses `max-w-container`, `max-w-measure` (long-form text) and `min-w-menu`.
 - If no token covers a value, **propose a token** (name, value, which `@theme` group) instead of writing `[..px]`. If an arbitrary value is unavoidable, add a `// no theme token for this size` comment, as `CLAUDE.md` requires.
-- Shadows use only `shadow-raised` (cards) and `shadow-overlay` (menus, panels, skip link). Do not use Tailwind's default `shadow-*` scale.
+- Shadows use only `shadow-raised` (cards) and `shadow-overlay` (menus, panels, skip link); both have dark values. Do not use Tailwind's default `shadow-*` scale. Surfaces are solid and separate by their color step first.
 
 ### 4. Everything must work in both themes
-- Test every change mentally (and visually when a browser tool is available) under `data-theme="light"` and `data-theme="dark"`.
-- `brand-primary` is purple in light and gold in dark, and secondary is the reverse. Never assume a specific hue.
+- Dark is the default theme. Test every change (visually when a browser tool is available) under `data-theme="dark"` first, then `data-theme="light"`.
+- `brand-primary` is purple in light and text gold in dark, secondary is the reverse, and `bg-foil` follows the same swap. Never assume a specific hue.
 - Any `GridRowContainer` with `media` is **always dark-palette** (`[data-has-background]`). Content inside it must read on a dark surface in both themes.
 - Do not set `data-theme` or override theme variables inside components.
 
@@ -51,8 +51,8 @@ The style of this project is already defined by real code. Your job is to **matc
 - Content sections use `py="2xl"`. The hero uses `py="3xl"` with `min-h-screen`. Banners use `pt-header` with `py="xl"`.
 - Use `gap-md` inside text blocks and card grids, `gap-sm` between paragraphs and buttons, and `gap-x-xl` between two-column halves.
 - Long-form paragraphs get `max-w-measure`.
-- Cards: use `Card` (`p-md gap-md rounded-lg`), with body copy at `text-sm` and titles from `CardContent` (`h3`, `text-xl`). A card that links somewhere uses `interactive` plus a `CardCtaLink` with `href` and `context`.
-- Headings: one `h1` per page, `h2` per section (always preceded by a `Tag` eyebrow), `h3` below that. Never skip a level to get a smaller look; set `text-*` instead. Never set `font-sans` or `font-serif` on elements. Use the semantic element and let `typography.css` style it.
+- Cards: use `Card` (`p-md gap-md rounded-sm`, solid `surface-raised`, hairline edge), with body copy at `text-sm` and titles from `CardContent` (`h3`, `text-xl`). A card that links somewhere uses `interactive` plus a `CardCtaLink` with `href` and `context`.
+- Headings: one `h1` per page, `h2` per section (always preceded by a `Tag` label), `h3` below that. Display headings are light (h1 300, h2/h3 400); do not add a weight class to make them bold. Never skip a level to get a smaller look; set `text-*` instead. Never set `font-sans` or `font-serif` on elements. Use the semantic element and let `typography.css` style it.
 - Surfaces: alternate `background-elevated` (plain rows) and `background` (media rows), with `border="top"` on each row after the first.
 
 ### 7. Interaction and accessibility

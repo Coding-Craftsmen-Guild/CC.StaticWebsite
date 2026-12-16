@@ -86,7 +86,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ submitLabel, subjectOptions, 
 
       <FormRootError />
 
-      <FormSubmit variant="outlined" color="primary" size="lg" pendingLabel="Sending…" className="w-full">
+      <FormSubmit variant="filled" color="primary" size="lg" pendingLabel="Sending…" className="w-full">
         {submitLabel}
       </FormSubmit>
 

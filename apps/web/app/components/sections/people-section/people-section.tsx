@@ -38,7 +38,7 @@ const PeopleSection: React.FC<PeopleSectionProps> = ({
                 </div>
                 <div className="flex flex-col">
                   <h3>{person.name}</h3>
-                  <p className="text-brand-primary text-sm">{person.role}</p>
+                  <p className="text-muted text-sm">{person.role}</p>
                 </div>
               </div>
               <div className="flex flex-col gap-sm">

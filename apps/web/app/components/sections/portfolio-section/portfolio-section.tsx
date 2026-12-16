@@ -1,4 +1,3 @@
-import NextImage from "next/image";
 import NextLink from "next/link";
 import {
   Button,
@@ -13,6 +12,7 @@ import {
 } from "@repo/ui";
 import type { ButtonData, PortfolioCardData } from "../../../data/page-content";
 import TextSection from "../text-section";
+import GuildEmblem from "../../guild-emblem";
 
 interface PortfolioSectionProps {
   tag: string;
@@ -22,9 +22,7 @@ interface PortfolioSectionProps {
   button: ButtonData;
 }
 
-const imageFallback = (
-  <NextImage src="/imagery/logo.webp" alt="" width={64} height={64} />
-);
+const imageFallback = <GuildEmblem className="h-16" />;
 
 const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   tag,

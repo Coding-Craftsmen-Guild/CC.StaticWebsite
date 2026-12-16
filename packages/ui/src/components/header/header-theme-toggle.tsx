@@ -22,14 +22,29 @@ const subscribeToTheme = (onChange: () => void) => {
 const getIsDark = () =>
   document.documentElement.getAttribute("data-theme") === "dark";
 
-const getServerIsDark = () => false;
+// Dark is the default theme, so the server render assumes it.
+const getServerIsDark = () => true;
+
+/** localStorage key read by the inline script in the app layout before first paint. */
+const THEME_STORAGE_KEY = "theme";
 
 const HeaderThemeToggle: React.FC<HeaderThemeToggleProps> = ({ className }) => {
   const isDark = useSyncExternalStore(subscribeToTheme, getIsDark, getServerIsDark);
 
   const toggle = () => {
     const next = isDark ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
+    const root = document.documentElement;
+    root.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Storage can be blocked; the choice then lasts for this page only.
+    }
+    // Keep the browser chrome on the page background of the new theme.
+    const background = getComputedStyle(root).getPropertyValue("--color-background").trim();
+    if (background) {
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", background);
+    }
   };
 
   return (
@@ -38,7 +53,7 @@ const HeaderThemeToggle: React.FC<HeaderThemeToggleProps> = ({ className }) => {
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={cn(
-        "flex items-center cursor-pointer justify-center p-xs rounded-md text-brand-primary hover:bg-brand-primary/10 transition-colors",
+        "flex items-center cursor-pointer justify-center p-xs rounded-sm text-foreground-light hover:text-foreground hover:bg-foreground/10 transition-colors",
         className
       )}
     >

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
-import NextImage from "next/image";
 import NextLink from "next/link";
 import "../styles/globals.css";
 import {
@@ -12,6 +11,7 @@ import {
   FooterCopyright,
 } from "@repo/ui";
 import { SiteHeader } from "./components/site-header";
+import GuildEmblem from "./components/guild-emblem";
 
 export const inter = Inter({
   subsets: ["latin"],
@@ -31,23 +31,16 @@ export const metadata: Metadata = {
     "A curated network of elite craftsmen specializing in software, cloud, design, and delivery.",
 };
 
-// Matches --color-background in each theme (apps/web/styles/theme.css).
+// Dark is the default theme. The value matches the dark --color-background
+// (apps/web/styles/theme.css); the script below and HeaderThemeToggle update it
+// when the visitor has chosen light.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f0edf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#150F2E" },
-  ],
+  themeColor: "#120E20",
 };
 
-const LogoImage = ({ className }: { className?: string }) => (
-  <NextImage
-    src="/imagery/logo.webp"
-    alt=""
-    width={40}
-    height={40}
-    className={className}
-  />
-);
+// Runs before first paint. The page is served dark; a visitor who chose light
+// (HeaderThemeToggle stores "theme" in localStorage) gets light without a flash.
+const themeScript = `(function(){try{if(localStorage.getItem("theme")==="light"){var r=document.documentElement;r.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",getComputedStyle(r).getPropertyValue("--color-background").trim())}}catch(e){}})()`;
 
 export default function RootLayout({
   children,
@@ -58,12 +51,16 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${sora.variable}`}
-      data-theme="light"
+      data-theme="dark"
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={`antialiased`}>
         <a
           href="#main"
-          className="fixed top-0 left-xs z-60 -translate-y-full focus:translate-y-xs px-sm py-xs rounded-md bg-surface-raised text-foreground focus:shadow-overlay transition-transform motion-reduce:transition-none"
+          className="fixed top-0 left-xs z-60 -translate-y-full focus:translate-y-xs px-sm py-xs rounded-sm bg-surface-raised text-foreground focus:shadow-overlay transition-transform motion-reduce:transition-none"
         >
           Skip to content
         </a>
@@ -73,7 +70,7 @@ export default function RootLayout({
         </main>
         <Footer>
           <FooterColumn colSpan={4}>
-            <FooterLogo component={LogoImage} title="Company Name" />
+            <FooterLogo component={GuildEmblem} title="Company Name" />
             <FooterText>
               Engineered to last. A curated guild of senior practitioners
               building at the frontier of their disciplines.

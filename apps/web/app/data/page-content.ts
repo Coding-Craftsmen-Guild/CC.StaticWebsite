@@ -19,6 +19,8 @@ export type ButtonData = {
   variant?: ButtonVariant;
   icon?: LucideIcon;
   href?: string;
+  /** Opens this video in a popup instead of navigating. */
+  videoSrc?: string;
 };
 
 export type CraftCardData = {
@@ -66,6 +68,7 @@ export const heroContent = {
     label: "Watch video",
     color: "neutral",
     icon: Video,
+    videoSrc: "/imagery/ccg-hero_video.webm",
   } satisfies ButtonData],
   bgVideo: "/imagery/ccg-hero_video.webm",
 };

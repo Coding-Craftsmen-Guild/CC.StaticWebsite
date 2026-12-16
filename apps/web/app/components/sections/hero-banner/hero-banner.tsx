@@ -1,6 +1,7 @@
 import NextLink from "next/link";
 import { Button, ButtonsContainer, GridColumnContainer, Section, Tag } from "@repo/ui";
 import type { ButtonData } from "../../../data/page-content";
+import VideoPopup from "../../video-popup";
 import type { LucideIcon } from "lucide-react";
 import React from "react";
 
@@ -41,6 +42,19 @@ const HeroBannerSection: React.FC<HeroBannerProps> = ({
                 {button.label}
               </>
             );
+            if (button.videoSrc) {
+              return (
+                <VideoPopup
+                  key={index}
+                  src={button.videoSrc}
+                  label={button.label}
+                  color={button.color}
+                  variant={button.variant}
+                >
+                  {content}
+                </VideoPopup>
+              );
+            }
             return button.href ? (
               <Button key={index} asChild color={button.color} variant={button.variant}>
                 <NextLink href={button.href}>{content}</NextLink>

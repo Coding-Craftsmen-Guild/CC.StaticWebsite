@@ -92,7 +92,7 @@ Use as `bg-*`, `text-*`, `border-*`, with optional opacity `/NN`.
 | `disabled` | disabled fill | `#e4e1ee` | `#2a2348` |
 | `on-disabled` | disabled text | `#6f6a80` | `#8f8aad` |
 
-**Media** (not themed): `media-scrim` `rgb(0 0 0 / .6)`, `media-scrim-strong` `rgb(0 0 0 / .85)`. Used only by `.background-filter::after`.
+**Media** (not themed): `media-scrim` `rgb(0 0 0 / .6)`, `media-scrim-strong` `rgb(0 0 0 / .85)`. Used by `.background-filter::after`; `media-scrim-strong` is also the `Lightbox` scrim.
 
 The legacy `main` and `side` tokens were removed.
 
@@ -217,6 +217,7 @@ Elevation comes first from surface color (`background` → `background-elevated`
 | Token | Value |
 |---|---|
 | `max-w-container` | 1280px, page content |
+| `max-w-video-frame` | `min(1280px, (100dvh - 12rem) × 16/9)`: the widest 16:9 frame that fits the viewport height (video popup) |
 | `max-w-measure` | 60ch, long-form paragraphs (~75–80 characters of Inter) |
 | `min-w-menu` | 180px, nav dropdown |
 | `h-header` | 64px |
@@ -260,12 +261,13 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 | `Avatar` | `avatar/` | none | `src?`, `alt?`, `name?` | `<span role="img" aria-label={name}>`, circle, `border-hairline bg-background`, initials fallback in `font-medium text-foreground`. Consumer sets size and initials size (`size-14 text-lg`, `size-20 text-xl`) |
 | `ProfileCard` | `profile-card/` | none | `name`, `role`, `bio?`, `as?` (default h3) | Card horizontal + Avatar `size-14` + `text-lg` heading + role `p` + truncated bio |
 | `Reveal` | `reveal/` | none | `as?`: div · li · h2 (default div); `step?`: 0–5; `className?`, `children` | Client. `motion.div` (Motion library) that fades up once when scrolled into view; `step` × 100ms delay. Sets `data-reveal` for the no-script fallback. See §2.8 |
+| `Lightbox` | `lightbox/` | none | `open`, `onClose`, `label`, `closeLabel?` ("Close"), `className?` (panel, e.g. a max width), `children` | Client. Modal popup for media: a native `<dialog>` opened with `showModal()` (page inert, focus kept inside and returned to the trigger). Always the dark palette (`data-has-background`). Scrim `bg-media-scrim-strong backdrop-blur-sm`; panel = ghost close button above a frame with `edge-foil rounded-sm bg-background shadow-overlay`. Closes by the button, a scrim click or Escape. Motion animates it in and out (scrim fade; panel fade, scale 0.97 → 1, y 12 → 0). Children are mounted only while open. Page scroll is locked by `:root:has(dialog[open])` in `theme.css` |
 | `Breadcrumbs` | `breadcrumbs/` | none | `items: {label, href?}[]`, `linkComponent?` | `<nav aria-label="Breadcrumb"><ol>`; `/` separators `text-muted`, `aria-hidden`; last item `aria-current="page"` |
 | `GridRowContainer` | `container/` | `bgColor`: none · background · background-elevated (default none); `border`: none · top · bottom (default none) | `media?: MediaProp`, `children` | Full-width row. Inner div: `max-w-container mx-auto px-sm md:px-md grid grid-cols-12` (`className` goes to the inner div). `border` draws a 1px foil rule (`rule-foil`). `media` adds `overflow-clip` and `data-has-background` → forced dark palette |
 | `GridColumnContainer` | `container/` | none | `colSpan?: ResponsiveColSpan` (default 12) | `min-w-0`. A number N < 12 → `col-span-12 md:col-span-N`. An object `{base?, sm?, md?, lg?}` sets each breakpoint (base defaults to 12). Exports `ColSpan`, `ResponsiveColSpan` |
 | `Section` | `section/` | `py`: none · xs · sm · md · lg · xl · 2xl · 3xl (default none) | `children` | `<section class="grid grid-cols-12 relative z-20">`. No max-width or horizontal padding of its own |
 | `Background` | `background/` | none | `media: MediaProp` | `absolute inset-0 z-10 background-filter`. `MediaProp = {kind:"video", src, thumbnail?} \| {kind:"image", component}`. Video goes through `BackgroundVideo` (reduced-motion aware) |
-| `Video` | `video/` | none | `src`, `thumbnail?`, `autoPlay?`, `muted?`, `loop?`, `playsInline?` | Bare `<video>` |
+| `Video` | `video/` | none | `src`, `thumbnail?`, `autoPlay?`, `muted?`, `loop?`, `playsInline?`, `controls?` | Bare `<video>` |
 | `Carousel3D` | `carousel/` | none | `children[]`, `autoplay?` (false), `autoplaySpeed?` (3000), `slidesPerView?` (3), `label?` ("Carousel") | Client. Swiper coverflow + A11y, `spaceBetween` 24. 1 slide below `md`, ≤ 2 at `md`, `slidesPerView` from `lg`. `<section aria-roledescription="carousel" aria-label>`; pause button when autoplay runs (§2.8). The `Carousel` alias was removed |
 | `Code` | `code/` | none | `children` | Bare `<code>` |
 | `Input` | `form/` | `size`: sm · md · lg (default md) | input attrs (`size` omitted); `forwardRef` | Client. Field base: `bg-field border-border rounded-sm`, hover/focus `border-border-strong`, `aria-invalid:border-error`, disabled tokens. `h-control-*`; `placeholder:text-muted` |
@@ -302,7 +304,7 @@ App-specific compositions of library components. Default export each.
 
 | Section | Props | Structure |
 |---|---|---|
-| `HeroBannerSection` | `tag`, `heading` (`\n` → `<br>`), `paragraph`, `buttons[]` | `Section py="3xl" min-h-screen text-center`; Tag → h1 → p (`max-w-measure`) → `Button asChild` links, `gap-md`; decorative scroll cue (`aria-hidden`) at `bottom-lg` |
+| `HeroBannerSection` | `tag`, `heading` (`\n` → `<br>`), `paragraph`, `buttons[]` | `Section py="3xl" min-h-screen text-center`; Tag → h1 → p (`max-w-measure`) → `Button asChild` links; a button with `videoSrc` renders `VideoPopup` (`apps/web/app/components/video-popup/`, client): a `Button` that opens the video in a `Lightbox` with player controls, autoplay off under reduced motion, `gap-md`; decorative scroll cue (`aria-hidden`) at `bottom-lg` |
 | `StandardBannerSection` | `breadcrumbs`, `tag`, `title`, `subtitle?`, `buttons?`, `bgImage` | Own `GridRowContainer` (background, media, no border, `pt-header`) → `Section py="xl"` → column `{base:12, lg:8}`: Breadcrumbs → Tag → h1 → p (`max-w-measure`) → buttons, `gap-md` |
 | `TextSection` | `tag`, `heading`, `paragraph` (`\n\n` splits `<p>`), `button?`, `py?` (default `2xl`), `textAlign?` left · center | `Section`; Tag → h2 → paragraphs (`gap-sm`, `max-w-measure`) → `Button asChild` link; `gap-md` |
 | `TextImageSection` | TextSection props + `imageSrc`, `imagePosition?` right · left, `bgColor?` (default elevated), `border?` (default none) | Own `GridRowContainer md:gap-x-xl`; 12 → 6 / 6 at `md`; image `w-full rounded-sm`, below the text on mobile (`pb-2xl`), side order set with `md:order-*` |

@@ -114,6 +114,8 @@
 
   /* ===== LAYOUT ===== */
   --max-width-container: 1280px;
+  /* Widest 16:9 frame that still fits the viewport height (video popup). */
+  --max-width-video-frame: min(1280px, calc((100dvh - 12rem) * 16 / 9));
   --max-width-measure: 60ch; /* ~75-80 characters of Inter: ch is the width of "0", wider than the average glyph */
   --min-width-menu: 180px;
   --spacing-header: 64px;
@@ -234,6 +236,16 @@
 
 :root {
   color-scheme: light;
+  /* Keep the scrollbar's space when a modal locks scrolling, so the page does not shift. */
+  scrollbar-gutter: stable;
+}
+
+/* A modal <dialog> (Lightbox) locks page scrolling while it is open. The
+   reserved scrollbar strip lies outside the dialog, so it is painted black to
+   continue the Lightbox scrim instead of showing the page color. */
+:root:has(dialog[open]) {
+  overflow: hidden;
+  background-color: black;
 }
 
 /* ===== FOCUS ===== */

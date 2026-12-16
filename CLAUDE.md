@@ -96,7 +96,7 @@ Per-theme values for every token: `DESIGN.md` §1–2.
 - `field` — form control fill
 - `error` / `success` — validation and status
 - `disabled` / `on-disabled` — disabled fill and text
-- `media-scrim` / `media-scrim-strong` — not themed; only for the `.background-filter` overlay
+- `media-scrim` / `media-scrim-strong` — not themed; for the `.background-filter` overlay and the `Lightbox` scrim
 
 **Accent budget:** the accent is rare. Foil is only for the emblem, the Tag rule, the main-action button (foil outline and foil label, one per screen) and the line between page rows (`GridRowContainer border`). Accent text (`text-brand-primary`) is for Tag labels, outlined buttons and small icons. Cards have a thin accent edge (`border-brand-primary/30`); avatar rings and dividers inside cards use `border-hairline`; roles and meta use `text-muted`; card links are `text-foreground-light` and turn accent on hover. No tinted accent fills behind content.
 
@@ -121,13 +121,14 @@ Opacity variants are supported: `brand-primary/30`, `surface-raised/80`, etc. Ne
 
 **Shadows** — `shadow-overlay` (dropdowns, mobile nav panel, skip link) and `shadow-raised` (not used at the moment); each has a dark value. Do not use Tailwind's default `shadow-*` scale. Elevation comes first from surface color (`background` → `background-elevated` → `surface-raised`).
 
-**Glass** — a translucent fill plus `backdrop-blur-sm`: the sticky header (`bg-background-elevated/80`), every `Card` (`bg-background/80`) and the main-action button (`bg-background/60`). Menus, tags and form controls are solid.
+**Glass** — a translucent fill plus `backdrop-blur-sm`: the sticky header (`bg-background-elevated/80`), every `Card` (`bg-background/80`) and the main-action button (`bg-background/60`). The `Lightbox` scrim is blurred too (`bg-media-scrim-strong`). Menus, tags and form controls are solid.
 
 **Border radius** — one corner for every box: `rounded-sm` (2px). `rounded-full` is for circles only (avatars); `rounded-none` is 0. Tailwind's own scale is cleared, so `rounded-md` / `rounded-lg` do not exist.
 
 **Layout** — special utility classes:
 - `max-w-container` → `1280px` — the standard max-width constraint for all page content. Never use `max-w-[1280px]` or any other arbitrary max-width. New design tokens go in `@theme {}` in `apps/web/styles/theme.css`.
 - `max-w-measure` → `60ch` — line length for long-form paragraphs.
+- `max-w-video-frame` → the widest 16:9 frame that fits the viewport height (video popup).
 - `min-w-menu` → `180px` — nav dropdown width.
 
 **Focus** — `theme.css` sets a global `:focus-visible` outline (`2px solid var(--color-focus)`, offset 2px). Never add `outline-none` or a `focus:ring-*` replacement in components.
@@ -367,7 +368,7 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | Breadcrumbs | `breadcrumbs/` | `items: {label, href?}[]`, `linkComponent?`; `<ol>`, last item `aria-current="page"` |
 | Carousel3D | `carousel/` | Swiper 3D coverflow + A11y; `autoplay` default false, pause button and reduced-motion handling when on; `label` |
 | Code | `code/` | Minimal `<code>` wrapper |
-| Video | `video/` | HTML5 video wrapper |
+| Video | `video/` | HTML5 video wrapper; `controls` shows the player controls |
 | Background | `background/` | Absolute media overlay with `.background-filter`. `media: MediaProp`: video renders inline, image renders `media.component` with className injected |
 | GridRowContainer | `container/` | Full-width row: `bgColor`, `border` (a foil rule), `media`; inner `max-w-container` 12-col grid |
 | GridColumnContainer | `container/` | `colSpan` 1–12 or responsive object |
@@ -384,6 +385,7 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | Footer, FooterColumn, FooterLogo, FooterLinks, FooterText, FooterCopyright | `footer/` | Footer in a `GridRowContainer bgColor="background" border="top"`; FooterColumn takes a responsive `colSpan`; FooterLinks `as` heading (default h3) |
 | useZodForm | `lib/use-zod-form.ts` | `useForm` + zod resolver; validate on submit, re-validate on change, focus first error |
 | validation rules | `lib/validation.ts` | `requiredText`, `optionalText`, `emailAddress`, `requiredChoice`, `requiredCheckbox` |
+| Lightbox | `lightbox/` | Modal media popup on a native `<dialog>`: `open`, `onClose`, `label`; dark scrim, foil-edged frame, close button, Escape and scrim click close it; Motion animates it; children mounted only while open; client component |
 | Reveal | `reveal/` | `motion.div` (Motion library) that fades up once when scrolled into view; `step` 0–5 staggers, `as` div/li/h2; client component |
 | DefaultLink | `lib/link.tsx` | Plain `<a>` fallback for every `linkComponent` prop; exports `LinkComponent`, `LinkComponentProps` |
 

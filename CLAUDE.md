@@ -418,7 +418,7 @@ Inside `packages/ui`, form components read form state with `useFormState({ contr
 Two scroll effects, both off or reduced under `prefers-reduced-motion`:
 
 - **Background drift** — automatic for every media row: the image or video moves against the scroll. CSS only (`animation-timeline: view()` in `apps/web/styles/theme.css`). Nothing to add in components.
-- **Scroll-in reveal** — `Reveal` from `@repo/ui`, a `motion.div` from the Motion library (`motion`, imported as `motion/react`) that fades up once when scrolled into view. `step` (0–5) staggers siblings in 100ms steps; `as` renders `li` or `h2`.
+- **Scroll-in reveal** — `Reveal` from `@repo/ui`, a `motion.div` from the Motion library (`motion`, imported as `motion/react`) that fades up once when scrolled into view. `step` (0–5) staggers siblings in 150ms steps; `as` renders `li` or `h2`.
 
 ```tsx
 <Reveal><Tag label={tag} /></Reveal>

@@ -7,13 +7,13 @@ type RevealElement = "div" | "li" | "h2";
 interface RevealProps {
   /** Element to render. Default `div`. */
   as?: RevealElement;
-  /** Delay in steps of 100ms, to stagger siblings (tag, heading, text; cards in a row). */
+  /** Delay in steps of 150ms, to stagger siblings (tag, heading, text; cards in a row). */
   step?: 0 | 1 | 2 | 3 | 4 | 5;
   className?: string;
   children?: React.ReactNode;
 }
 
-const STEP_SECONDS = 0.1;
+const STEP_SECONDS = 0.15;
 
 // The distance is the `md` spacing step (24px). Motion animates numbers, not tokens.
 const variants = {
@@ -40,7 +40,7 @@ const Reveal: React.FC<RevealProps> = ({ as = "div", step = 0, className, childr
         whileInView="shown"
         // Once, a little after the top edge clears the bottom of the viewport.
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: step * STEP_SECONDS }}
+        transition={{ duration: 1.2, ease: [0.25, 1, 0.5, 1], delay: step * STEP_SECONDS }}
       >
         {children}
       </Component>

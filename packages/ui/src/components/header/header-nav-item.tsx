@@ -20,31 +20,49 @@ const headerNavMenuVariants = cva("z-50 md:absolute md:top-full md:left-0 md:pt-
 });
 
 // The link of the section the visitor is in reads as selected (aria-current="page" on the exact page).
-const headerNavLinkVariants = cva(
-  "flex items-center px-sm py-xs text-sm transition-colors rounded-sm hover:bg-foreground/10 hover:text-foreground",
-  {
-    variants: {
-      current: {
-        true: "text-foreground",
-        false: "text-foreground-light",
-      },
-      hasMenu: {
-        true: "pr-2xs",
-        false: "",
-      },
+// With a menu, the link and its chevron button are one control to the eye: the highlight
+// is on the wrapper around both (headerNavControlVariants), not on the link.
+const headerNavLinkVariants = cva("flex items-center py-xs text-sm transition-colors rounded-sm", {
+  variants: {
+    current: {
+      true: "text-foreground",
+      false: "text-foreground-light",
     },
-    defaultVariants: {
-      current: false,
-      hasMenu: false,
+    hasMenu: {
+      true: "pl-sm pr-2xs group-hover:text-foreground",
+      false: "px-sm hover:bg-foreground/10 hover:text-foreground",
     },
-  }
-);
+  },
+  defaultVariants: {
+    current: false,
+    hasMenu: false,
+  },
+});
+
+const headerNavControlVariants = cva("flex items-center rounded-sm transition-colors", {
+  variants: {
+    hasMenu: {
+      // Highlighted while the pointer is anywhere on the item, its menu included.
+      true: "group-hover:bg-foreground/10",
+      false: "",
+    },
+    open: {
+      true: "bg-foreground/10",
+      false: "",
+    },
+  },
+  defaultVariants: {
+    hasMenu: false,
+    open: false,
+  },
+});
 
 const headerNavChevronVariants = cva("transition-transform duration-200", {
   variants: {
+    // Points up while the menu shows: opened by the button, or by pointer hover from md up.
     open: {
       true: "rotate-180",
-      false: "",
+      false: "md:group-hover:rotate-180",
     },
   },
   defaultVariants: {
@@ -106,7 +124,7 @@ const HeaderNavItem: React.FC<HeaderNavItemProps> = ({
 
   return (
     <li ref={itemRef} className={cn("relative group", className)}>
-      <div className="flex items-center">
+      <div className={headerNavControlVariants({ hasMenu, open })}>
         <Link
           href={href}
           aria-current={current === "page" ? "page" : undefined}
@@ -122,7 +140,7 @@ const HeaderNavItem: React.FC<HeaderNavItemProps> = ({
             aria-controls={menuId}
             aria-label={`${label} menu`}
             onClick={() => setOpen((value) => !value)}
-            className="flex items-center justify-center p-2xs rounded-sm cursor-pointer text-foreground-light hover:text-foreground hover:bg-foreground/10 transition-colors"
+            className="flex items-center justify-center self-stretch pl-2xs pr-xs rounded-sm cursor-pointer text-foreground-light group-hover:text-foreground transition-colors"
           >
             <ChevronDown size={14} aria-hidden="true" className={headerNavChevronVariants({ open })} />
           </button>

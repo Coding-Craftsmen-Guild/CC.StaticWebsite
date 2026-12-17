@@ -26,6 +26,7 @@
 
   /* Decorative edge: card outlines, row dividers, avatar rings. Not for controls. */
   --color-hairline: #dcd7ec;
+  --surface-lines-veil: rgb(255 255 255 / 0.8);
 
   /* Focus outline: >= 3:1 on every surface */
   --color-focus: #4A2D9C;
@@ -250,6 +251,19 @@
   mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
 }
 
+/* Plain page rows (GridRowContainer without media) carry a faint drawing of
+   flowing lines over their surface colour. The image holds only the lines, in
+   black on transparent, so the colour stays the row's token. The veil is a wash
+   of the surface colour over the lines: none in dark, most of it in light,
+   where black lines would otherwise be too strong. */
+@utility surface-lines {
+  background-image:
+    linear-gradient(var(--surface-lines-veil), var(--surface-lines-veil)),
+    url("/imagery/surface-lines.webp");
+  background-size: cover;
+  background-position: center;
+}
+
 @layer utilities {
     .background-filter {
       filter: brightness(0.7);
@@ -368,6 +382,7 @@
   --color-border: #7a6eb0;
   --color-border-strong: #D8B564;
   --color-hairline: rgb(255 255 255 / 0.09);
+  --surface-lines-veil: transparent;
   --color-focus: #D8B564;
   --color-field: #2E2652;
 

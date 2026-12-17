@@ -42,7 +42,12 @@ const GridRowContainer: React.FC<GridRowContainerProps> = ({
     <div
       // clip, not hidden: `overflow: hidden` would make the row a scroll container,
       // and the media's scroll-driven drift (theme.css) must follow the page scroll.
-      className={cn(gridRowContainerVariants({ bgColor, border }), media && "overflow-clip")}
+      className={cn(
+        gridRowContainerVariants({ bgColor, border }),
+        media && "overflow-clip",
+        // A plain surface gets the line drawing (surface-lines in theme.css); media rows have their own picture.
+        !media && bgColor && bgColor !== "none" && "surface-lines",
+      )}
       {...(media ? { "data-has-background": true } : {})}
     >
       {media && <Background media={media} />}

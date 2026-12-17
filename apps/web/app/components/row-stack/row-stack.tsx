@@ -1,5 +1,5 @@
 import NextImage from "next/image";
-import { GridColumnContainer, GridRowContainer } from "@repo/ui";
+import { GridColumnContainer, GridRowContainer, StackedSection } from "@repo/ui";
 import type { MediaProp } from "@repo/ui";
 
 interface RowStackRow {
@@ -14,6 +14,8 @@ interface RowStackProps {
   images: string[];
   /** Whether the first row is plain (default) or has a background image. */
   start?: "plain" | "media";
+  /** Each row stays in place while the next slides over it (StackedSection). Needs a row after the stack. */
+  stacked?: boolean;
 }
 
 // One stable media object per image, so the Background component is not re-created on render.
@@ -34,12 +36,12 @@ const imageMedia = (src: string): MediaProp => {
  * Rows that alternate between a plain elevated surface and a background image:
  * one with imagery, one without, down the page. Media rows are dark in both themes.
  */
-const RowStack: React.FC<RowStackProps> = ({ rows, images, start = "plain" }) => {
+const RowStack: React.FC<RowStackProps> = ({ rows, images, start = "plain", stacked }) => {
   const offset = start === "media" ? 0 : 1;
   return rows.map((row, index) => {
     const isMedia = images.length > 0 && (index + offset) % 2 === 0;
     const image = images[Math.floor(index / 2) % images.length];
-    return (
+    const section = (
       <GridRowContainer
         key={row.key}
         bgColor={isMedia ? "background" : "background-elevated"}
@@ -49,6 +51,7 @@ const RowStack: React.FC<RowStackProps> = ({ rows, images, start = "plain" }) =>
         <GridColumnContainer colSpan={12}>{row.content}</GridColumnContainer>
       </GridRowContainer>
     );
+    return stacked ? <StackedSection key={row.key}>{section}</StackedSection> : section;
   });
 };
 

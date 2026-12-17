@@ -394,6 +394,7 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | validation rules | `lib/validation.ts` | `requiredText`, `optionalText`, `emailAddress`, `requiredChoice`, `requiredCheckbox` |
 | Lightbox | `lightbox/` | Modal media popup on a native `<dialog>`: `open`, `onClose`, `label`; dark scrim, foil-edged frame, close button, Escape and scrim click close it; Motion animates it; children mounted only while open; client component |
 | Reveal | `reveal/` | `motion.div` (Motion library) that fades up once when scrolled into view; `step` 0–5 staggers, `as` div/li/h2; client component |
+| StackedSection | `stacked-section/` | Wraps a full-width page section so it stays in place while the next slides up over it and darkens as it is covered; a section taller than the screen sticks by its bottom edge; from `md` up, off under reduced motion; client component |
 | Badge | `badge/` | Status line with a dot; `tone` neutral/positive/accent; distinct from Tag |
 | Chip, ChipList | `chip/` | Bordered label for skills and filters; a link with `href`, `selected` sets `aria-current` |
 | AvatarGroup | `avatar-group/` | Row of Avatars with "+N" past `max`; `size` sm/md/lg; people with `href` are links |
@@ -481,6 +482,14 @@ Two scroll effects, both off or reduced under `prefers-reduced-motion`:
 Card grids get their reveals from `CardGrid` (`<CardGrid columns={3}>{items.map(… <Card key=…>)}</CardGrid>`); do not wrap cards in `Reveal as="li"` by hand.
 
 Rules: use `Reveal` for scroll-in effects instead of writing `motion.*` props or keyframes per section, so timing stays the same everywhere. `Reveal` is a client component; the sections that use it stay server components. Do not use it on the hero, the page banner or anything else in the first screen. Other Motion animations go in a `"use client"` component.
+
+- **Stacked sections** — `StackedSection` from `@repo/ui` makes a page section stay in place while the next one slides up over it. Wrap every full-width row of the page except the last (`RowStack` takes `stacked` to wrap its rows; it then needs a row after it). The rows must have an opaque background (`bgColor` on `GridRowContainer`). Used on the home page only; do not use it on listing pages (Works, Members, Insights), where filters and tables scroll normally.
+
+```tsx
+<StackedSection>
+  <GridRowContainer bgColor="background">…</GridRowContainer>
+</StackedSection>
+```
 
 ### Site data and routes
 

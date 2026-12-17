@@ -1,4 +1,4 @@
-import { CardGrid, cn, GridColumnContainer, GridRowContainer, LogoCarousel, Reveal } from "@repo/ui";
+import { CardGrid, cn, GridColumnContainer, GridRowContainer, LogoCarousel, Reveal, StackedSection } from "@repo/ui";
 import type { MediaProp } from "@repo/ui";
 import NextImage from "next/image";
 import {
@@ -91,55 +91,67 @@ export default function Home() {
 
   return (
     <>
-      <GridRowContainer bgColor="background" media={heroMedia}>
-        <GridColumnContainer colSpan={12}>
-          <HeroBannerSection {...heroProps} />
-        </GridColumnContainer>
-      </GridRowContainer>
+      <StackedSection>
+        <GridRowContainer bgColor="background" media={heroMedia}>
+          <GridColumnContainer colSpan={12}>
+            <HeroBannerSection {...heroProps} />
+          </GridColumnContainer>
+        </GridRowContainer>
+      </StackedSection>
 
-      <GridRowContainer bgColor="background-elevated" className="md:gap-x-md">
-        <GridColumnContainer colSpan={6}>
-          <TextSection {...historyProps} />
-        </GridColumnContainer>
-        <GridColumnContainer colSpan={6} className="flex items-center pb-2xl md:pb-0">
-          <Reveal step={1} className="w-full">
-            <NextImage
-              src={historyImage}
-              alt=""
-              width={0}
-              height={0}
-              sizes="100vw"
-              className="w-full h-auto rounded-sm"
-            />
-          </Reveal>
-        </GridColumnContainer>
-      </GridRowContainer>
+      <StackedSection>
+        <GridRowContainer bgColor="background-elevated" className="md:gap-x-md">
+          <GridColumnContainer colSpan={6}>
+            <TextSection {...historyProps} />
+          </GridColumnContainer>
+          <GridColumnContainer colSpan={6} className="flex items-center pb-2xl md:pb-0">
+            <Reveal step={1} className="w-full">
+              <NextImage
+                src={historyImage}
+                alt=""
+                width={0}
+                height={0}
+                sizes="100vw"
+                className="w-full h-auto rounded-sm"
+              />
+            </Reveal>
+          </GridColumnContainer>
+        </GridRowContainer>
+      </StackedSection>
 
-      <GridRowContainer bgColor="background" media={craftsMedia} border="top">
-        <GridColumnContainer colSpan={12}>
-          <CardListingSection {...craftsProps} />
-        </GridColumnContainer>
-      </GridRowContainer>
+      <StackedSection>
+        <GridRowContainer bgColor="background" media={craftsMedia} border="top">
+          <GridColumnContainer colSpan={12}>
+            <CardListingSection {...craftsProps} />
+          </GridColumnContainer>
+        </GridRowContainer>
+      </StackedSection>
 
-      <GridRowContainer bgColor="background-elevated" border="top">
-        <GridColumnContainer colSpan={12}>
-          <ReviewsSection {...reviewsContent} />
-        </GridColumnContainer>
-      </GridRowContainer>
+      <StackedSection>
+        <GridRowContainer bgColor="background-elevated" border="top">
+          <GridColumnContainer colSpan={12}>
+            <ReviewsSection {...reviewsContent} />
+          </GridColumnContainer>
+        </GridRowContainer>
+      </StackedSection>
 
-      <GridRowContainer bgColor="background" media={networkMedia} border="top">
-        <GridColumnContainer colSpan={12}>
-          <PeopleSection {...networkProps} />
-        </GridColumnContainer>
-      </GridRowContainer>
+      <StackedSection>
+        <GridRowContainer bgColor="background" media={networkMedia} border="top">
+          <GridColumnContainer colSpan={12}>
+            <PeopleSection {...networkProps} />
+          </GridColumnContainer>
+        </GridRowContainer>
+      </StackedSection>
 
-      <GridRowContainer bgColor="background-elevated" border="top">
-        <GridColumnContainer colSpan={12}>
-          <PortfolioSection {...portfolioContent} />
-        </GridColumnContainer>
-      </GridRowContainer>
+      <StackedSection>
+        <GridRowContainer bgColor="background-elevated" border="top">
+          <GridColumnContainer colSpan={12}>
+            <PortfolioSection {...portfolioContent} />
+          </GridColumnContainer>
+        </GridRowContainer>
+      </StackedSection>
 
-      <RowStack rows={proofRows} images={["/imagery/watchmaking.webp"]} start="media" />
+      <RowStack rows={proofRows} images={["/imagery/watchmaking.webp"]} start="media" stacked />
 
       <GridRowContainer bgColor="background" border="top" media={contactMedia}>
         <GridColumnContainer colSpan={12}>

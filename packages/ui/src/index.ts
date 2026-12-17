@@ -14,6 +14,7 @@ export * from "./components/buttons-container";
 export * from "./components/form";
 export * from "./components/profile-card";
 export * from "./components/reveal";
+export * from "./components/stacked-section";
 export * from "./components/lightbox";
 export * from "./components/badge";
 export * from "./components/chip";

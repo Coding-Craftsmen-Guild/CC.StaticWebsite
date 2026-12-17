@@ -33,7 +33,7 @@ const ReviewsSection: React.FC<ReviewsSectionProps> = ({
       </GridColumnContainer>
       <GridColumnContainer colSpan={12}>
         <Reveal step={3}>
-          <Carousel3D autoplay slidesPerView={2} autoplaySpeed={5000} label="Client reviews">
+          <Carousel3D autoplay continuous slidesPerView={2} autoplaySpeed={12000} label="Client reviews">
             {reviews.map((review) => (
               <Card key={review.reviewerName}>
                 <div className="flex-1 flex flex-col justify-center items-center gap-md">

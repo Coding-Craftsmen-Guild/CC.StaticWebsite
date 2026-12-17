@@ -146,9 +146,14 @@ const pageSections = {
       text: "Published case studies only. Many engagements stay confidential, so the real numbers are higher.",
     },
     clients: {
-      tag: "Clients and industries",
+      tag: "Clients",
       heading: "Who we have built for",
-      text: "From fintech start-ups to national rail operators, the clients behind the case studies above and the industries they work in.",
+      text: "From fintech start-ups to national rail operators, the organisations behind the case studies below.",
+    },
+    industries: {
+      tag: "Industries",
+      heading: "The industries we know",
+      text: "Every sector a published case study comes from, sized by how many works it holds. Pick one to see its projects.",
     },
     testimonials: {
       tag: "Client testimonials",

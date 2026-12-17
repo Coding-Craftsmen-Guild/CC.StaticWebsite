@@ -19,9 +19,12 @@ const toPerson = (member: Member): PersonData => ({
   href: `/members/${member.slug}`,
 });
 
-/** The 3D carousel of craftsman cards, as on the homepage. Wrap it in a Reveal when it is below the first screen. */
+/**
+ * The 3D carousel of craftsman cards, as on the homepage: a slow continuous glide like the logo
+ * carousels; hovering it pauses. Wrap it in a Reveal when it is below the first screen.
+ */
 const PeopleCarousel: React.FC<PeopleCarouselProps> = ({ people, label = "Guild craftsmen", slidesPerView }) => (
-  <Carousel3D autoplay label={label} slidesPerView={slidesPerView}>
+  <Carousel3D autoplay continuous autoplaySpeed={10000} label={label} slidesPerView={slidesPerView}>
     {people.map((person) => (
       <Card key={person.name} interactive={Boolean(person.href)}>
         <div className="flex flex-row gap-md items-center">

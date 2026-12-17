@@ -13,7 +13,7 @@ interface TestimonialCarouselProps {
  * quote speaks for, as links to their pages. Wrap it in a Reveal below the first screen.
  */
 const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({ testimonials, label = "Client testimonials" }) => (
-  <Carousel3D autoplay slidesPerView={2} autoplaySpeed={5000} label={label}>
+  <Carousel3D autoplay continuous slidesPerView={2} autoplaySpeed={12000} label={label}>
     {testimonials.map((testimonial) => (
       <Card key={testimonial.text}>
         <blockquote className="flex-1 flex flex-col justify-center">

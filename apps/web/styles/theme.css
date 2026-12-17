@@ -118,7 +118,11 @@
   --max-width-video-frame: min(1280px, calc((100dvh - 12rem) * 16 / 9));
   --max-width-measure: 60ch; /* ~75-80 characters of Inter: ch is the width of "0", wider than the average glyph */
   --min-width-menu: 180px;
+  /* Tallest option list in a MultiSelect panel before it scrolls (max-h-listbox). */
+  --spacing-listbox: 320px;
   --spacing-header: 64px;
+  /* Open height of the PreviewDock panel at the bottom of the viewport (h-dock). */
+  --spacing-dock: min(480px, 50dvh);
 
   /* ===== BORDER RADIUS ===== */
   /* One corner for every box (cards, buttons, fields, images, menus): rounded-sm.

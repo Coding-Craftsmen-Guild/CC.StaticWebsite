@@ -20,7 +20,7 @@ import {
 } from "../data/queries";
 import content from "./content.json";
 import NextLink from "next/link";
-import { linkIndustries } from "../data/filters";
+import { linkIndustries, linkTechnologies } from "../data/filters";
 import { certificationLogos, clientLogos } from "../data/logos";
 
 export const metadata: Metadata = {
@@ -60,7 +60,8 @@ export default function CraftsPage() {
                 title: "Core technologies",
                 content: (
                   <TechCloud
-                    items={getGuildTechnologies()}
+                    items={linkTechnologies(getGuildTechnologies())}
+                    linkComponent={NextLink}
                     label="Core technologies used across the guild"
                     className="flex-1 content-center"
                   />

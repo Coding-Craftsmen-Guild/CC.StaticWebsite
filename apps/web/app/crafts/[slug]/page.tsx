@@ -37,7 +37,7 @@ import {
 import { rowImages } from "../../data/imagery";
 import { industryWeightLabels } from "../../data/page-sections";
 import type { Craft } from "../../data/types";
-import { linkIndustries } from "../../data/filters";
+import { linkIndustries, linkTechnologies } from "../../data/filters";
 import { certificationLogos, clientLogos } from "../../data/logos";
 
 interface CraftPageProps {
@@ -127,6 +127,20 @@ export default async function CraftPage({ params }: CraftPageProps) {
 
   // Plain and image rows alternate down the page; rows with nothing to show are left out.
   const candidateRows: Array<RowStackRow | false> = [
+    clients.length > 0 && {
+      key: "clients",
+      content: (
+        <ListingSection tag="Clients" heading={`Trusted with ${craft.name}`}>
+          <Reveal step={3}>
+            <LogoCarousel
+              bleed
+              label={`${craft.name} clients`}
+              items={clientLogos(clients.map((w) => ({ name: w.client, detail: w.industry })))}
+            />
+          </Reveal>
+        </ListingSection>
+      ),
+    },
     {
       key: "covers",
       content: <CraftCoversSection craft={craft} />,
@@ -150,6 +164,20 @@ export default async function CraftPage({ params }: CraftPageProps) {
       ),
     },
     {
+      key: "credentials",
+      content: (
+        <ListingSection tag="Credentials" heading="Certified and partnered" text={copy.credentials}>
+          <Reveal step={3}>
+            <LogoCarousel
+              bleed
+              label={`${craft.name} certifications and partnerships`}
+              items={certificationLogos(craft.certifications)}
+            />
+          </Reveal>
+        </ListingSection>
+      ),
+    },
+    {
       key: "toolbox",
       content: (
         <ListingSection tag="Technologies and industries" heading={`The ${craft.name} toolbox`} text={copy.toolbox}>
@@ -158,7 +186,8 @@ export default async function CraftPage({ params }: CraftPageProps) {
               <Card className="w-full gap-lg">
                 <h3 className="text-xl">Technologies</h3>
                 <TechCloud
-                  items={craft.technologies}
+                  items={linkTechnologies(craft.technologies, craft.slug)}
+                  linkComponent={NextLink}
                   label={`Technologies used in ${craft.name}`}
                   className="flex-1 content-center"
                 />
@@ -197,38 +226,6 @@ export default async function CraftPage({ params }: CraftPageProps) {
                 <Button asChild className="shrink-0">
                   <NextLink href={craft.method.cta.href}>{craft.method.cta.label}</NextLink>
                 </Button>
-              </Reveal>
-            )}
-          </div>
-        </ListingSection>
-      ),
-    },
-    {
-      key: "credentials",
-      content: (
-        <ListingSection tag="Credentials" heading="Certified, partnered and trusted" text={copy.credentials}>
-          <div className="flex flex-col gap-xl">
-            <Reveal step={3} className="flex flex-col gap-md">
-              <h3 className="text-xl">Certifications and partners</h3>
-              <LogoCarousel
-                bleed
-                label={`${craft.name} certifications and partnerships`}
-                items={certificationLogos(craft.certifications)}
-              />
-            </Reveal>
-            {clients.length > 0 && (
-              <Reveal step={4} className="flex flex-col gap-md">
-                <h3 className="text-xl">Clients</h3>
-                <LogoCarousel
-                  bleed
-                  label={`${craft.name} clients`}
-                  items={clientLogos(
-                    clients.map((w) => ({
-                      name: w.client,
-                      detail: w.industry,
-                    })),
-                  )}
-                />
               </Reveal>
             )}
           </div>

@@ -10,18 +10,44 @@ import { TechCloudFloat } from "./tech-cloud-float";
 const techCloudTermVariants = cva("font-light leading-tight transition-colors duration-300", {
   variants: {
     weight: {
-      1: "text-lg text-muted",
-      2: "text-xl text-foreground-light",
-      3: "text-2xl text-foreground",
+      1: "text-muted",
+      2: "text-foreground-light",
+      3: "text-foreground",
+    },
+    size: {
+      md: "",
+      lg: "",
     },
     interactive: {
       true: "group-hover:text-brand-primary group-focus-within:text-brand-primary",
       false: "",
     },
   },
+  compoundVariants: [
+    { size: "md", weight: 1, className: "text-lg" },
+    { size: "md", weight: 2, className: "text-xl" },
+    { size: "md", weight: 3, className: "text-2xl" },
+    { size: "lg", weight: 1, className: "text-xl md:text-2xl" },
+    { size: "lg", weight: 2, className: "text-2xl md:text-4xl" },
+    { size: "lg", weight: 3, className: "text-3xl md:text-6xl" },
+  ],
   defaultVariants: {
     weight: 1,
+    size: "md",
     interactive: false,
+  },
+});
+
+// The list: `lg` spreads a bigger cloud across a whole row.
+const techCloudVariants = cva("flex flex-wrap items-center justify-center list-none", {
+  variants: {
+    size: {
+      md: "gap-x-md gap-y-sm",
+      lg: "gap-x-lg gap-y-md md:gap-x-xl md:gap-y-lg py-md",
+    },
+  },
+  defaultVariants: {
+    size: "md",
   },
 });
 
@@ -44,6 +70,8 @@ interface TechCloudProps {
   label: string;
   /** Read after each name by screen readers, per weight. */
   weightLabels?: Record<TechCloudWeight, string>;
+  /** `md` sits inside a card; `lg` fills a whole row on its own. */
+  size?: "md" | "lg";
   linkComponent?: LinkComponent;
   className?: string;
 }
@@ -69,13 +97,14 @@ const TechCloud: React.FC<TechCloudProps> = ({
   items,
   label,
   weightLabels = DEFAULT_WEIGHT_LABELS,
+  size = "md",
   linkComponent: Link = DefaultLink,
   className,
 }) => {
   return (
     <ul
       aria-label={label}
-      className={cn("flex flex-wrap items-center justify-center gap-x-md gap-y-sm list-none", className)}
+      className={cn(techCloudVariants({ size }), className)}
     >
       {items.map((item, index) => {
         const tooltip = (item.detail || item.href) && (
@@ -91,7 +120,7 @@ const TechCloud: React.FC<TechCloudProps> = ({
         );
         const term = (
           <>
-            <span className={techCloudTermVariants({ weight: item.weight, interactive: Boolean(item.href) })}>
+            <span className={techCloudTermVariants({ weight: item.weight, size, interactive: Boolean(item.href) })}>
               {item.name}
             </span>
             <span className="sr-only">, {weightLabels[item.weight]}</span>
@@ -115,5 +144,5 @@ const TechCloud: React.FC<TechCloudProps> = ({
   );
 };
 
-export { TechCloud, techCloudTermVariants };
+export { TechCloud, techCloudTermVariants, techCloudVariants };
 export type { TechCloudProps, TechCloudItem, TechCloudWeight };

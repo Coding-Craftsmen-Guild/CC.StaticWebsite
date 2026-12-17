@@ -1,41 +1,74 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { LayoutGrid, List } from "lucide-react";
-import { Button, EmptyState, LogoCarousel, MeterList, Reveal, ViewToggle } from "@repo/ui";
-import CardGrid from "../components/card-grid";
-import MemberCard from "../components/cards/member-card";
+import { Button, EmptyState, LogoCarousel, MeterList, Reveal } from "@repo/ui";
+import { availabilityTone } from "../components/cards/member-card";
 import CardPair from "../components/card-pair";
-import FilterBar from "../components/filter-bar";
+import ListingFilters, { type ListingFacet } from "../components/listing-filters";
+import MembersDirectory, { type MemberRow } from "../components/members-directory";
 import RowStack, { statsRow, stepsRow, testimonialsRow, type RowStackRow } from "../components/row-stack";
 import CraftsmanContactSection from "../components/sections/craftsman-contact-section";
 import ListingSection from "../components/sections/listing-section";
 import StandardBannerSection from "../components/sections/standard-banner";
-import { craftFilterOptions, craftParam, param, withQuery } from "../data/filters";
+import {
+  availabilitiesParam,
+  countriesParam,
+  craftsParam,
+  hasAnySkill,
+  industrySlug,
+  param,
+  skillsParam,
+} from "../data/filters";
 import type { SearchParams } from "../data/filters";
 import { rowImages } from "../data/imagery";
+import { certificationLogos } from "../data/logos";
 import { pageSections } from "../data/page-sections";
 import {
+  availabilityLabel,
   crafts,
   getAllTestimonials,
+  getCraft,
   getGuildCertifications,
-  getGuildFigures,
+  getInsightsByAuthor,
+  getMemberFigures,
   getMembersByCraft,
   getTenure,
+  getWorksByMember,
+  memberCountry,
   members,
+  yearsInPractice,
 } from "../data/queries";
+import { searchMembers } from "../data/search";
+import type { Member } from "../data/types";
 import content from "./content.json";
-import { certificationLogos } from "../data/logos";
 
 export const metadata: Metadata = {
   title: "Members",
   description: content.banner.subtitle,
 };
 
-type View = "grid" | "list";
+/** Options of one facet, with how many members each has, most common first. */
+const facetOptions = (values: Array<{ value: string; label: string }>): ListingFacet["options"] => {
+  const counts = new Map<string, { value: string; label: string; count: number }>();
+  for (const { value, label } of values)
+    counts.set(value, { value, label, count: (counts.get(value)?.count ?? 0) + 1 });
+  return [...counts.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+};
 
-const gridColumns: Record<View, 1 | 3> = { grid: 3, list: 1 };
+/** One table row per member: plain data, so it can cross to the client directory. */
+const memberRow = (member: Member): MemberRow => ({
+  slug: member.slug,
+  name: member.name,
+  role: member.role,
+  craft: getCraft(member.craft)?.name ?? member.craft,
+  location: member.location,
+  availability: availabilityLabel[member.availability],
+  tone: availabilityTone[member.availability],
+  years: yearsInPractice(member),
+  skills: member.skills.slice(0, 3),
+  works: getWorksByMember(member.slug).length,
+  insights: getInsightsByAuthor(member.slug).length,
+});
 
-/** Headcount per craft, as bars against the largest craft. */
 /** Combined years of practice per craft, so the depth behind each discipline shows. */
 const craftMeters = () => {
   const totals = crafts.map((craft) => {
@@ -72,54 +105,90 @@ interface MembersPageProps {
 }
 
 export default async function MembersPage({ searchParams }: MembersPageProps) {
-  const params = await searchParams;
-  const craft = craftParam(params);
-  const view: View = param(params, "view") === "list" ? "list" : "grid";
-  const shown = craft ? getMembersByCraft(craft) : members;
-  const keepView = { view: view === "list" ? "list" : undefined };
-  const options = craftFilterOptions("/members", craft, [...new Set(members.map((member) => member.craft))], keepView);
-
-  const viewToggle = (
-    <ViewToggle
-      label="Layout"
-      linkComponent={NextLink}
-      options={[
-        {
-          label: "Grid",
-          href: withQuery("/members", { craft }),
-          icon: <LayoutGrid size={16} aria-hidden="true" />,
-          current: view === "grid",
-        },
-        {
-          label: "List",
-          href: withQuery("/members", { craft, view: "list" }),
-          icon: <List size={16} aria-hidden="true" />,
-          current: view === "list",
-        },
-      ]}
-    />
+  const search = await searchParams;
+  const craftsWanted = craftsParam(search);
+  const skills = skillsParam(search);
+  const countries = countriesParam(search);
+  const availabilities = availabilitiesParam(search);
+  const query = param(search, "q")?.trim() ?? "";
+  const shown = searchMembers(
+    members.filter(
+      (member) =>
+        (craftsWanted.length === 0 || craftsWanted.includes(member.craft)) &&
+        (skills.length === 0 || hasAnySkill(member, skills)) &&
+        (countries.length === 0 || countries.includes(memberCountry(member))) &&
+        (availabilities.length === 0 || availabilities.includes(member.availability)),
+    ),
+    query,
   );
+  const filtered = shown.length !== members.length || Boolean(query);
+  const count = `${shown.length}${filtered ? ` of ${members.length}` : ""}`;
+  const craftsmen = `${count} ${shown.length === 1 && !filtered ? "craftsman" : "craftsmen"}`;
+  const facets: ListingFacet[] = [
+    {
+      key: "craft",
+      label: "Craft",
+      options: facetOptions(
+        members.flatMap((member) => {
+          const craft = getCraft(member.craft);
+          return craft ? [{ value: craft.slug, label: craft.name }] : [];
+        }),
+      ),
+      selected: craftsWanted,
+    },
+    {
+      key: "skill",
+      label: "Technology",
+      options: facetOptions(
+        members.flatMap((member) => member.skills.map((skill) => ({ value: industrySlug(skill), label: skill }))),
+      ),
+      selected: skills.map(industrySlug),
+    },
+    {
+      key: "country",
+      label: "Country",
+      options: facetOptions(
+        members.map((member) => ({ value: industrySlug(memberCountry(member)), label: memberCountry(member) })),
+      ),
+      selected: countries.map(industrySlug),
+    },
+    {
+      key: "availability",
+      label: "Availability",
+      options: facetOptions(
+        members.map((member) => ({ value: member.availability, label: availabilityLabel[member.availability] })),
+      ),
+      selected: availabilities,
+    },
+  ];
 
   const copy = pageSections.members;
   const rows: RowStackRow[] = [
+    statsRow("figures", copy.figures, getMemberFigures()),
     {
       key: "members",
       content: (
         <ListingSection
           tag="Directory"
-          heading={`${shown.length} ${shown.length === 1 ? "craftsman" : "craftsmen"}`}
-          toolbar={<FilterBar label="Filter members by craft" options={options} actions={viewToggle} />}
+          heading={craftsmen}
+          toolbar={
+            <ListingFilters
+              label="Filter members"
+              searchLabel="Search members"
+              placeholder="Search by name, role, skill, location…"
+              query={query}
+              facets={facets}
+              count={4}
+            />
+          }
         >
           {shown.length > 0 ? (
-            <CardGrid columns={gridColumns[view]}>
-              {shown.map((member) => (
-                <MemberCard key={member.slug} member={member} layout={view} />
-              ))}
-            </CardGrid>
+            <MembersDirectory members={shown.map(memberRow)} />
           ) : (
             <EmptyState
               as="h3"
-              title="No members in this craft yet"
+              title="No members match these filters"
+              description="Try another search, or remove a filter or two."
               action={
                 <Button asChild size="sm">
                   <NextLink href="/members">Show all members</NextLink>
@@ -130,7 +199,6 @@ export default async function MembersPage({ searchParams }: MembersPageProps) {
         </ListingSection>
       ),
     },
-    statsRow("figures", copy.figures, getGuildFigures()),
     {
       key: "tenure",
       content: (

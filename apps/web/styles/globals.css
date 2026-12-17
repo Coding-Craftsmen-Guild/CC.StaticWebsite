@@ -5,3 +5,27 @@
 @import "./theme.css";
 @import "./typography.css";
 
+
+/* Embedded pages (members/[slug]/preview, shown in the /members preview dock): the page content
+   alone, without the site header, footer and skip link, and without the header's overlap. */
+body:has(main [data-embed]) > :not(main) {
+  display: none;
+}
+
+body:has(main [data-embed]) > main {
+  margin-top: 0;
+}
+
+/* While the PreviewDock is open, scrolling to a focused element or a hash target keeps it above
+   the dock (and below the sticky header). */
+html:has([data-preview-dock]) {
+  scroll-padding-top: var(--spacing-header);
+}
+
+html:has([data-preview-dock="open"]) {
+  scroll-padding-bottom: var(--spacing-dock);
+}
+
+html:has([data-preview-dock="minimized"]) {
+  scroll-padding-bottom: var(--spacing-control-lg);
+}

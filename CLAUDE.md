@@ -129,7 +129,9 @@ Opacity variants are supported: `brand-primary/30`, `surface-raised/80`, etc. Ne
 - `max-w-container` → `1280px` — the standard max-width constraint for all page content. Never use `max-w-[1280px]` or any other arbitrary max-width. New design tokens go in `@theme {}` in `apps/web/styles/theme.css`.
 - `max-w-measure` → `60ch` — line length for long-form paragraphs.
 - `max-w-video-frame` → the widest 16:9 frame that fits the viewport height (video popup).
-- `min-w-menu` → `180px` — nav dropdown width.
+- `min-w-menu` → `180px` — nav dropdown and `MultiSelect` panel width.
+- `max-h-listbox` → `320px` — tallest `MultiSelect` option list before it scrolls.
+- `h-dock` → `min(480px, 50dvh)` — open `PreviewDock` height.
 
 **Focus** — `theme.css` sets a global `:focus-visible` outline (`2px solid var(--color-focus)`, offset 2px). Never add `outline-none` or a `focus:ring-*` replacement in components.
 
@@ -366,7 +368,7 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | Avatar | `avatar/` | `role="img"` span, image or initials; size and initials size set by consumer |
 | ProfileCard | `profile-card/` | Compact craftsman card: Avatar + name/role/bio; `as` heading (default h3) |
 | Breadcrumbs | `breadcrumbs/` | `items: {label, href?}[]`, `linkComponent?`; `<ol>`, last item `aria-current="page"` |
-| Carousel3D | `carousel/` | Swiper 3D coverflow + A11y; `autoplay` default false, pause button and reduced-motion handling when on; `continuous` makes it a linear non-stop glide; `label` |
+| Carousel3D | `carousel/` | Swiper 3D coverflow + A11y; `autoplay` default false, pause button and reduced-motion handling when on; `continuous` makes it a linear non-stop glide (every autoplaying carousel in the app uses it); `label` |
 | Code | `code/` | Minimal `<code>` wrapper |
 | Video | `video/` | HTML5 video wrapper; `controls` shows the player controls |
 | Background | `background/` | Absolute media overlay with `.background-filter`. `media: MediaProp`: video renders inline, image renders `media.component` with className injected |
@@ -394,15 +396,19 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | CountUp | `count-up/` | Counts the first number in a string up once in view (prefix, suffix, decimals kept); sr-only final value; client |
 | KeyValueList | `key-value-list/` | `<dl>` rows; `layout` inline/stacked |
 | Timeline | `timeline/` | `<ol>` with a rail; `title` is a ReactNode |
-| TechCloud | `tech-cloud/` | The one word cloud (technologies, industries): names only, `weight` 1–3 sets size and tone, terms float; `detail` + `cta` in a hover/focus tooltip; `href` + `linkComponent` make terms links; `<ul aria-label>` |
+| TechCloud | `tech-cloud/` | The one word cloud (technologies, industries): names only, `weight` 1–3 sets size and tone, `size` md/lg (lg fills a row without a card), terms float; `detail` + `cta` in a hover/focus tooltip; `href` + `linkComponent` make terms links; `<ul aria-label>` |
 | MeterList | `meter-list/` | `<dl>` of labelled values with a thin accent bar (0–100, 5% steps); value counts up, bar grows in |
 | StepList | `step-list/` | Numbered `<ol>` of steps; `columns` 2/3/4 |
 | LogoWall | `logo-wall/` | Grid of bordered cells (mark, name, detail); `columns` 3/4/6. Not used by the app now |
 | LogoCarousel | `logo-carousel/` | Certifications, partners and clients: `Carousel3D continuous` of logo cells; `bleed` runs it full viewport width with faded edges |
 | FaqList | `faq-list/` | Native `<details>` accordion; `as` heading level |
 | TabNav | `tab-nav/` | `<nav>` of links with `aria-current`; tabs are pages; `actions` slot |
-| ViewToggle | `view-toggle/` | Segmented links (grid / list) |
+| ViewToggle | `view-toggle/` | Segmented links (grid / list); not used by the app now |
 | EmptyState | `empty-state/` | Icon, heading, text and one action for empty listings |
+| SearchInput | `search-input/` | `Input type="search"` with a Search icon; `label` is the `aria-label` (and default placeholder); `forwardRef` |
+| MultiSelect | `multi-select/` | Dropdown of checkboxes with a search box for one facet: `label`, `options {value,label,count?}`, `value[]`, `onChange`; trigger shows the selection; Escape / click outside close it; client |
+| DataTable | `data-table/` | Sortable table: `columns {key,header,cell,sortValue?,align?,hideBelow?,rowHeader?}`, `rows`, `getRowKey`, `isRowSelected?`, `defaultSort?`; sr-only caption; client |
+| PreviewDock | `preview-dock/` | Bottom panel of tabbed iframe previews with a full-page link, Compare (side by side), Minimize, Close all; portal; `data-preview-dock` drives scroll padding; client |
 | DefaultLink | `lib/link.tsx` | Plain `<a>` fallback for every `linkComponent` prop; exports `LinkComponent`, `LinkComponentProps` |
 
 Removed: `Image` (replaced by `ImageMedia.component`), `Container` / `GridContainer` (replaced by `GridRowContainer` + `GridColumnContainer` + `Section`), the `Carousel` alias, Tag `xsmall`, Select `isEmpty`.
@@ -450,7 +456,7 @@ Rules: use `Reveal` for scroll-in effects instead of writing `motion.*` props or
 
 ### Site data and routes
 
-Sample content is typed TS in `apps/web/app/data/` (crafts, members, works, insights, `discovery.ts` for the `/discovery` page, plus `queries.ts`, `profile.ts`, `filters.ts`, `imagery.ts`). Row copy for the listing, guild and contact pages is in `data/page-sections.ts`; guild-wide aggregates (figures, tenure, industries, certifications, clients, testimonials) are in `queries.ts`. Long pages alternate plain and image rows with `RowStack` (`apps/web/app/components/row-stack/`); build shared rows with its `statsRow`, `stepsRow`, `testimonialsRow` and `faqRow`, and two side-by-side cards with `CardPair`. Keep the row before contact plain (`start="media"` when the stack follows a plain row). Routes, app cards, profile components and redirects: `DESIGN.md` §3.3.
+Sample content is typed TS in `apps/web/app/data/` (crafts, members, works, insights, `discovery.ts` for the `/discovery` page, plus `queries.ts`, `profile.ts`, `filters.ts`, `search.ts` (the `/works` and `/members` text search, a stand-in for Lucene), `imagery.ts`). Row copy for the listing, guild and contact pages is in `data/page-sections.ts`; guild-wide aggregates (figures, tenure, industries, certifications, clients, testimonials) are in `queries.ts`. Long pages alternate plain and image rows with `RowStack` (`apps/web/app/components/row-stack/`); build shared rows with its `statsRow`, `stepsRow`, `testimonialsRow` and `faqRow`, and two side-by-side cards with `CardPair`. Keep the row before contact plain (`start="media"` when the stack follows a plain row). Routes, app cards, profile components and redirects: `DESIGN.md` §3.3.
 
 ---
 

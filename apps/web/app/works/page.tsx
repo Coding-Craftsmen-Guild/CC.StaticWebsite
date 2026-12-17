@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { X } from "lucide-react";
-import { Button, Card, EmptyState, LogoCarousel, Reveal, TechCloud } from "@repo/ui";
+import { Button, EmptyState, LogoCarousel, Reveal, TechCloud } from "@repo/ui";
 import CardGrid from "../components/card-grid";
 import WorkCard from "../components/cards/work-card";
-import FilterBar from "../components/filter-bar";
 import RowStack, { statsRow, stepsRow, testimonialsRow, type RowStackRow } from "../components/row-stack";
 import CraftsmanContactSection from "../components/sections/craftsman-contact-section";
 import ListingSection from "../components/sections/listing-section";
 import StandardBannerSection from "../components/sections/standard-banner";
-import { craftFilterOptions, craftParam, industryParam, linkIndustries, withQuery } from "../data/filters";
+import ListingFilters, { type ListingFacet } from "../components/listing-filters";
+import {
+  craftsParam,
+  industriesParam,
+  industrySlug,
+  linkIndustries,
+  param,
+  technologiesParam,
+  workTechnologies,
+} from "../data/filters";
 import type { SearchParams } from "../data/filters";
 import { rowImages } from "../data/imagery";
 import { clientLogos } from "../data/logos";
 import { industryWeightLabels, pageSections } from "../data/page-sections";
-import {
-  getAllTestimonials,
-  getClients,
-  getMembers,
-  getTestimonialsByCraft,
-  getWorksByCraft,
-  works,
-} from "../data/queries";
+import { crafts as allCrafts, getAllTestimonials, getClients, getMembers, works } from "../data/queries";
+import { searchWorks } from "../data/search";
 import type { CraftTechnology, Stat, Work } from "../data/types";
 import content from "./content.json";
 
@@ -59,44 +60,91 @@ interface WorksPageProps {
   searchParams: Promise<SearchParams>;
 }
 
+/** Options of one facet, with how many works each has, most used first. */
+const facetOptions = (values: Array<{ value: string; label: string }>): ListingFacet["options"] => {
+  const counts = new Map<string, { value: string; label: string; count: number }>();
+  for (const { value, label } of values)
+    counts.set(value, { value, label, count: (counts.get(value)?.count ?? 0) + 1 });
+  return [...counts.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+};
+
 export default async function WorksPage({ searchParams }: WorksPageProps) {
   const params = await searchParams;
-  const craft = craftParam(params);
-  const industry = industryParam(params);
-  const inCraft = craft ? getWorksByCraft(craft) : works;
-  const shown = industry ? inCraft.filter((work) => work.industry === industry) : inCraft;
-  const options = craftFilterOptions("/works", craft, [...new Set(works.flatMap((work) => work.crafts))], {
-    industry: params.industry && industry ? String(params.industry) : undefined,
-  });
-  const engagements = `${shown.length} ${shown.length === 1 ? "engagement" : "engagements"}`;
+  const crafts = craftsParam(params);
+  const industries = industriesParam(params);
+  const technologies = technologiesParam(params);
+  const query = param(params, "q")?.trim() ?? "";
+  const inCraft = crafts.length ? works.filter((work) => work.crafts.some((c) => crafts.includes(c))) : works;
+  const shown = searchWorks(
+    inCraft.filter(
+      (work) =>
+        (industries.length === 0 || industries.includes(work.industry)) &&
+        (technologies.length === 0 || workTechnologies(work).some((t) => technologies.includes(t))),
+    ),
+    query,
+  );
+  const filtered = shown.length !== works.length || Boolean(query);
+  const count = `${shown.length}${filtered ? ` of ${works.length}` : ""}`;
+  const engagements = `${count} ${shown.length === 1 && !filtered ? "engagement" : "engagements"}`;
+  const facets: ListingFacet[] = [
+    {
+      key: "craft",
+      label: "Craft",
+      options: facetOptions(
+        works.flatMap((work) =>
+          allCrafts.filter((craft) => work.crafts.includes(craft.slug)).map((craft) => ({ value: craft.slug, label: craft.name })),
+        ),
+      ),
+      selected: crafts,
+    },
+    {
+      key: "industry",
+      label: "Industry",
+      options: facetOptions(works.map((work) => ({ value: industrySlug(work.industry), label: work.industry }))),
+      selected: industries.map(industrySlug),
+    },
+    {
+      key: "tech",
+      label: "Technology",
+      options: facetOptions(
+        works.flatMap((work) => workTechnologies(work).map((name) => ({ value: industrySlug(name), label: name }))),
+      ),
+      selected: technologies.map(industrySlug),
+    },
+  ];
 
   const copy = pageSections.works;
-  const testimonials = craft ? getTestimonialsByCraft(craft) : getAllTestimonials();
-  const clients = getClients(shown);
+  const testimonials = crafts.length
+    ? getAllTestimonials().filter((t) => t.crafts.some((c) => crafts.includes(c)))
+    : getAllTestimonials();
+  const clients = getClients(inCraft);
   const candidateRows: Array<RowStackRow | false> = [
+    clients.length > 0 && {
+      key: "clients",
+      content: (
+        <ListingSection {...copy.clients}>
+          <Reveal step={3}>
+            <LogoCarousel
+              bleed
+              label="Clients of the published works"
+              items={clientLogos(
+                clients.map((client) => ({
+                  name: client.name,
+                  detail: `${client.works} ${client.works === 1 ? "work" : "works"}`,
+                })),
+              )}
+            />
+          </Reveal>
+        </ListingSection>
+      ),
+    },
     {
       key: "works",
       content: (
         <ListingSection
           tag="Case studies"
-          heading={industry ? `${engagements} in ${industry}` : engagements}
-          toolbar={
-            <FilterBar
-              label="Filter works by craft"
-              options={options}
-              actions={
-                industry && (
-                  <Button asChild size="sm">
-                    <NextLink href={withQuery("/works", { craft })}>
-                      <span className="sr-only">Remove the industry filter: </span>
-                      {industry}
-                      <X size={14} aria-hidden="true" />
-                    </NextLink>
-                  </Button>
-                )
-              }
-            />
-          }
+          heading={engagements}
+          toolbar={<ListingFilters label="Filter works" searchLabel="Search works" placeholder="Search by title, client, craft, technology…" query={query} facets={facets} />}
         >
           {shown.length > 0 ? (
             <CardGrid>
@@ -107,12 +155,8 @@ export default async function WorksPage({ searchParams }: WorksPageProps) {
           ) : (
             <EmptyState
               as="h3"
-              title={industry ? `No works in ${industry} for this craft yet` : "No works in this craft yet"}
-              description={
-                industry
-                  ? "The guild has not published a case study for this craft and industry."
-                  : "The guild has not published a case study for this craft."
-              }
+              title="No works match these filters"
+              description="Try another search, or remove a filter or two."
               action={
                 <Button asChild size="sm">
                   <NextLink href="/works">Show all works</NextLink>
@@ -125,35 +169,18 @@ export default async function WorksPage({ searchParams }: WorksPageProps) {
     },
     shown.length > 0 && statsRow("results", copy.results, resultFigures(shown)),
     shown.length > 0 && {
-      key: "clients",
+      key: "industries",
       content: (
-        <ListingSection {...copy.clients}>
-          <div className="flex flex-col gap-xl">
-            <Reveal step={3}>
-              <Card className="gap-lg">
-                <h3 className="text-xl">Industries</h3>
-                <TechCloud
-                  items={linkIndustries(industryCloud(inCraft), craft)}
-                  linkComponent={NextLink}
-                  label="Industries of the published works"
-                  weightLabels={industryWeightLabels}
-                />
-              </Card>
-            </Reveal>
-            <Reveal step={4} className="flex flex-col gap-md">
-              <h3 className="text-xl">Clients</h3>
-              <LogoCarousel
-                bleed
-                label="Clients of the published works"
-                items={clientLogos(
-                  clients.map((client) => ({
-                    name: client.name,
-                    detail: `${client.works} ${client.works === 1 ? "work" : "works"}`,
-                  })),
-                )}
-              />
-            </Reveal>
-          </div>
+        <ListingSection {...copy.industries}>
+          <Reveal step={3}>
+            <TechCloud
+              size="lg"
+              items={linkIndustries(industryCloud(inCraft), crafts.length === 1 ? crafts[0] : undefined)}
+              linkComponent={NextLink}
+              label="Industries of the published works"
+              weightLabels={industryWeightLabels}
+            />
+          </Reveal>
         </ListingSection>
       ),
     },

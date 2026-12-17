@@ -157,6 +157,25 @@ const getGuildFigures = (): Stat[] => [
   { value: String(getClients().length), label: "Clients with published work" },
 ];
 
+/** The country part of a member's location: "Accra, Ghana (remote)" → "Ghana". */
+const memberCountry = (member: Member) =>
+  (member.location.split(",").at(-1) ?? member.location).replace(/\(.*\)/, "").trim();
+
+/** Totals across a list of members (by default the whole guild), for the members directory. */
+const getMemberFigures = (list: Member[] = members): Stat[] => {
+  const slugs = new Set(list.map((member) => member.slug));
+  return [
+    { value: String(list.length), label: "Senior craftsmen" },
+    { value: String(getTenure(list).reduce((sum, t) => sum + t.years, 0)), label: "Years of combined practice" },
+    { value: String(new Set(list.flatMap((member) => member.skills)).size), label: "Technologies in practice" },
+    { value: String(works.filter((work) => work.team.some((slug) => slugs.has(slug))).length), label: "Projects delivered" },
+    { value: String(new Set(list.map((member) => member.craft)).size), label: "Crafts" },
+    { value: String(new Set(list.map(memberCountry)).size), label: "Countries" },
+    { value: String(insights.filter((insight) => slugs.has(insight.author)).length), label: "Insights published" },
+    { value: String(list.filter((member) => member.availability === "available").length), label: "Available now" },
+  ];
+};
+
 const availabilityLabel: Record<Availability, string> = {
   available: "Available for work",
   limited: "Limited availability",
@@ -193,6 +212,7 @@ export {
   getInsightsByAuthor,
   getInsightsByCraft,
   getMember,
+  getMemberFigures,
   getMembers,
   getMembersByCraft,
   getRelatedInsights,
@@ -204,6 +224,7 @@ export {
   getWorksByMember,
   insights,
   isCraftSlug,
+  memberCountry,
   members,
   works,
   yearsInPractice,

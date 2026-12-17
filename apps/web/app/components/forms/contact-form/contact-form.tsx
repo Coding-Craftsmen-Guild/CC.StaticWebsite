@@ -20,13 +20,14 @@ export interface ContactFormProps {
   submitLabel: string;
   subjectOptions: string[];
   subjectPlaceholder: string;
+  defaultSubject?: string;
 }
 
-const ContactForm: React.FC<ContactFormProps> = ({ submitLabel, subjectOptions, subjectPlaceholder }) => {
+const ContactForm: React.FC<ContactFormProps> = ({ submitLabel, subjectOptions, subjectPlaceholder, defaultSubject }) => {
   const headingId = useId();
   const [sent, setSent] = useState(false);
   const form = useZodForm(createContactFormSchema(subjectOptions), {
-    defaultValues: CONTACT_FORM_DEFAULTS,
+    defaultValues: { ...CONTACT_FORM_DEFAULTS, subject: defaultSubject ?? "" },
   });
 
   const onSubmit = async (values: ContactFormValues) => {
@@ -35,7 +36,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ submitLabel, subjectOptions, 
   };
 
   const sendAnother = () => {
-    form.reset();
+    form.reset({ ...CONTACT_FORM_DEFAULTS, subject: defaultSubject ?? "" });
     setSent(false);
   };
 

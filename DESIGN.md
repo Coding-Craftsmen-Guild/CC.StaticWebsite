@@ -289,6 +289,15 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 | `FooterLinks` | `footer/` | none | `title`, `links[]`, `as?` (default h3), `linkComponent?` | `text-lg` heading + `text-sm` links |
 | `FooterText` | `footer/` | none | `children` | `p.text-sm` |
 | `FooterCopyright` | `footer/` | none | `children` | `p.text-xs.text-muted` |
+| `Badge` | `badge/` | `tone` neutral · positive · accent (default neutral) | `label`, `className?` | Status line, distinct from `Tag` (an eyebrow): `rounded-sm border-hairline px-xs py-2xs text-xs text-foreground-light` with a `size-2` dot (`bg-muted` / `bg-success` / `bg-brand-primary`). No tinted fill. Used for member availability |
+| `Chip`, `ChipList` | `chip/` | `size` sm · md (default sm) | Chip: `label`, `href?`, `selected?`, `linkComponent?`; ChipList: `children`, `label?` | Bordered `rounded-sm` label for skills and filters. With `href` it is a link (`aria-current` when `selected`; selected = accent border and text). ChipList is a wrapping `<ul>` with `gap-xs` |
+| `AvatarGroup` | `avatar-group/` | `size` sm · md · lg (default md) | `people[] {name, src?, href?}`, `max?`, `linkComponent?` | Row of `Avatar`s; past `max` the rest collapse into a "+N" circle. Each person with `href` is a link named by the person |
+| `StatList` | `stat-list/` | `columns` 2 · 3 · 4 (default 3) | `items[] {label, value}` | `<dl>`: value `text-4xl font-light`, label as an uppercase `text-2xs tracking-label text-muted`; each item has a `border-l border-hairline` |
+| `KeyValueList` | `key-value-list/` | `layout` inline · stacked (default inline) | `items[] {label, value: ReactNode}` | `<dl>` rows with a `border-hairline` bottom rule, `text-sm`; label muted, value foreground |
+| `Timeline` | `timeline/` | none | `items[] {title: ReactNode, subtitle?, meta?, description?}`, `as?` (default h3) | `<ol>` with a hairline rail and a dot per entry; title heading, muted meta. Used for experience and activity |
+| `TabNav` | `tab-nav/` | link: current / not | `items[] {label, href, current?}`, `label`, `actions?`, `linkComponent?` | `<nav aria-label>` of links (tabs are pages, not a tablist); current link gets `aria-current="page"`, foreground text and a `border-brand-primary` underline; scrolls sideways on narrow screens; `actions` sit at the end |
+| `ViewToggle` | `view-toggle/` | link: current / not | `options[] {label, href, icon?, current?}`, `label`, `linkComponent?` | Segmented group of links (`aria-current` on the current one); icon-only options keep `label` as their accessible name |
+| `EmptyState` | `empty-state/` | none | `title`, `description?`, `icon?`, `action?`, `as?` (default h2) | Centered message for an empty listing: icon, heading, muted text, one action |
 | `DefaultLink` | `lib/link.tsx` | | `LinkComponentProps` | Plain `<a>` used when no `linkComponent` is passed. Exports `LinkComponent`, `LinkComponentProps` |
 | `cn()` | `lib/utils.ts` | | | `twMerge(clsx(...))` |
 | `useZodForm` | `lib/use-zod-form.ts` | | `schema`, `options?` (react-hook-form `useForm` options, no `resolver`) | react-hook-form `useForm` with the zod resolver. Defaults: validate on submit, re-validate on change, focus the first error. Exports `FormSchema`, `UseZodFormOptions`, `UseZodFormReturn` |
@@ -296,7 +305,7 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 
 Pattern for link-capable components: `linkComponent` prop (pass `next/link`), defaulting to `DefaultLink`. Pattern for buttons that navigate: `<Button asChild><NextLink href=…>…</NextLink></Button>`. Pattern for images: `component: React.ComponentType<{className}>` (pass a `next/image` wrapper).
 
-**Brand mark:** `GuildEmblem` (`apps/web/app/components/guild-emblem/`, app-specific). Inline SVG of the logo artwork (frame, two mirrored C's on a bar, the word GUILD; `viewBox 0 0 82.8 82.8`), filled with one foil gradient across the whole mark (gold in dark, purple in light; stops at 0 / 40 / 50 / 60 / 100%, a narrower highlight than `bg-foil` because the shapes are heavy). Props `title?` (accessible name; omit when a name sits next to it), `className` (set a height). Used in the header (`h-10`), the footer (`h-8`) and as the portfolio image fallback (`h-16`). The same paths with fixed gold stops are in `apps/web/public/imagery/logo.svg` for use outside the app.
+**Brand mark:** `GuildEmblem` (`apps/web/app/components/guild-emblem/`, app-specific). Inline SVG of the logo artwork (frame, two mirrored C's on a bar, the word GUILD; `viewBox 0 0 82.8 82.8`), filled with one foil gradient across the whole mark (gold in dark, purple in light; stops at 0 / 40 / 50 / 60 / 100%, a narrower highlight than `bg-foil` because the shapes are heavy). Props `title?` (accessible name; omit when a name sits next to it), `className` (set a height). Used in the header (`h-10`), the footer (`h-8`) and as the image fallback in work cards (`h-16`). The same paths with fixed gold stops are in `apps/web/public/imagery/logo.svg` for use outside the app.
 
 ### 3.2 App sections (`apps/web/app/components/sections/`)
 
@@ -313,7 +322,9 @@ App-specific compositions of library components. Default export each.
 | `PortfolioSection` | same with `cards[] {tag,title,description,image?,href?}` | As CardListing; card = Tag (small, absolute `left-lg top-lg`) + CardImage (`GuildEmblem` fallback) + CardContent + CardCtaLink ("Explore the work") |
 | `PeopleSection` | `tag`, `heading`, `paragraph`, `people[] {…, href?}` | TextSection → `Carousel3D autoplay label="Guild craftsmen"` of Cards (Avatar `size-20 text-xl` + h3 + role `p.text-sm.text-brand-primary`, bio `text-sm`, CardCtaLink "Explore profile") |
 | `ReviewsSection` | `tag`, `heading`, `paragraph`, `reviews[]`, `reviewerName`, `reviewerTitle` | TextSection → `Carousel3D autoplay slidesPerView={2} autoplaySpeed={5000} label="Client reviews"` of static Cards (quote `text-xl font-medium`, divider `border-brand-primary/20`, Avatar `size-14 text-lg`) |
-| `ContactSection` | `label`, `headline`, `text`, `submitLabel`, `subjectOptions`, `subjectPlaceholder`, `trustIndicators`, `craftsman?` | Server. `Section py="2xl" gap-y-xl lg:gap-x-xl items-start`; columns `{base:12, lg:6}` ×2: TextSection + ProfileCard + trust `<ul>` (Check icons) / Card with `ContactForm` |
+| `ListingSection` | `tag`, `heading`, `children`, `actions?` (e.g. an "All works" link), `filters?` | `Section py="2xl" gap-y-md`; Tag → h2 (with `actions` at the end from `md`) → filters → children (a `CardGrid`) |
+| `CraftsmanContactSection` | `member?`, `type?` (contact subject) | Own row: `GridRowContainer` with the violin media, `border="top"` → `ContactSection` whose heading is "Talk to {first name}." and whose `ProfileCard` is the member; `type` preselects the subject. Without a member it is the generic "Talk to a Craftsman." |
+| `ContactSection` | `label`, `headline`, `text`, `submitLabel`, `subjectOptions`, `subjectPlaceholder`, `trustIndicators`, `craftsman?`, `defaultSubject?` | Server. `Section py="2xl" gap-y-xl lg:gap-x-xl items-start`; columns `{base:12, lg:6}` ×2: TextSection + ProfileCard + trust `<ul>` (Check icons) / Card with `ContactForm` |
 
 Forms live in `apps/web/app/components/forms/<name>-form/`, one folder per form:
 
@@ -326,6 +337,46 @@ Forms live in `apps/web/app/components/forms/<name>-form/`, one folder per form:
 `ContactForm` (`forms/contact-form/`): props `submitLabel`, `subjectOptions`, `subjectPlaceholder`. h3 `text-xl` "Send a Message", 4 × `FormField required` (name, email, subject Select, message Textarea), `FormSubmit` lg full width with "Sending…" while pending. Success view `role="status"` with "Send another message", which resets the form. `sendContactMessage` is a stub until a backend exists.
 
 Shared data types (`ButtonData`, `CraftCardData`, …) live in `apps/web/app/data/page-content.ts`.
+
+### 3.3 Site data, cards and pages (`apps/web/app/`)
+
+The site is static: sample content lives in typed TS files, with no CMS or backend.
+
+| Path | Holds |
+|---|---|
+| `data/types.ts` | `Craft`, `Member` (with an optional `MemberProfile`), `Work`, `Insight` and the profile block types |
+| `data/crafts.ts`, `members.ts`, `works.ts`, `insights.ts` | 7 crafts (Software, Cloud, Intelligence, Native, Experience, Delivery, Digital Consultancy), 9 members, 9 works, 8 insights. Images are picsum placeholders |
+| `data/queries.ts` | Lookups and relations: by slug, by craft, by member, related works and insights |
+| `data/profile.ts` | `defaultProfile` (the layout for members without their own), `getProfile`, `tabHref`, `tabLabel` |
+| `data/filters.ts` | `searchParams` helpers: `param`, `craftParam`, `withQuery`, `craftFilterOptions` |
+
+App components (default export, `index.ts` barrel):
+
+| Component | Use |
+|---|---|
+| `cards/craft-card`, `work-card`, `insight-card`, `member-card` | One card per content type, built from `Card` + `CardImage` / `Avatar` + `CardContent` + `CardCtaLink stretched`. `MemberCard` has a `layout` grid · list variant |
+| `card-grid` | `<ul>` 12-col grid; `columns` 1 · 2 · 3; each `<li>` is a `Reveal` staggered by column, and `*:flex-1` makes every card fill its cell |
+| `filter-bar` | `ChipList` of craft filter links (`?craft=`), with an `actions` slot (the members `ViewToggle`) |
+| `article-body` | Renders an insight's blocks (paragraph, h2, list, quote) at `max-w-measure` |
+| `profile/profile-header` | Member banner: background preset or image, Avatar, name, role, location, `Badge`, `TabNav`, "Talk to {first}" |
+| `profile/profile-block` | Renders one `ProfileBlock` (stats, about, skills, experience, links, collaborators, featured work, works grid, insights list, testimonials, activity, text, media, quote) in a `Card` |
+| `profile/profile-page` | Header + the tab's blocks in its `template` (`sidebar-main`: aside 4 + main 8 from `lg`; `single`) + `CraftsmanContactSection` |
+
+Profile background presets are utilities in `styles/theme.css`: `profile-aubergine`, `profile-foil-grain`, `profile-blueprint`; `emblem-pattern` is aubergine with a tiled `GuildEmblem`.
+
+Routes:
+
+| Route | Rendering | Content |
+|---|---|---|
+| `/crafts`, `/crafts/[slug]` | static | Craft grid; craft page with scope, its members, works, insights, contact |
+| `/works`, `/works/[slug]` | listing dynamic (`?craft=`), detail static | Case studies; detail = challenge / approach / outcome, engagement `KeyValueList`, team, `StatList` results, related works, contact with the lead |
+| `/insights`, `/insights/[slug]` | listing dynamic (`?craft=`), detail static | Blog posts; detail = article body, author card, related insights, contact with the author |
+| `/members` | dynamic (`?craft=`, `?view=grid·list`) | Directory with filters and the grid / list toggle |
+| `/members/[slug]`, `/members/[slug]/[tab]` | static, `dynamicParams = false` | Member micro-site; the first tab of the profile is at `/members/[slug]`, the others at their kind (`/works`, `/insights`, `/experience`, `/activity`) |
+| `/contact` | dynamic (`?member=`, `?type=`) | With a member: banner "Talk to {first}" and the form addressed to them; `type` preselects the subject |
+| `not-found.tsx` | static | Banner "This page is not in the guild" with Home and works links |
+
+`next.config.ts` redirects (308) `/portfolio(/:slug)` → `/works(/:slug)` and `/articles(/:slug)` → `/insights(/:slug)`. The listing pages are dynamic only because they read `searchParams`; a fully static export would need client-side filtering.
 
 ---
 

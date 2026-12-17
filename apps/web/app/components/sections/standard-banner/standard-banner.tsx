@@ -20,6 +20,8 @@ interface StandardBannerProps {
   subtitle?: string;
   buttons?: ButtonData[];
   bgImage: string;
+  /** Extra lines under the subtitle, such as an article's author and date. */
+  children?: React.ReactNode;
 }
 
 const StandardBannerSection: React.FC<StandardBannerProps> = ({
@@ -29,6 +31,7 @@ const StandardBannerSection: React.FC<StandardBannerProps> = ({
   subtitle,
   buttons,
   bgImage,
+  children,
 }) => {
   const BannerBg = ({ className }: { className?: string }) => (
     <NextImage src={bgImage} alt="" fill className={cn("object-cover", className)} />
@@ -44,6 +47,7 @@ const StandardBannerSection: React.FC<StandardBannerProps> = ({
             <Tag label={tag} />
             <h1>{title}</h1>
             {subtitle && <p className="max-w-measure">{subtitle}</p>}
+            {children}
             {buttons && buttons.length > 0 && (
               <ButtonsContainer>
                 {buttons.map((btn, i) =>

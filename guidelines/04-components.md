@@ -2,11 +2,11 @@
 
 > **As built.** This file is design intent. The implemented components are listed in `../DESIGN.md` §3 and `../CLAUDE.md` (Current Component Status). How the primitives below map to code today:
 > - **Layout primitives**: `GridRowContainer` (full-width row: surface, border, media) → `GridColumnContainer` (`colSpan` 1–12) → `Section` (12-col grid with vertical padding).
-> - **Listing**: an app section (`CardListingSection`, `PortfolioSection`), not a generic component. Always 3 cards per row (`col-span-4`). There is no tablet or mobile reflow, and no masonry or stack layout.
+> - **Listing**: app sections (`CardListingSection`, `PortfolioSection`, `ListingSection` + `CardGrid`), not a generic component. Cards are 1 column on mobile, 2 at `md`, 3 at `lg`; `CardGrid` also has a 1-column list. No masonry.
 > - **Card**: `Card` plus `CardIcon`, `CardImage`, `CardContent` and `CardCtaLink`, in vertical and horizontal variants. `ProfileCard` is a compact person card.
-> - **UI primitives**: `Button`, `Input`, `Select`, `Textarea`, `FormFieldset`, `Breadcrumbs`, `Tag` and `Avatar` are built. Tables, tabs, accordions, dialogs and pagination are not. React Aria is not used.
+> - **UI primitives**: `Button`, `Input`, `Select`, `Textarea`, `FormFieldset`, `Breadcrumbs`, `Tag`, `Avatar`, `Badge`, `Chip`, `AvatarGroup`, `StatList`, `KeyValueList`, `Timeline`, `TabNav` (page tabs as links), `ViewToggle`, `EmptyState` and `Lightbox` (dialog) are built. Tables, accordions and pagination are not. React Aria is not used.
 > - **Carousel**: `Carousel3D` (Swiper coverflow, autoplay).
-> - **Navigation**: `Header` with `HeaderNavItem` (dropdown on hover only, no mobile menu) and `Breadcrumbs`.
+> - **Navigation**: `Header` with `HeaderNavItem` (dropdown by hover, keyboard or tap; mobile menu below `md`) and `Breadcrumbs`.
 
 The platform is built on a **minimal component architecture** designed for maximum composability.
 

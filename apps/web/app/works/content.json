@@ -1,0 +1,12 @@
+{
+  "banner": {
+    "breadcrumbs": [
+      { "label": "Home", "href": "/" },
+      { "label": "Works" }
+    ],
+    "tag": "Works",
+    "title": "Work the guild has shipped",
+    "subtitle": "Case studies from guild engagements: what needed solving, how the craftsmen approached it, and what changed for the client.",
+    "bgImage": "/imagery/swordsmith.webp"
+  }
+}

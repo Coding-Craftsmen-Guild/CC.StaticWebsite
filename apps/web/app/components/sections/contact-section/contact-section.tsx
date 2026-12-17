@@ -12,6 +12,8 @@ export interface ContactSectionProps {
   subjectPlaceholder: string;
   trustIndicators: string[];
   craftsman?: { name: string; role: string; bio?: string };
+  /** Pre-selects a subject, e.g. "Consultation" when the visitor came from a consultation link. */
+  defaultSubject?: string;
 }
 
 const DEFAULT_CRAFTSMAN = {
@@ -29,6 +31,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
   subjectPlaceholder,
   trustIndicators,
   craftsman,
+  defaultSubject,
 }) => {
   const cs = craftsman ?? DEFAULT_CRAFTSMAN;
 
@@ -59,6 +62,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
               submitLabel={submitLabel}
               subjectOptions={subjectOptions}
               subjectPlaceholder={subjectPlaceholder}
+              defaultSubject={defaultSubject}
             />
           </Card>
         </Reveal>

@@ -188,6 +188,50 @@
     1;
 }
 
+/* Member profile backgrounds (ProfileHeader). They sit in a media row, so they
+   use the dark palette in both themes. Low contrast by design: they frame the
+   header, they are not imagery. */
+@utility profile-aubergine {
+  background-color: var(--color-background);
+  background-image: radial-gradient(
+    ellipse 80% 120% at 85% 0%,
+    var(--color-surface-raised) 0%,
+    transparent 70%
+  );
+}
+
+@utility profile-foil-grain {
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(
+      ellipse 60% 90% at 90% 0%,
+      color-mix(in oklab, var(--color-foil) 20%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 80% at 0% 100%,
+      color-mix(in oklab, var(--color-foil-deep) 14%, transparent) 0%,
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-foil) 7%, transparent) 0 1px,
+      transparent 1px 7px
+    );
+}
+
+@utility profile-blueprint {
+  background-color: var(--color-background);
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--color-foil) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-foil) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(var(--color-hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-hairline) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  background-position: -1px -1px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
 @layer utilities {
     .background-filter {
       filter: brightness(0.7);
@@ -207,6 +251,15 @@
         var(--color-media-scrim-strong) 100%
       );
       pointer-events: none;
+    }
+
+    /* A drawn pattern (profile backgrounds) is already dim: no filter, no scrim. */
+    .background-filter:has(> [data-pattern]) {
+      filter: none;
+    }
+
+    .background-filter:has(> [data-pattern])::after {
+      content: none;
     }
 }
 

@@ -1,0 +1,12 @@
+{
+  "banner": {
+    "breadcrumbs": [
+      { "label": "Home", "href": "/" },
+      { "label": "Insights" }
+    ],
+    "tag": "Insights",
+    "title": "Notes from the workshop",
+    "subtitle": "Guild members write about the decisions behind their work: architecture, delivery, design and the trade-offs in between.",
+    "bgImage": "/imagery/violin.webp"
+  }
+}

@@ -9,12 +9,12 @@ Our Crafts
   Craft Detail
 
 Our Members
-  Member Profile
+  Member Profile (micro-site with tabs)
 
-Portfolio
-  Project Profile
+Works
+  Work (case study)
 
-Articles
-  Article
+Insights
+  Insight (blog post)
 
 Contact

@@ -1,7 +1,7 @@
 # Design System
 
 > **As built.** This file is design intent. The implemented system is in `../DESIGN.md` (tokens per theme, components, layout), and the code is the source of truth. Where they differ today:
-> - **Themes**: two themes. Light is the default (`#f0edf8` page, purple `brand-primary`). Dark has a deep purple page and gold `brand-primary`. Image and video rows always use the dark palette.
+> - **Themes**: two themes. Dark is the default (matte aubergine page, gold `brand-primary`). Light has a lavender page and purple `brand-primary`. Image and video rows always use the dark palette.
 > - **Grid**: one 12-column grid at every width (`GridRowContainer` → `GridColumnContainer` → `Section`). There is no 8-column tablet or 4-column mobile grid. Most column spans do not change at breakpoints.
 > - **Interactive primitives**: custom components in `@repo/ui`. React Aria is not a dependency. Tables, tabs, accordions, dialogs and pagination do not exist yet.
 

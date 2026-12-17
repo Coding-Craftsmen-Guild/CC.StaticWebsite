@@ -1,0 +1,42 @@
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "../../lib/utils";
+
+const statListVariants = cva("grid gap-y-md gap-x-md", {
+  variants: {
+    columns: {
+      2: "grid-cols-2",
+      3: "grid-cols-2 md:grid-cols-3",
+      4: "grid-cols-2 md:grid-cols-4",
+    },
+  },
+  defaultVariants: {
+    columns: 4,
+  },
+});
+
+interface StatListItem {
+  label: string;
+  value: string;
+}
+
+interface StatListProps extends VariantProps<typeof statListVariants> {
+  items: StatListItem[];
+  className?: string;
+}
+
+/** Key figures: a large value over a small caps label. A `<dl>`; the value reads after its label. */
+const StatList: React.FC<StatListProps> = ({ items, columns, className }) => {
+  return (
+    <dl className={cn(statListVariants({ columns }), className)}>
+      {items.map((item) => (
+        <div key={item.label} className="flex flex-col-reverse gap-2xs border-l border-hairline pl-sm">
+          <dt className="text-2xs uppercase tracking-label text-muted">{item.label}</dt>
+          <dd className="text-4xl font-light text-foreground">{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+};
+
+export { StatList, statListVariants };
+export type { StatListProps, StatListItem };

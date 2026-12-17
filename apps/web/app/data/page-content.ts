@@ -149,7 +149,7 @@ export const craftsContent = {
 // NOTE: Placeholder data — intended to be replaced by CMS/API content
 
 export const portfolioContent = {
-  tag: "Portfolio",
+  tag: "Works",
   heading: "Works Created by the Guild.",
   paragraph:
     "Discover a showcase of projects crafted by our guild—ranging from robust enterprise platforms and cloud-native solutions to innovative mobile apps and immersive user experiences.\nEach work reflects our commitment to quality, creativity, and technical mastery, demonstrating the breadth and depth of our expertise across diverse industries and technologies.",
@@ -157,42 +157,42 @@ export const portfolioContent = {
     {
       tag: "Cloud Craft",
       title: "Platform Architecture Overhaul",
-      href: "/portfolio/platform-architecture-overhaul",
+      href: "/works/platform-architecture-overhaul",
       description:
         "A complete redesign and implementation of a scalable microservices architecture for a high-traffic e-commerce platform, improving performance by 40% and enabling seamless feature rollouts.",
     },
     {
       tag: "Intelligence Craft",
       title: "AI-Powered Supply Chain Optimization",
-      href: "/portfolio/ai-powered-supply-chain-optimization",
+      href: "/works/ai-powered-supply-chain-optimization",
       description:
         "Intelligent automation system leveraging machine learning to optimize supply chain logistics, resulting in a 25% reduction in delivery times and a 15% decrease in operational costs.",
     },
     {
       tag: "Software Craft",
       title: "Multitenant SaaS Platform",
-      href: "/portfolio/multitenant-saas-platform",
+      href: "/works/multitenant-saas-platform",
       description:
         "Multitenant SaaS application built with a modular architecture, enabling rapid feature development and deployment while maintaining high code quality and scalability.",
     },
     {
       tag: "Native Craft",
-      title: "Native Craft",
-      href: "/portfolio/native-craft",
+      title: "Field Service Mobile App",
+      href: "/works/field-service-mobile-app",
       description:
-        "Building high-performance native applications for mobile and desktop platforms.",
+        "An offline-first native app for field technicians: job schedules, parts lookup and signed work orders that sync the moment a connection returns.",
     },
     {
       tag: "Experience Craft",
       title: "Komarov Experience Redesign",
-      href: "/portfolio/komarov-experience-redesign",
+      href: "/works/komarov-experience-redesign",
       description:
         "A comprehensive UX/UI redesign for a leading fintech app, resulting in a 30% increase in user engagement and a 20% boost in customer satisfaction scores.",
     },
     {
       tag: "Delivery Craft",
       title: "From idea to MVP in 3 months",
-      href: "/portfolio/from-idea-to-mvp-in-3-months",
+      href: "/works/from-idea-to-mvp-in-3-months",
       description:
         "Rapid development and deployment of a minimum viable product (MVP) for a startup, utilizing agile methodologies and CI/CD pipelines to go from concept to market-ready in just three months.",
     },
@@ -200,7 +200,7 @@ export const portfolioContent = {
   button: {
     label: "Explore All Works",
     icon: ChevronRight,
-    href: "/portfolio",
+    href: "/works",
   } satisfies ButtonData,
 };
 
@@ -273,6 +273,8 @@ export const contactContent = {
     "AI Integration",
     "Product Design",
     "Delivery Consulting",
+    "Consultation",
+    "Partnership",
     "General Inquiry",
   ],
   trustIndicators: [

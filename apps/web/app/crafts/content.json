@@ -5,9 +5,8 @@
       { "label": "Crafts" }
     ],
     "tag": "Crafts",
-    "title": "Our Crafts",
-    "subtitle": "The disciplines practiced by guild members — each representing a domain of mastery.",
-    "buttons": [],
-    "bgImage": "https://picsum.photos/1920/1080"
+    "title": "Seven crafts, one guild",
+    "subtitle": "The disciplines practiced by guild members. Each is a domain of mastery with its own craftsmen, its own work and its own writing.",
+    "bgImage": "/imagery/watchmaking.webp"
   }
 }

@@ -12,6 +12,7 @@ import {
 } from "@repo/ui";
 import { SiteHeader } from "./components/site-header";
 import GuildEmblem from "./components/guild-emblem";
+import { crafts } from "./data/queries";
 
 export const inter = Inter({
   subsets: ["latin"],
@@ -91,11 +92,12 @@ export default function RootLayout({
               title="Navigate"
               linkComponent={NextLink}
               links={[
-              { label: "Guild", href: "#" },
-              { label: "Crafts", href: "#" },
-              { label: "Works", href: "#" },
-              { label: "Members", href: "#" },
-              { label: "Insights", href: "#" },
+              { label: "Guild", href: "/guild" },
+              { label: "Crafts", href: "/crafts" },
+              { label: "Works", href: "/works" },
+              { label: "Members", href: "/members" },
+              { label: "Insights", href: "/insights" },
+              { label: "Contact", href: "/contact" },
               ]}
             />
             </FooterColumn>
@@ -103,13 +105,7 @@ export default function RootLayout({
             <FooterLinks
               title="Crafts"
               linkComponent={NextLink}
-              links={[
-              { label: "Software Craft", href: "#" },
-              { label: "Cloud Craft", href: "#" },
-              { label: "Intelligence Craft", href: "#" },
-              { label: "Native Craft", href: "#" },
-              { label: "Experience Craft", href: "#" },
-              ]}
+              links={crafts.map((craft) => ({ label: craft.name, href: `/crafts/${craft.slug}` }))}
             />
             </FooterColumn>
             <FooterColumn colSpan={2}>

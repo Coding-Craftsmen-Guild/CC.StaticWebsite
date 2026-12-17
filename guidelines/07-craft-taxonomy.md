@@ -127,6 +127,27 @@ delivery planning
 
 ---
 
+## Digital Consultancy
+
+Digital Consultancy is advice before building: technology strategy, architecture reviews and digital transformation.
+
+This craft includes:
+
+technology strategy
+architecture reviews
+digital transformation
+technical due diligence
+
+Typical responsibilities include:
+
+assessments and audits
+strategic roadmaps
+build-versus-buy decisions
+
+Consultants draw on the whole guild: when a recommendation needs to be built, the craftsmen who can build it are already at the table.
+
+---
+
 # Craft Relationships
 
 Crafts are not isolated disciplines.
@@ -139,6 +160,7 @@ Software Craft + Cloud Craft
 Software Craft + Intelligence Craft
 Experience Craft + Software Craft
 Delivery Craft coordinating across all crafts
+Digital Consultancy + any craft (advice, then delivery)
 
 Craft pages should highlight these **collaborative relationships**.
 

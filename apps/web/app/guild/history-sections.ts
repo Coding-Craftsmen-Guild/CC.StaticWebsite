@@ -53,7 +53,7 @@ export const historySections: HistorySectionEntry[] = [
     backgroundImageSrc: imageUrl(s("renaissance").backgroundImage!.query),
     bgColor: "background",
     border: "top",
-    button: { label: "Witness the Work", href: "/portfolio" },
+    button: { label: "Witness the Work", href: "/works" },
   },
   {
     style: "text_image",

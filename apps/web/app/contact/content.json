@@ -6,8 +6,7 @@
     ],
     "tag": "Contact",
     "title": "Talk to the Guild",
-    "subtitle": "Discuss your project, explore collaboration, or simply ask a question.",
-    "buttons": [],
-    "bgImage": "https://picsum.photos/1920/1080"
+    "subtitle": "Discuss your project, explore collaboration, or simply ask a question. A specialist answers, not an account manager.",
+    "bgImage": "/imagery/violin.webp"
   }
 }

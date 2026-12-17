@@ -387,6 +387,15 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | validation rules | `lib/validation.ts` | `requiredText`, `optionalText`, `emailAddress`, `requiredChoice`, `requiredCheckbox` |
 | Lightbox | `lightbox/` | Modal media popup on a native `<dialog>`: `open`, `onClose`, `label`; dark scrim, foil-edged frame, close button, Escape and scrim click close it; Motion animates it; children mounted only while open; client component |
 | Reveal | `reveal/` | `motion.div` (Motion library) that fades up once when scrolled into view; `step` 0–5 staggers, `as` div/li/h2; client component |
+| Badge | `badge/` | Status line with a dot; `tone` neutral/positive/accent; distinct from Tag |
+| Chip, ChipList | `chip/` | Bordered label for skills and filters; a link with `href`, `selected` sets `aria-current` |
+| AvatarGroup | `avatar-group/` | Row of Avatars with "+N" past `max`; people with `href` are links |
+| StatList | `stat-list/` | `<dl>` of big values and small labels; `columns` 2/3/4 |
+| KeyValueList | `key-value-list/` | `<dl>` rows; `layout` inline/stacked |
+| Timeline | `timeline/` | `<ol>` with a rail; `title` is a ReactNode |
+| TabNav | `tab-nav/` | `<nav>` of links with `aria-current`; tabs are pages; `actions` slot |
+| ViewToggle | `view-toggle/` | Segmented links (grid / list) |
+| EmptyState | `empty-state/` | Icon, heading, text and one action for empty listings |
 | DefaultLink | `lib/link.tsx` | Plain `<a>` fallback for every `linkComponent` prop; exports `LinkComponent`, `LinkComponentProps` |
 
 Removed: `Image` (replaced by `ImageMedia.component`), `Container` / `GridContainer` (replaced by `GridRowContainer` + `GridColumnContainer` + `Section`), the `Carousel` alias, Tag `xsmall`, Select `isEmpty`.
@@ -430,9 +439,9 @@ Two scroll effects, both off or reduced under `prefers-reduced-motion`:
 
 Rules: use `Reveal` for scroll-in effects instead of writing `motion.*` props or keyframes per section, so timing stays the same everywhere. `Reveal` is a client component; the sections that use it stay server components. Do not use it on the hero, the page banner or anything else in the first screen. Other Motion animations go in a `"use client"` component.
 
-### Next Components to Build (priority order)
+### Site data and routes
 
-1. `Badge` — status indicator variant (distinct from Tag)
+Sample content is typed TS in `apps/web/app/data/` (crafts, members, works, insights, plus `queries.ts`, `profile.ts`, `filters.ts`). Routes, app cards, profile components and redirects: `DESIGN.md` §3.3.
 
 ---
 

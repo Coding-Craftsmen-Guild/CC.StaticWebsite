@@ -5,6 +5,7 @@ import "../styles/globals.css";
 import { Footer, FooterColumn, FooterLogo, FooterText, FooterLinks, FooterCopyright } from "@repo/ui";
 import { ContactDialogProvider } from "./components/contact-dialog";
 import { SiteHeader } from "./components/site-header";
+import SmoothScroll from "./components/smooth-scroll";
 import GuildEmblem from "./components/guild-emblem";
 import { crafts } from "./data/queries";
 
@@ -57,6 +58,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <SmoothScroll />
         <SiteHeader />
         <ContactDialogProvider>
           <main id="main" className="-mt-header">{children}</main>

@@ -26,7 +26,7 @@
 
   /* Decorative edge: card outlines, row dividers, avatar rings. Not for controls. */
   --color-hairline: #dcd7ec;
-  --surface-lines-veil: rgb(255 255 255 / 0.8);
+  --surface-lines-image: url("/imagery/surface-lines-light.webp");
 
   /* Focus outline: >= 3:1 on every surface */
   --color-focus: #4A2D9C;
@@ -251,17 +251,17 @@
   mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
 }
 
-/* Plain page rows (GridRowContainer without media) carry a faint drawing of
-   flowing lines over their surface colour. The image holds only the lines, in
-   black on transparent, so the colour stays the row's token. The veil is a wash
-   of the surface colour over the lines: none in dark, most of it in light,
-   where black lines would otherwise be too strong. */
+/* Plain page rows (GridRowContainer without media) show a line texture over
+   their own surface colour. The images are transparent overlays cut from the
+   artwork at full resolution: in dark, black and white at the exact alpha that
+   gives the artwork back over its base tone; in light, the same lines in brand
+   purple at 30%. So the texture works on both surface shades of each theme.
+   Repeated at half the 1254px artwork size so the lines stay fine. */
 @utility surface-lines {
-  background-image:
-    linear-gradient(var(--surface-lines-veil), var(--surface-lines-veil)),
-    url("/imagery/surface-lines.webp");
-  background-size: cover;
-  background-position: center;
+  background-image: var(--surface-lines-image);
+  background-size: 627px 627px;
+  background-repeat: repeat;
+  background-position: center top;
 }
 
 @layer utilities {
@@ -382,7 +382,7 @@
   --color-border: #7a6eb0;
   --color-border-strong: #D8B564;
   --color-hairline: rgb(255 255 255 / 0.09);
-  --surface-lines-veil: transparent;
+  --surface-lines-image: url("/imagery/surface-lines.webp");
   --color-focus: #D8B564;
   --color-field: #2E2652;
 

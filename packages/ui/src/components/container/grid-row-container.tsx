@@ -27,6 +27,8 @@ interface GridRowContainerProps {
   bgColor?: VariantProps<typeof gridRowContainerVariants>["bgColor"];
   border?: VariantProps<typeof gridRowContainerVariants>["border"];
   media?: MediaProp;
+  /** The line texture of a plain row (a `bgColor`, no `media`). Default true; the footer turns it off. */
+  texture?: boolean;
   className?: string;
   children: React.ReactNode;
 }
@@ -35,6 +37,7 @@ const GridRowContainer: React.FC<GridRowContainerProps> = ({
   bgColor,
   border,
   media,
+  texture = true,
   className,
   children,
 }) => {
@@ -46,7 +49,7 @@ const GridRowContainer: React.FC<GridRowContainerProps> = ({
         gridRowContainerVariants({ bgColor, border }),
         media && "overflow-clip",
         // A plain surface gets the line drawing (surface-lines in theme.css); media rows have their own picture.
-        !media && bgColor && bgColor !== "none" && "surface-lines",
+        texture && !media && bgColor && bgColor !== "none" && "surface-lines",
       )}
       {...(media ? { "data-has-background": true } : {})}
     >

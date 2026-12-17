@@ -12,7 +12,7 @@ const Footer: React.FC<FooterProps> = ({
 }) => {
   return (
     <footer>
-      <GridRowContainer bgColor={"background"} border={"top"} className={cn("py-xl gap-y-xl sm:gap-x-md", className)}>
+      <GridRowContainer bgColor={"background"} border={"top"} texture={false} className={cn("py-xl gap-y-xl sm:gap-x-md", className)}>
         {children}
       </GridRowContainer>
     </footer>

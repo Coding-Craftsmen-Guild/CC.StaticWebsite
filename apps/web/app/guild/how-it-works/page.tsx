@@ -6,6 +6,8 @@ import TextImageSection from "../../components/sections/text-image-section";
 import TextBackgroundSection from "../../components/sections/text-background-section";
 import PeopleSection from "../../components/sections/people-section";
 import ContactSection from "../../components/sections/contact-section";
+import RowStack, { faqRow, stepsRow, type RowStackRow } from "../../components/row-stack";
+import { pageSections } from "../../data/page-sections";
 import { networkContent, contactContent } from "../../data/page-content";
 import content from "./content.json";
 import { howItWorksSections } from "./how-it-works-sections";
@@ -13,19 +15,20 @@ import { howItWorksSections } from "./how-it-works-sections";
 const { bgImage: _ni, ...networkProps } = networkContent;
 const { bgImage: _co, ...contactProps } = contactContent;
 
-const networkMedia: MediaProp = {
-  kind: "image",
-  component: ({ className }) => (
-    <NextImage fill className={className} src={networkContent.bgImage} alt="" />
-  ),
-};
-
 const contactMedia: MediaProp = {
   kind: "image",
   component: ({ className }) => (
     <NextImage fill className={className} src={contactContent.bgImage} alt="" />
   ),
 };
+
+const copy = pageSections.howItWorks;
+
+const rows: RowStackRow[] = [
+  stepsRow("steps", copy.steps, copy.steps.steps, copy.steps.cta),
+  { key: "people", content: <PeopleSection {...networkProps} /> },
+  faqRow("faq", copy.faq, copy.faq.items),
+];
 
 export default function HowItWorksPage() {
   return (
@@ -40,11 +43,7 @@ export default function HowItWorksPage() {
         return <TextBackgroundSection key={index} {...props} />;
       })}
 
-      <GridRowContainer bgColor="background" media={networkMedia} border="top">
-        <GridColumnContainer colSpan={12}>
-          <PeopleSection {...networkProps} />
-        </GridColumnContainer>
-      </GridRowContainer>
+      <RowStack rows={rows} images={[networkContent.bgImage]} />
 
       <GridRowContainer bgColor="background" border="top" media={contactMedia}>
         <GridColumnContainer colSpan={12}>

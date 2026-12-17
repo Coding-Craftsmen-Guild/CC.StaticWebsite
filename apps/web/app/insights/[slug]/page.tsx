@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
-import { Avatar, Card, GridColumnContainer, GridRowContainer, Section, cn } from "@repo/ui";
+import { Avatar, Card, GridColumnContainer, GridRowContainer, Section, StatList, cn } from "@repo/ui";
 import ArticleBody from "../../components/article-body";
 import CardGrid from "../../components/card-grid";
 import InsightCard from "../../components/cards/insight-card";
 import CraftsmanContactSection from "../../components/sections/craftsman-contact-section";
+import { imageMedia } from "../../components/row-stack";
 import ListingSection from "../../components/sections/listing-section";
 import StandardBannerSection from "../../components/sections/standard-banner";
 import { formatDate, getCraft, getInsight, getMember, getRelatedInsights, insights } from "../../data/queries";
+import { rowImages } from "../../data/imagery";
 
 interface InsightPageProps {
   params: Promise<{ slug: string }>;
@@ -93,8 +95,23 @@ export default async function InsightPage({ params }: InsightPageProps) {
         </GridColumnContainer>
       </GridRowContainer>
 
+      {craft && (
+        <GridRowContainer bgColor="background" border="top" media={imageMedia(rowImages[2] ?? "")}>
+          <GridColumnContainer colSpan={12}>
+            <ListingSection
+              tag="From the craft"
+              heading={`${craft.name} in figures`}
+              text={craft.sections.numbers}
+              link={{ label: `Explore ${craft.name}`, href: `/crafts/${craft.slug}` }}
+            >
+              <StatList items={craft.credentials} />
+            </ListingSection>
+          </GridColumnContainer>
+        </GridRowContainer>
+      )}
+
       {related.length > 0 && (
-        <GridRowContainer bgColor="background" border="top">
+        <GridRowContainer bgColor="background-elevated" border="top">
           <GridColumnContainer colSpan={12}>
             <ListingSection tag="Keep reading" heading="More insights" link={{ label: "All insights", href: "/insights" }}>
               <CardGrid>

@@ -2,7 +2,18 @@ import { crafts } from "./crafts";
 import { insights } from "./insights";
 import { members } from "./members";
 import { works } from "./works";
-import type { Availability, Craft, CraftSlug, Insight, Member, Work } from "./types";
+import type {
+  Availability,
+  Craft,
+  CraftCertification,
+  CraftSlug,
+  CraftTechnology,
+  Insight,
+  Member,
+  Stat,
+  Testimonial,
+  Work,
+} from "./types";
 
 /** Lookups over the sample data. Pages call these instead of filtering arrays themselves. */
 
@@ -42,6 +53,110 @@ const getRelatedInsights = (insight: Insight, limit = 3) =>
     ...insights.filter((i) => i.slug !== insight.slug && i.craft !== insight.craft),
   ].slice(0, limit);
 
+/** A client quote with the crafts it speaks for. */
+interface TaggedTestimonial extends Testimonial {
+  crafts: CraftSlug[];
+  /** The work it came from, when there is one. */
+  work?: Pick<Work, "slug" | "title">;
+}
+
+/**
+ * Quotes about a craft: from works that used it (tagged with every craft on the work),
+ * then from its members' profiles (tagged with the craft). The same quote appears once.
+ */
+const getTestimonialsByCraft = (craft: CraftSlug): TaggedTestimonial[] => {
+  const fromWorks = getWorksByCraft(craft).flatMap((w) =>
+    w.testimonial ? [{ ...w.testimonial, crafts: w.crafts, work: { slug: w.slug, title: w.title } }] : []
+  );
+  const fromMembers = getMembersByCraft(craft).flatMap((m) =>
+    m.testimonials.map((t) => ({ ...t, crafts: [craft] }))
+  );
+  const seen = new Set<string>();
+  return [...fromWorks, ...fromMembers].filter((t) => {
+    if (seen.has(t.text)) return false;
+    seen.add(t.text);
+    return true;
+  });
+};
+
+/** Whole years since the earliest year in the member's experience, at the given year. */
+const yearsInPractice = (member: Member, now = new Date().getUTCFullYear()): number => {
+  const years = member.experience
+    .flatMap((e) => e.period.match(/\d{4}/g) ?? [])
+    .map(Number);
+  return years.length > 0 ? Math.max(1, now - Math.min(...years)) : 0;
+};
+
+/* ── Guild-wide aggregates, for listing and guild pages ───── */
+
+/** Every client quote in the guild, each once, tagged with its crafts. */
+const getAllTestimonials = (): TaggedTestimonial[] => {
+  const seen = new Set<string>();
+  return crafts
+    .flatMap((craft) => getTestimonialsByCraft(craft.slug))
+    .filter((t) => {
+      if (seen.has(t.text)) return false;
+      seen.add(t.text);
+      return true;
+    });
+};
+
+/** Members with their years in practice, longest first. */
+const getTenure = (list: Member[] = members) =>
+  list.map((member) => ({ member, years: yearsInPractice(member) })).sort((a, b) => b.years - a.years);
+
+const countIn = (detail?: string) => Number(detail?.match(/\d+/)?.[0] ?? 0);
+
+/** Industries across every craft: the highest weight wins and project counts add up. */
+const getGuildIndustries = (): CraftTechnology[] => {
+  const merged = new Map<string, { weight: CraftTechnology["weight"]; count: number }>();
+  for (const item of crafts.flatMap((craft) => craft.industries)) {
+    const current = merged.get(item.name);
+    merged.set(item.name, {
+      weight: current && current.weight > item.weight ? current.weight : item.weight,
+      count: (current?.count ?? 0) + countIn(item.detail),
+    });
+  }
+  return [...merged].map(([name, { weight, count }]) => ({
+    name,
+    weight,
+    detail: count > 0 ? `${count} projects` : undefined,
+  }));
+};
+
+/** Core and regular tools across every craft (weight 2 and 3), each once. */
+const getGuildTechnologies = (): CraftTechnology[] => {
+  const merged = new Map<string, CraftTechnology["weight"]>();
+  for (const item of crafts.flatMap((craft) => craft.technologies)) {
+    if (item.weight < 2) continue;
+    merged.set(item.name, Math.max(merged.get(item.name) ?? 1, item.weight) as CraftTechnology["weight"]);
+  }
+  return [...merged].map(([name, weight]) => ({ name, weight }));
+};
+
+/** Certifications and partnerships across every craft, each once. */
+const getGuildCertifications = (): CraftCertification[] => [
+  ...new Map(crafts.flatMap((craft) => craft.certifications).map((c) => [c.name, c])).values(),
+];
+
+/** Each client once, with its industry and the number of published works. */
+const getClients = (list: Work[] = works) => {
+  const clients = new Map<string, { name: string; industry: string; works: number }>();
+  for (const work of list) {
+    const current = clients.get(work.client);
+    clients.set(work.client, { name: work.client, industry: work.industry, works: (current?.works ?? 0) + 1 });
+  }
+  return [...clients.values()];
+};
+
+/** Headline figures for the whole guild, computed from the sample data. */
+const getGuildFigures = (): Stat[] => [
+  { value: String(members.length), label: "Senior craftsmen" },
+  { value: String(getTenure().reduce((sum, t) => sum + t.years, 0)), label: "Years of combined practice" },
+  { value: String(crafts.length), label: "Crafts under one roof" },
+  { value: String(getClients().length), label: "Clients with published work" },
+];
+
 const availabilityLabel: Record<Availability, string> = {
   available: "Available for work",
   limited: "Limited availability",
@@ -67,7 +182,13 @@ export {
   crafts,
   firstName,
   formatDate,
+  getAllTestimonials,
+  getClients,
   getCraft,
+  getGuildCertifications,
+  getGuildFigures,
+  getGuildIndustries,
+  getGuildTechnologies,
   getInsight,
   getInsightsByAuthor,
   getInsightsByCraft,
@@ -76,6 +197,8 @@ export {
   getMembersByCraft,
   getRelatedInsights,
   getRelatedWorks,
+  getTenure,
+  getTestimonialsByCraft,
   getWork,
   getWorksByCraft,
   getWorksByMember,
@@ -83,4 +206,6 @@ export {
   isCraftSlug,
   members,
   works,
+  yearsInPractice,
 };
+export type { TaggedTestimonial };

@@ -22,6 +22,55 @@ interface Craft {
   includes: string[];
   responsibilities: string[];
   image: string;
+  /** One keyword-rich paragraph under each section heading of the craft page. */
+  sections: CraftSectionCopy;
+  /** Four headline figures: hours, years, engagements and one figure the craft is known for. */
+  credentials: Stat[];
+  /** The craft's toolbox. Weight 3 is the core, 1 an occasional tool. */
+  technologies: CraftTechnology[];
+  /** Measured results the craft holds itself to, as 0–100 bars. */
+  benchmarks: { heading: string; items: CraftBenchmark[] };
+  /** Industries the craft has served. Weight 3 is where most work happened; `detail` counts it, e.g. "14 projects". */
+  industries: CraftTechnology[];
+  /** Certifications held by the craft's members and the platforms the guild partners with. */
+  certifications: CraftCertification[];
+  /** How the craft works, in four steps, with an optional link to a page that goes deeper. */
+  method: {
+    heading: string;
+    steps: Array<{ title: string; description: string }>;
+    cta?: { text: string; label: string; href: string };
+  };
+}
+
+interface CraftCertification {
+  name: string;
+  /** Who issues it, or "Partner" for a partnership. */
+  issuer: string;
+}
+
+interface CraftSectionCopy {
+  numbers: string;
+  toolbox: string;
+  method: string;
+  craftsmen: string;
+  works: string;
+  insights: string;
+  credentials: string;
+  testimonials: string;
+}
+
+interface CraftTechnology {
+  name: string;
+  weight: 1 | 2 | 3;
+  /** Short note, e.g. "40k hrs". */
+  detail?: string;
+}
+
+interface CraftBenchmark {
+  label: string;
+  /** 0–100, the bar length. */
+  value: number;
+  display: string;
 }
 
 type Availability = "available" | "limited" | "booked";
@@ -157,7 +206,11 @@ export type {
   ActivityEntry,
   Availability,
   Craft,
+  CraftBenchmark,
+  CraftCertification,
+  CraftSectionCopy,
   CraftSlug,
+  CraftTechnology,
   ExperienceEntry,
   Insight,
   InsightBlock,

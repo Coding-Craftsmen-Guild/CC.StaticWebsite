@@ -1,0 +1,66 @@
+import { cn } from "../../lib/utils";
+
+interface MeterListItem {
+  label: string;
+  /** 0–100. Sets the bar length, rounded to 5%. */
+  value: number;
+  /** The figure shown, e.g. "99.98%" or "4.8 / 5". */
+  display: string;
+}
+
+interface MeterListProps {
+  items: MeterListItem[];
+  className?: string;
+}
+
+// Bar lengths in 5% steps, so every class is a static string Tailwind can find.
+const fillWidths: Record<number, string> = {
+  0: "w-0",
+  1: "w-1/20",
+  2: "w-2/20",
+  3: "w-3/20",
+  4: "w-4/20",
+  5: "w-5/20",
+  6: "w-6/20",
+  7: "w-7/20",
+  8: "w-8/20",
+  9: "w-9/20",
+  10: "w-10/20",
+  11: "w-11/20",
+  12: "w-12/20",
+  13: "w-13/20",
+  14: "w-14/20",
+  15: "w-15/20",
+  16: "w-16/20",
+  17: "w-17/20",
+  18: "w-18/20",
+  19: "w-19/20",
+  20: "w-full",
+};
+
+const toStep = (value: number) => Math.round(Math.min(100, Math.max(0, value)) / 5);
+
+/**
+ * Figures with a bar: a label and value over a hairline track with a thin accent fill.
+ * A `<dl>`; the bar is decorative, the value carries the meaning.
+ */
+const MeterList: React.FC<MeterListProps> = ({ items, className }) => {
+  return (
+    <dl className={cn("flex flex-col gap-md", className)}>
+      {items.map((item) => (
+        <div key={item.label} className="flex flex-col gap-xs">
+          <div className="flex items-baseline justify-between gap-sm">
+            <dt className="text-sm text-foreground-light">{item.label}</dt>
+            <dd className="text-xl font-light text-foreground">{item.display}</dd>
+          </div>
+          <div aria-hidden="true" className="h-2xs w-full rounded-sm bg-hairline">
+            <div className={cn("h-full rounded-sm bg-brand-primary", fillWidths[toStep(item.value)])} />
+          </div>
+        </div>
+      ))}
+    </dl>
+  );
+};
+
+export { MeterList };
+export type { MeterListProps, MeterListItem };

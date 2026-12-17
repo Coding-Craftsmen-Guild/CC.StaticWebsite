@@ -393,6 +393,11 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | StatList | `stat-list/` | `<dl>` of big values and small labels; `columns` 2/3/4 |
 | KeyValueList | `key-value-list/` | `<dl>` rows; `layout` inline/stacked |
 | Timeline | `timeline/` | `<ol>` with a rail; `title` is a ReactNode |
+| TechCloud | `tech-cloud/` | Weighted word cloud (`weight` 1–3 sets size and tone); `<ul aria-label>` |
+| MeterList | `meter-list/` | `<dl>` of labelled values with a thin accent bar (0–100, 5% steps) |
+| StepList | `step-list/` | Numbered `<ol>` of steps; `columns` 2/3/4 |
+| LogoWall | `logo-wall/` | Grid of bordered cells (mark, name, detail) for certifications, partner badges and client logos; `columns` 3/4/6 |
+| FaqList | `faq-list/` | Native `<details>` accordion; `as` heading level |
 | TabNav | `tab-nav/` | `<nav>` of links with `aria-current`; tabs are pages; `actions` slot |
 | ViewToggle | `view-toggle/` | Segmented links (grid / list) |
 | EmptyState | `empty-state/` | Icon, heading, text and one action for empty listings |
@@ -441,7 +446,7 @@ Rules: use `Reveal` for scroll-in effects instead of writing `motion.*` props or
 
 ### Site data and routes
 
-Sample content is typed TS in `apps/web/app/data/` (crafts, members, works, insights, plus `queries.ts`, `profile.ts`, `filters.ts`). Routes, app cards, profile components and redirects: `DESIGN.md` §3.3.
+Sample content is typed TS in `apps/web/app/data/` (crafts, members, works, insights, `discovery.ts` for the `/discovery` page, plus `queries.ts`, `profile.ts`, `filters.ts`, `imagery.ts`). Row copy for the listing, guild and contact pages is in `data/page-sections.ts`; guild-wide aggregates (figures, tenure, industries, certifications, clients, testimonials) are in `queries.ts`. Long pages alternate plain and image rows with `RowStack` (`apps/web/app/components/row-stack/`); build shared rows with its `statsRow`, `stepsRow`, `testimonialsRow` and `faqRow`, and two side-by-side cards with `CardPair`. Keep the row before contact plain (`start="media"` when the stack follows a plain row). Routes, app cards, profile components and redirects: `DESIGN.md` §3.3.
 
 ---
 

@@ -15,9 +15,11 @@ import {
 import CardGrid from "../../components/card-grid";
 import WorkCard from "../../components/cards/work-card";
 import CraftsmanContactSection from "../../components/sections/craftsman-contact-section";
+import { imageMedia } from "../../components/row-stack";
 import ListingSection from "../../components/sections/listing-section";
 import StandardBannerSection from "../../components/sections/standard-banner";
 import { getCraft, getMembers, getRelatedWorks, getWork, works } from "../../data/queries";
+import { rowImages } from "../../data/imagery";
 
 interface WorkPageProps {
   params: Promise<{ slug: string }>;
@@ -140,7 +142,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
       </GridRowContainer>
 
       {work.results.length > 0 && (
-        <GridRowContainer bgColor="background" border="top">
+        <GridRowContainer bgColor="background" border="top" media={imageMedia(rowImages[0] ?? "")}>
           <GridColumnContainer colSpan={12}>
             <Section py="2xl" className="gap-y-lg">
               <GridColumnContainer colSpan={12} className="flex flex-col gap-md">

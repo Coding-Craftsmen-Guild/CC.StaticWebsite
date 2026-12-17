@@ -295,6 +295,11 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 | `StatList` | `stat-list/` | `columns` 2 · 3 · 4 (default 3) | `items[] {label, value}` | `<dl>`: value `text-4xl font-light`, label as an uppercase `text-2xs tracking-label text-muted`; each item has a `border-l border-hairline` |
 | `KeyValueList` | `key-value-list/` | `layout` inline · stacked (default inline) | `items[] {label, value: ReactNode}` | `<dl>` rows with a `border-hairline` bottom rule, `text-sm`; label muted, value foreground |
 | `Timeline` | `timeline/` | none | `items[] {title: ReactNode, subtitle?, meta?, description?}`, `as?` (default h3) | `<ol>` with a hairline rail and a dot per entry; title heading, muted meta. Used for experience and activity |
+| `TechCloud` | `tech-cloud/` | `techCloudTermVariants` weight 1 · 2 · 3 | `items[] {name, weight, detail?}`, `label`, `weightLabels?` | Centered, wrapping `<ul aria-label>` of terms sized by weight: 1 `text-base text-muted`, 2 `text-xl text-foreground-light`, 3 `text-3xl text-foreground`, all light. The weight is read out by an sr-only label; `detail` is an uppercase `text-2xs tracking-label text-muted` line |
+| `MeterList` | `meter-list/` | none | `items[] {label, value 0–100, display}` | `<dl>`: label `text-sm text-foreground-light`, display value `text-xl font-light`, then an aria-hidden `h-2xs bg-hairline` track with a `bg-brand-primary` fill, in 5% steps (`w-1/20` … `w-full`) |
+| `StepList` | `step-list/` | `columns` 2 · 3 · 4 (default 4) | `items[] {title, description}`, `as?` (h3 · h4, default h3) | `<ol>` grid; each step has a top hairline, an aria-hidden "01" number (`text-sm tracking-label text-brand-primary`), a `text-xl` heading and a `text-sm` paragraph |
+| `LogoWall` | `logo-wall/` | `columns` 3 · 4 · 6 (default 3; 2 below `md`) | `items[] {name, detail?, mark?}`, `label` (aria-label) | `<ul>` grid of `rounded-sm border border-hairline p-md` cells: aria-hidden `mark` in `text-brand-primary`, name `text-xs uppercase tracking-label`, detail `text-xs text-muted`. One component for certifications, partner badges and client logos |
+| `FaqList` | `faq-list/` | none | `items[] {question, answer}`, `as?` (h3 · h4, default h3) | Native `<details>` per item with a `border-hairline` bottom rule; the summary (`min-h-control-lg`, marker hidden) holds the heading and a ChevronDown that turns on open; answer `text-sm` at `max-w-measure` |
 | `TabNav` | `tab-nav/` | link: current / not | `items[] {label, href, current?}`, `label`, `actions?`, `linkComponent?` | `<nav aria-label>` of links (tabs are pages, not a tablist); current link gets `aria-current="page"`, foreground text and a `border-brand-primary` underline; scrolls sideways on narrow screens; `actions` sit at the end |
 | `ViewToggle` | `view-toggle/` | link: current / not | `options[] {label, href, icon?, current?}`, `label`, `linkComponent?` | Segmented group of links (`aria-current` on the current one); icon-only options keep `label` as their accessible name |
 | `EmptyState` | `empty-state/` | none | `title`, `description?`, `icon?`, `action?`, `as?` (default h2) | Centered message for an empty listing: icon, heading, muted text, one action |
@@ -344,10 +349,13 @@ The site is static: sample content lives in typed TS files, with no CMS or backe
 
 | Path | Holds |
 |---|---|
-| `data/types.ts` | `Craft`, `Member` (with an optional `MemberProfile`), `Work`, `Insight` and the profile block types |
-| `data/crafts.ts`, `members.ts`, `works.ts`, `insights.ts` | 7 crafts (Software, Cloud, Intelligence, Native, Experience, Delivery, Digital Consultancy), 9 members, 9 works, 8 insights. Images are picsum placeholders |
-| `data/queries.ts` | Lookups and relations: by slug, by craft, by member, related works and insights |
+| `data/types.ts` | `Craft` (with `industries`, `certifications` `{name, issuer}` and an optional `method.cta`), `Member` (with an optional `MemberProfile`), `Work`, `Insight` and the profile block types |
+| `data/crafts.ts`, `members.ts`, `works.ts`, `insights.ts` | 7 crafts (Software, Cloud, Intelligence, Native, Experience, Delivery, Digital Consultancy), 35 members (5 per craft), 18 works, 23 insights. Images are picsum placeholders |
+| `data/queries.ts` | Lookups and relations: by slug, by craft, by member, related works and insights. `getTestimonialsByCraft(craft)` collects work testimonials (tagged with the work's crafts) and member testimonials (tagged with that craft), deduped; `yearsInPractice(member)` counts from the earliest year in the member's experience. Guild-wide aggregates for the listing pages: `getAllTestimonials`, `getTenure(members)` (years per member, longest first), `getGuildIndustries` (industries weighted by project count), `getGuildTechnologies`, `getGuildCertifications` (deduped, partners included), `getClients` and `getGuildFigures` (the headline `Stat[]`) |
+| `data/page-sections.ts` | `pageSections`: the copy for every row the listing and guild pages add (home, crafts, works, insights, members, guild, philosophy, how-it-works, contact): `SectionCopy` (tag, heading, text), `Step` and `Question` lists, CTAs. Also `industryWeightLabels` for industry `TechCloud`s |
+| `data/discovery.ts` | All copy for `/discovery`: banner, fit cards, figures, process steps, deliverables, engagement options and FAQ |
 | `data/profile.ts` | `defaultProfile` (the layout for members without their own), `getProfile`, `tabHref`, `tabLabel` |
+| `data/imagery.ts` | `rowImages`: the `/imagery/` photos that `RowStack` and detail pages use for image rows |
 | `data/filters.ts` | `searchParams` helpers: `param`, `craftParam`, `withQuery`, `craftFilterOptions` |
 
 App components (default export, `index.ts` barrel):
@@ -355,6 +363,10 @@ App components (default export, `index.ts` barrel):
 | Component | Use |
 |---|---|
 | `cards/craft-card`, `work-card`, `insight-card`, `member-card` | One card per content type, built from `Card` + `CardImage` / `Avatar` + `CardContent` + `CardCtaLink stretched`. `MemberCard` has a `layout` grid · list variant |
+| `row-stack` | `RowStack({rows: {key, content}[], images, start?})` puts each row in a `GridRowContainer border="top"` and alternates a plain `background-elevated` row with a `background` row whose `media` is the next image (`start` "plain" by default). `imageMedia(src)` returns one cached `MediaProp` per image for rows built by hand. `page-rows.tsx` builds the rows pages share, each a `ListingSection` with the copy: `statsRow(key, copy, stats, below?)` (`StatList`, optional visual under it), `stepsRow(key, copy, steps, cta?)` (`StepList`, optional line + button), `testimonialsRow(key, copy, testimonials, label)` (`TestimonialCarousel`) and `faqRow(key, copy, questions)` (`FaqList`) |
+| `card-pair` | `CardPair({items: [{key, title, content}, {…}]})`: two `Card`s side by side from `lg` (h3 title + content), each a `Reveal`. Used for the toolbox and clients rows and the members tenure meters |
+| `people-carousel` | The home `Carousel3D` of craftsman Cards (Avatar, h3, role, bio, "Explore profile"); `toPerson(member)` maps a `Member`. Used by `PeopleSection` and the craft page |
+| `testimonial-carousel` | `Carousel3D` of testimonial Cards: quote, Avatar + name + title, and a `ChipList` of the crafts it is tagged with (links to the craft pages). Used by the craft page and `/discovery` |
 | `card-grid` | `<ul>` 12-col grid; `columns` 1 · 2 · 3; each `<li>` is a `Reveal` staggered by column, and `*:flex-1` makes every card fill its cell |
 | `filter-bar` | `ChipList` of craft filter links (`?craft=`), with an `actions` slot (the members `ViewToggle`) |
 | `article-body` | Renders an insight's blocks (paragraph, h2, list, quote) at `max-w-measure` |
@@ -368,12 +380,16 @@ Routes:
 
 | Route | Rendering | Content |
 |---|---|---|
-| `/crafts`, `/crafts/[slug]` | static | Craft grid; craft page with scope, its members, works, insights, contact |
-| `/works`, `/works/[slug]` | listing dynamic (`?craft=`), detail static | Case studies; detail = challenge / approach / outcome, engagement `KeyValueList`, team, `StatList` results, related works, contact with the lead |
-| `/insights`, `/insights/[slug]` | listing dynamic (`?craft=`), detail static | Blog posts; detail = article body, author card, related insights, contact with the author |
-| `/members` | dynamic (`?craft=`, `?view=grid·list`) | Directory with filters and the grid / list toggle |
+| `/crafts/[slug]` | static | Banner, then a `RowStack` of: what it covers (CheckList card); "By the numbers" (`StatList` of `credentials` beside a `Card` with the `benchmarks` `MeterList`); toolbox (two Cards side by side: "Technologies" and "Industries served" `TechCloud`s); method (`StepList`, plus the `method.cta` line and button when set: Delivery links to `/discovery`); credentials (`LogoWall` of `certifications`, partners with a handshake mark, then a `LogoWall` of clients from the craft's works); craftsmen (`PeopleCarousel` beside a "Years in the craft" `MeterList` Card); testimonials (`TestimonialCarousel` of `getTestimonialsByCraft`); works; insights; then contact. Each row's lead paragraph is in `craft.sections` |
+| `/discovery` | static | Delivery's discovery offer (breadcrumb Home › Delivery › Discovery): banner with "Book a discovery call", then a `RowStack` of who it is for, figures, the four timed steps, deliverables, the team (`PeopleCarousel`), proof (`TestimonialCarousel` + client `LogoWall`), case studies, engagement options (three Cards + the call button) and a `FaqList`; then contact. Linked from the Delivery method row and the footer |
+| `/` (home) | static | Hero, crafts, people and the other home sections, then a `RowStack` (`start="media"`) of guild figures with a client `LogoWall`, and the three latest insights (`CardGrid` of `InsightCard`, "All insights" link); then contact |
+| `/crafts` | static | Banner, then a `RowStack` of: the craft grid; guild figures; toolbox (`CardPair` of technology and industry `TechCloud`s); how the crafts combine (`StepList`); testimonials; credentials (certification and client `LogoWall`s); FAQ; then contact |
+| `/guild`, `/guild/philosophy`, `/guild/how-it-works` | static | The history sections, then a `RowStack` (`start="media"`): Guild = figures, credentials (industry `TechCloud` over a certification `LogoWall`); Philosophy = standards (one benchmark per craft as a `MeterList`), `PortfolioSection`, testimonials, FAQ; How it works = steps with a contact CTA, `PeopleSection`, FAQ; then contact |
+| `/works`, `/works/[slug]` | listing dynamic (`?craft=`), detail static | Listing `RowStack`: filtered works, results figures of the shown works, industries + clients (`CardPair`), testimonials of the shown works, the engagement process (`StepList` + CTA); rows with no data drop out. Case studies; detail = challenge / approach / outcome, engagement `KeyValueList`, team, `StatList` results on an image row, related works, contact with the lead |
+| `/insights`, `/insights/[slug]` | listing dynamic (`?craft=`), detail static | Listing `RowStack`: filtered posts, journal figures with a posts-per-craft `MeterList`, the authors `PeopleCarousel`. Blog posts; detail = article body, author card, the craft's figures on an image row, related insights, contact with the author |
+| `/members` | dynamic (`?craft=`, `?view=grid·list`) | Directory with filters and the grid / list toggle, then a `RowStack` of guild figures, tenure (`CardPair`: "Longest in practice" and "Combined years per craft" `MeterList`s, then a certification `LogoWall`), how teams form (`StepList`) and member testimonials |
 | `/members/[slug]`, `/members/[slug]/[tab]` | static, `dynamicParams = false` | Member micro-site; the first tab of the profile is at `/members/[slug]`, the others at their kind (`/works`, `/insights`, `/experience`, `/activity`) |
-| `/contact` | dynamic (`?member=`, `?type=`) | With a member: banner "Talk to {first}" and the form addressed to them; `type` preselects the subject |
+| `/contact` | dynamic (`?member=`, `?type=`) | With a member: banner "Talk to {first}" and the form addressed to them; `type` preselects the subject. After the form, a `RowStack` of what happens next (`StepList`), client testimonials and a FAQ |
 | `not-found.tsx` | static | Banner "This page is not in the guild" with Home and works links |
 
 `next.config.ts` redirects (308) `/portfolio(/:slug)` → `/works(/:slug)` and `/articles(/:slug)` → `/insights(/:slug)`. The listing pages are dynamic only because they read `searchParams`; a fully static export would need client-side filtering.
@@ -426,6 +442,8 @@ Horizontal page padding: `px-sm` (16px) below `md`, `px-md` (24px) from `md`. Co
 
 - **Home**: hero (`background` + video) → then sections alternate `background-elevated` (plain) and `background` (image media). Every section after the hero has `border="top"` (a foil rule, `rule-foil`).
 - **Guild**: banner (`background` + image) → alternating `TextImageSection` (`background-elevated`, image right/left alternating) and `TextBackgroundSection` (`background` + image, centered text), each with `border="top"` except the first one after the banner (no line under the banner, as under the home hero) → closing `ContactSection` on `background` + image (Philosophy adds `PortfolioSection` on elevated; How-it-works adds `PeopleSection` on background + image).
+- **Craft, work and insight pages**: banner (image) → plain → image → plain … → contact (image). Craft, listing and contact pages use `RowStack` to keep the order; detail pages pass `imageMedia(rowImages[n])` to their middle row. The row before contact is plain.
+- **Home and guild pages**: their own sections end on a plain row, so the added `RowStack` starts with an image row (`start="media"`) and has an even number of rows; How it works ends on an image row, so its stack starts plain and has an odd number. Either way the row before contact is plain.
 - Rule observed: **image/video media rows sit on `background`; plain rows sit on `background-elevated`.** Media rows are always dark-palette (see §1).
 
 ### 4.5 Heading hierarchy

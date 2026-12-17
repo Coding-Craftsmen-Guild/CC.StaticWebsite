@@ -1,4 +1,4 @@
-import { GridColumnContainer, GridRowContainer, Reveal, cn } from "@repo/ui";
+import { GridColumnContainer, GridRowContainer, LogoWall, Reveal, cn } from "@repo/ui";
 import type { MediaProp } from "@repo/ui";
 import NextImage from "next/image";
 import {
@@ -17,6 +17,12 @@ import PortfolioSection from "./components/sections/portfolio-section";
 import PeopleSection from "./components/sections/people-section";
 import ReviewsSection from "./components/sections/reviews-section";
 import ContactSection from "./components/sections/contact-section";
+import ListingSection from "./components/sections/listing-section";
+import CardGrid from "./components/card-grid";
+import InsightCard from "./components/cards/insight-card";
+import RowStack, { statsRow, type RowStackRow } from "./components/row-stack";
+import { pageSections } from "./data/page-sections";
+import { getClients, getGuildFigures, insights } from "./data/queries";
 
 const heroMedia: MediaProp = { kind: "video", src: heroContent.bgVideo };
 
@@ -35,7 +41,37 @@ const contactMedia: MediaProp = {
   component: ({ className} ) => <NextImage fill className={cn("object-cover", className)} src={contactContent.bgImage} alt="" />,
 };
 
+const latestInsights = [...insights].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+
 export default function Home() {
+  const copy = pageSections.home;
+  const proofRows: RowStackRow[] = [
+    statsRow(
+      "figures",
+      copy.figures,
+      getGuildFigures(),
+      <Reveal step={4}>
+        <LogoWall
+          label={copy.clients}
+          columns={6}
+          items={getClients().map((client) => ({ name: client.name, detail: client.industry }))}
+        />
+      </Reveal>,
+    ),
+    {
+      key: "insights",
+      content: (
+        <ListingSection {...copy.insights} link={{ label: "All insights", href: "/insights" }}>
+          <CardGrid>
+            {latestInsights.map((insight) => (
+              <InsightCard key={insight.slug} insight={insight} />
+            ))}
+          </CardGrid>
+        </ListingSection>
+      ),
+    },
+  ];
+
   const { bgVideo: _hv, ...heroProps } = heroContent;
   const { image: historyImage, ...historyProps } = historyContent;
   const { bgImage: _ci, ...craftsProps } = craftsContent;
@@ -91,6 +127,8 @@ export default function Home() {
           <PortfolioSection {...portfolioContent} />
         </GridColumnContainer>
       </GridRowContainer>
+
+      <RowStack rows={proofRows} images={["/imagery/watchmaking.webp"]} start="media" />
 
       <GridRowContainer bgColor="background" border="top" media={contactMedia}>
         <GridColumnContainer colSpan={12}>

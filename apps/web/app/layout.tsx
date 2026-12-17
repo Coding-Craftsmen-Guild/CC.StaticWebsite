@@ -94,6 +94,7 @@ export default function RootLayout({
               links={[
               { label: "Guild", href: "/guild" },
               { label: "Crafts", href: "/crafts" },
+              { label: "Discovery", href: "/discovery" },
               { label: "Works", href: "/works" },
               { label: "Members", href: "/members" },
               { label: "Insights", href: "/insights" },

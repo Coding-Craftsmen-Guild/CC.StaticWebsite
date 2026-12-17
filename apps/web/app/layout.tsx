@@ -2,14 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
 import NextLink from "next/link";
 import "../styles/globals.css";
-import {
-  Footer,
-  FooterColumn,
-  FooterLogo,
-  FooterText,
-  FooterLinks,
-  FooterCopyright,
-} from "@repo/ui";
+import { Footer, FooterColumn, FooterLogo, FooterText, FooterLinks, FooterCopyright } from "@repo/ui";
 import { SiteHeader } from "./components/site-header";
 import GuildEmblem from "./components/guild-emblem";
 import { crafts } from "./data/queries";
@@ -28,8 +21,7 @@ export const metadata: Metadata = {
     default: "The Coding Craftsman Guild",
     template: "%s | The Coding Craftsman Guild",
   },
-  description:
-    "A curated network of elite craftsmen specializing in software, cloud, design, and delivery.",
+  description: "A curated network of elite craftsmen specializing in software, cloud, design, and delivery.",
 };
 
 // Dark is the default theme. The value matches the dark --color-background
@@ -49,12 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${sora.variable}`}
-      data-theme="dark"
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${inter.variable} ${sora.variable}`} data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Reveal (motion) renders its hidden state into the HTML; without scripts, show the content. */}
@@ -62,7 +49,7 @@ export default function RootLayout({
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>
       </head>
-      <body className={`antialiased`}>
+      <body className="antialiased overflow-x-clip">
         <a
           href="#main"
           className="fixed top-0 left-xs z-60 -translate-y-full focus:translate-y-xs px-sm py-xs rounded-sm bg-surface-raised text-foreground focus:shadow-overlay transition-transform motion-reduce:transition-none"
@@ -77,53 +64,56 @@ export default function RootLayout({
           <FooterColumn colSpan={4}>
             <FooterLogo component={GuildEmblem} label="Coding Craftsman Guild" />
             <FooterText>
-              Engineered to last. A curated guild of senior practitioners
-              building at the frontier of their disciplines.
+              Engineered to last. A curated guild of senior practitioners building at the frontier of their disciplines.
             </FooterText>
             <FooterText>
-              Company Name LLC<br />
-              123 Main Street, Suite 100<br />
-              Cheyenne, WY 82001, USA<br />
+              Company Name LLC
+              <br />
+              123 Main Street, Suite 100
+              <br />
+              Cheyenne, WY 82001, USA
+              <br />
               US-based company registered in Wyoming
             </FooterText>
           </FooterColumn>
-            <FooterColumn colSpan={3}>
+          <FooterColumn colSpan={3}>
             <FooterLinks
               title="Navigate"
               linkComponent={NextLink}
               links={[
-              { label: "Guild", href: "/guild" },
-              { label: "Crafts", href: "/crafts" },
-              { label: "Discovery", href: "/discovery" },
-              { label: "Works", href: "/works" },
-              { label: "Members", href: "/members" },
-              { label: "Insights", href: "/insights" },
-              { label: "Contact", href: "/contact" },
+                { label: "Guild", href: "/guild" },
+                { label: "Crafts", href: "/crafts" },
+                { label: "Discovery", href: "/discovery" },
+                { label: "Works", href: "/works" },
+                { label: "Members", href: "/members" },
+                { label: "Insights", href: "/insights" },
+                { label: "Contact", href: "/contact" },
               ]}
             />
-            </FooterColumn>
-            <FooterColumn colSpan={3}>
+          </FooterColumn>
+          <FooterColumn colSpan={3}>
             <FooterLinks
               title="Crafts"
               linkComponent={NextLink}
-              links={crafts.map((craft) => ({ label: craft.name, href: `/crafts/${craft.slug}` }))}
+              links={crafts.map((craft) => ({
+                label: craft.name,
+                href: `/crafts/${craft.slug}`,
+              }))}
             />
-            </FooterColumn>
-            <FooterColumn colSpan={2}>
+          </FooterColumn>
+          <FooterColumn colSpan={2}>
             <FooterLinks
               title="Legal"
               linkComponent={NextLink}
               links={[
-              { label: "Privacy Policy", href: "#" },
-              { label: "Terms of Service", href: "#" },
+                { label: "Privacy Policy", href: "#" },
+                { label: "Terms of Service", href: "#" },
               ]}
             />
-            </FooterColumn>
-            <FooterColumn colSpan={12}>
-            <FooterCopyright>
-              &copy; {new Date().getFullYear()} Company Name. All rights reserved.
-            </FooterCopyright>
-            </FooterColumn>
+          </FooterColumn>
+          <FooterColumn colSpan={12}>
+            <FooterCopyright>&copy; {new Date().getFullYear()} Company Name. All rights reserved.</FooterCopyright>
+          </FooterColumn>
         </Footer>
       </body>
     </html>

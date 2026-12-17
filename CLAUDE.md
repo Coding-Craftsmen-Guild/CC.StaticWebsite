@@ -366,7 +366,7 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | Avatar | `avatar/` | `role="img"` span, image or initials; size and initials size set by consumer |
 | ProfileCard | `profile-card/` | Compact craftsman card: Avatar + name/role/bio; `as` heading (default h3) |
 | Breadcrumbs | `breadcrumbs/` | `items: {label, href?}[]`, `linkComponent?`; `<ol>`, last item `aria-current="page"` |
-| Carousel3D | `carousel/` | Swiper 3D coverflow + A11y; `autoplay` default false, pause button and reduced-motion handling when on; `label` |
+| Carousel3D | `carousel/` | Swiper 3D coverflow + A11y; `autoplay` default false, pause button and reduced-motion handling when on; `continuous` makes it a linear non-stop glide; `label` |
 | Code | `code/` | Minimal `<code>` wrapper |
 | Video | `video/` | HTML5 video wrapper; `controls` shows the player controls |
 | Background | `background/` | Absolute media overlay with `.background-filter`. `media: MediaProp`: video renders inline, image renders `media.component` with className injected |
@@ -390,13 +390,15 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | Badge | `badge/` | Status line with a dot; `tone` neutral/positive/accent; distinct from Tag |
 | Chip, ChipList | `chip/` | Bordered label for skills and filters; a link with `href`, `selected` sets `aria-current` |
 | AvatarGroup | `avatar-group/` | Row of Avatars with "+N" past `max`; people with `href` are links |
-| StatList | `stat-list/` | `<dl>` of big values and small labels; `columns` 2/3/4 |
+| StatList | `stat-list/` | `<dl>` of big values and small labels; `columns` 2/3/4; values count up |
+| CountUp | `count-up/` | Counts the first number in a string up once in view (prefix, suffix, decimals kept); sr-only final value; client |
 | KeyValueList | `key-value-list/` | `<dl>` rows; `layout` inline/stacked |
 | Timeline | `timeline/` | `<ol>` with a rail; `title` is a ReactNode |
-| TechCloud | `tech-cloud/` | Weighted word cloud (`weight` 1–3 sets size and tone); `<ul aria-label>` |
-| MeterList | `meter-list/` | `<dl>` of labelled values with a thin accent bar (0–100, 5% steps) |
+| TechCloud | `tech-cloud/` | The one word cloud (technologies, industries): names only, `weight` 1–3 sets size and tone, terms float; `detail` + `cta` in a hover/focus tooltip; `href` + `linkComponent` make terms links; `<ul aria-label>` |
+| MeterList | `meter-list/` | `<dl>` of labelled values with a thin accent bar (0–100, 5% steps); value counts up, bar grows in |
 | StepList | `step-list/` | Numbered `<ol>` of steps; `columns` 2/3/4 |
-| LogoWall | `logo-wall/` | Grid of bordered cells (mark, name, detail) for certifications, partner badges and client logos; `columns` 3/4/6 |
+| LogoWall | `logo-wall/` | Grid of bordered cells (mark, name, detail); `columns` 3/4/6. Not used by the app now |
+| LogoCarousel | `logo-carousel/` | Certifications, partners and clients: `Carousel3D continuous` of logo cells; `bleed` runs it full viewport width with faded edges |
 | FaqList | `faq-list/` | Native `<details>` accordion; `as` heading level |
 | TabNav | `tab-nav/` | `<nav>` of links with `aria-current`; tabs are pages; `actions` slot |
 | ViewToggle | `view-toggle/` | Segmented links (grid / list) |
@@ -428,6 +430,8 @@ const form = useZodForm(createContactFormSchema(subjectOptions), { defaultValues
 Inside `packages/ui`, form components read form state with `useFormState({ control })`, not `form.formState` from context: the React Compiler memoizes `<FormProvider {...form}>`, so state read through context goes stale.
 
 ### Motion
+
+Easing: `theme.css` makes every `transition-*` utility ease out (`cubic-bezier(0.25, 1, 0.5, 1)`, 250ms by default); Motion components take `EASE_OUT`, `ENTRANCE_SECONDS` and `STEP_SECONDS` from `packages/ui/src/lib/motion.ts`. `CountUp`, the `MeterList` bars, the `TechCloud` float and `Carousel3D continuous` are the other built-in animations.
 
 Two scroll effects, both off or reduced under `prefers-reduced-motion`:
 

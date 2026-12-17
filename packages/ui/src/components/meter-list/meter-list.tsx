@@ -1,4 +1,6 @@
 import { cn } from "../../lib/utils";
+import { CountUp } from "../count-up/count-up";
+import { MeterBar } from "./meter-bar";
 
 interface MeterListItem {
   label: string;
@@ -42,19 +44,21 @@ const toStep = (value: number) => Math.round(Math.min(100, Math.max(0, value)) /
 
 /**
  * Figures with a bar: a label and value over a hairline track with a thin accent fill.
- * A `<dl>`; the bar is decorative, the value carries the meaning.
+ * A `<dl>`; the bar is decorative, the value carries the meaning. Bars grow and values count up on first view.
  */
 const MeterList: React.FC<MeterListProps> = ({ items, className }) => {
   return (
     <dl className={cn("flex flex-col gap-md", className)}>
-      {items.map((item) => (
+      {items.map((item, index) => (
         <div key={item.label} className="flex flex-col gap-xs">
           <div className="flex items-baseline justify-between gap-sm">
             <dt className="text-sm text-foreground-light">{item.label}</dt>
-            <dd className="text-xl font-light text-foreground">{item.display}</dd>
+            <dd className="text-xl font-light text-foreground tabular-nums">
+              <CountUp value={item.display} step={Math.min(index, 5) as 0 | 1 | 2 | 3 | 4 | 5} />
+            </dd>
           </div>
           <div aria-hidden="true" className="h-2xs w-full rounded-sm bg-hairline">
-            <div className={cn("h-full rounded-sm bg-brand-primary", fillWidths[toStep(item.value)])} />
+            <MeterBar widthClassName={fillWidths[toStep(item.value)] ?? "w-0"} index={index} />
           </div>
         </div>
       ))}

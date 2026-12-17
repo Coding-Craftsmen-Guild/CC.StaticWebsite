@@ -1,4 +1,4 @@
-import { GridColumnContainer, GridRowContainer, LogoWall, Reveal, cn } from "@repo/ui";
+import { GridColumnContainer, GridRowContainer, LogoCarousel, Reveal, cn } from "@repo/ui";
 import type { MediaProp } from "@repo/ui";
 import NextImage from "next/image";
 import {
@@ -23,22 +23,29 @@ import InsightCard from "./components/cards/insight-card";
 import RowStack, { statsRow, type RowStackRow } from "./components/row-stack";
 import { pageSections } from "./data/page-sections";
 import { getClients, getGuildFigures, insights } from "./data/queries";
+import { clientLogos } from "./data/logos";
 
 const heroMedia: MediaProp = { kind: "video", src: heroContent.bgVideo };
 
 const craftsMedia: MediaProp = {
   kind: "image",
-  component: ({ className} ) => <NextImage fill className={cn("object-cover", className)} src={craftsContent.bgImage} alt="" />,
+  component: ({ className }) => (
+    <NextImage fill className={cn("object-cover", className)} src={craftsContent.bgImage} alt="" />
+  ),
 };
 
 const networkMedia: MediaProp = {
   kind: "image",
-  component: ({ className} ) => <NextImage fill className={cn("object-cover", className)} src={networkContent.bgImage} alt="" />,
+  component: ({ className }) => (
+    <NextImage fill className={cn("object-cover", className)} src={networkContent.bgImage} alt="" />
+  ),
 };
 
 const contactMedia: MediaProp = {
   kind: "image",
-  component: ({ className} ) => <NextImage fill className={cn("object-cover", className)} src={contactContent.bgImage} alt="" />,
+  component: ({ className }) => (
+    <NextImage fill className={cn("object-cover", className)} src={contactContent.bgImage} alt="" />
+  ),
 };
 
 const latestInsights = [...insights].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
@@ -51,10 +58,15 @@ export default function Home() {
       copy.figures,
       getGuildFigures(),
       <Reveal step={4}>
-        <LogoWall
+        <LogoCarousel
+          bleed
           label={copy.clients}
-          columns={6}
-          items={getClients().map((client) => ({ name: client.name, detail: client.industry }))}
+          items={clientLogos(
+            getClients().map((client) => ({
+              name: client.name,
+              detail: client.industry,
+            })),
+          )}
         />
       </Reveal>,
     ),

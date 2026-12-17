@@ -23,6 +23,11 @@ interface Carousel3DProps {
    */
   autoplay?: boolean;
   autoplaySpeed?: number;
+  /**
+   * Glide without stopping instead of stepping slide by slide: a slow linear scroll that loops
+   * forever, for logo rows. Needs `autoplay`; `autoplaySpeed` is then the ms per slide.
+   */
+  continuous?: boolean;
   /** Slides visible from `lg` up. One slide below `md`, at most two from `md`. */
   slidesPerView?: number;
   /** Accessible name for the carousel region. */
@@ -34,6 +39,7 @@ const Carousel3D: React.FC<Carousel3DProps> = ({
   children,
   autoplay = false,
   autoplaySpeed = 3000,
+  continuous = false,
   slidesPerView = 3,
   label = "Carousel",
   className,
@@ -60,7 +66,11 @@ const Carousel3D: React.FC<Carousel3DProps> = ({
     <section
       aria-roledescription="carousel"
       aria-label={label}
-      className={cn("w-full flex flex-col gap-sm [&_.swiper-wrapper]:items-center", className)}
+      className={cn(
+        "w-full flex flex-col gap-sm [&_.swiper-wrapper]:items-center",
+        continuous && "[&_.swiper-wrapper]:ease-linear",
+        className
+      )}
       onFocus={() => setHasFocus(true)}
       onBlur={onBlur}
     >
@@ -86,10 +96,11 @@ const Carousel3D: React.FC<Carousel3DProps> = ({
           slideShadows: false,
         }}
         loopAddBlankSlides={true}
+        speed={continuous ? autoplaySpeed : undefined}
         autoplay={
           autoplay
             ? {
-                delay: autoplaySpeed,
+                delay: continuous ? 0 : autoplaySpeed,
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
               }

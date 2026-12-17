@@ -132,6 +132,12 @@
   /* Light values. Dark overrides both below. */
   --shadow-raised: 0 1px 2px rgb(13 10 26 / 0.06), 0 4px 12px rgb(13 10 26 / 0.08);
   --shadow-overlay: 0 8px 24px rgb(13 10 26 / 0.16), 0 2px 6px rgb(13 10 26 / 0.08);
+
+  /* ===== MOTION ===== */
+  /* Every transition-* utility eases out (the curve Reveal and CountUp use, lib/motion.ts). */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --default-transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  --default-transition-duration: 250ms;
 }
 
 /* The foil fill. Light: purple. Dark: gold. */

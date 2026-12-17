@@ -14,7 +14,8 @@ const works: Work[] = [
     duration: "9 months",
     crafts: ["cloud", "software"],
     team: ["morgan-lee", "alex-rivers", "taylor-kim"],
-    summary: "A scalable microservices architecture for a high-traffic e-commerce platform, 40% faster and ready for continuous delivery.",
+    summary:
+      "A scalable microservices architecture for a high-traffic e-commerce platform, 40% faster and ready for continuous delivery.",
     image: image("platform-architecture-overhaul"),
     challenge: [
       "Aster's monolith had carried the business for a decade, but every release needed a weekend freeze and the checkout slowed to a crawl on sale days.",
@@ -31,7 +32,11 @@ const works: Work[] = [
       { label: "Releases per week", value: "12" },
       { label: "Sale-day incidents", value: "0" },
     ],
-    testimonial: { text: "Morgan's migration plan was the first one our board actually understood. It also worked.", name: "Daniel Price", title: "VP Engineering, Aster Retail" },
+    testimonial: {
+      text: "Morgan's migration plan was the first one our board actually understood. It also worked.",
+      name: "Daniel Price",
+      title: "VP Engineering, Aster Retail",
+    },
   },
   {
     slug: "ai-powered-supply-chain-optimization",
@@ -42,9 +47,12 @@ const works: Work[] = [
     duration: "6 months",
     crafts: ["intelligence"],
     team: ["priya-raman", "jamie-fox"],
-    summary: "Machine learning that plans routes and stock levels, cutting delivery times by 25% and operating costs by 15%.",
+    summary:
+      "Machine learning that plans routes and stock levels, cutting delivery times by 25% and operating costs by 15%.",
     image: image("ai-powered-supply-chain-optimization"),
-    challenge: ["Freightline planned routes and stock by spreadsheet. Demand had become too volatile for the planners to keep up."],
+    challenge: [
+      "Freightline planned routes and stock by spreadsheet. Demand had become too volatile for the planners to keep up.",
+    ],
     approach: [
       "The team built a demand forecast from five years of order history, then a routing model that plans each day's deliveries against it.",
       "Planners kept the final say: every recommendation shows why it was made and can be overridden.",
@@ -71,13 +79,19 @@ const works: Work[] = [
     approach: [
       "The team designed a modular architecture with tenant isolation at the data layer, automated provisioning and a design system shared by every module.",
     ],
-    outcome: ["Tessellate onboarded thirty customers in the first quarter after launch, and their own team now ships most features without guild help."],
+    outcome: [
+      "Tessellate onboarded thirty customers in the first quarter after launch, and their own team now ships most features without guild help.",
+    ],
     results: [
       { label: "Tenants in first quarter", value: "30" },
       { label: "Test coverage", value: "94%" },
       { label: "Provisioning time", value: "2 min" },
     ],
-    testimonial: { text: "Alex left us with a codebase our own team could extend from week one. That is rare.", name: "Ines Duarte", title: "CTO, Tessellate" },
+    testimonial: {
+      text: "Alex left us with a codebase our own team could extend from week one. That is rare.",
+      name: "Ines Duarte",
+      title: "CTO, Tessellate",
+    },
   },
   {
     slug: "field-service-mobile-app",
@@ -91,7 +105,9 @@ const works: Work[] = [
     summary: "Native iOS and Android apps that let field engineers work offline and close jobs twice as fast.",
     image: image("field-service-mobile-app"),
     challenge: ["Engineers lost signal on most job sites, and the old web app lost their work with it."],
-    approach: ["The team built offline-first native apps with a local database that syncs when the signal returns, and designed every screen for one-handed use with gloves on."],
+    approach: [
+      "The team built offline-first native apps with a local database that syncs when the signal returns, and designed every screen for one-handed use with gloves on.",
+    ],
     outcome: ["Jobs are closed on site instead of back at the depot, and data loss reports dropped to zero."],
     results: [
       { label: "Faster job close-out", value: "2×" },
@@ -111,35 +127,48 @@ const works: Work[] = [
     summary: "A UX and UI redesign of a leading fintech app, raising engagement by 30% and satisfaction by 20%.",
     image: image("komarov-experience-redesign"),
     challenge: ["Komarov's app had grown feature by feature. Customers could not find the features they paid for."],
-    approach: ["The team rebuilt the information architecture around the five tasks customers do most, and delivered a new design system as a coded component library."],
+    approach: [
+      "The team rebuilt the information architecture around the five tasks customers do most, and delivered a new design system as a coded component library.",
+    ],
     outcome: ["The redesign shipped in three stages without disrupting existing customers."],
     results: [
       { label: "More engagement", value: "30%" },
       { label: "Higher satisfaction", value: "20%" },
       { label: "WCAG level", value: "AA" },
     ],
-    testimonial: { text: "Samira gave our product a voice. Customers noticed within a week.", name: "Mila Novak", title: "Head of Product, Komarov" },
+    testimonial: {
+      text: "Samira gave our product a voice. Customers noticed within a week.",
+      name: "Mila Novak",
+      title: "Head of Product, Komarov",
+    },
   },
   {
     slug: "from-idea-to-mvp-in-3-months",
     title: "From Idea to MVP in 3 Months",
     client: "Parcelwise",
-    industry: "Logistics start-up",
+    industry: "Logistics",
     year: 2025,
     duration: "3 months",
     crafts: ["delivery", "software", "native"],
     team: ["chris-novak", "jamie-fox", "lena-zhou"],
-    summary: "A market-ready minimum viable product for a start-up, built with agile delivery and CI/CD in twelve weeks.",
+    summary:
+      "A market-ready minimum viable product for a start-up, built with agile delivery and CI/CD in twelve weeks.",
     image: image("from-idea-to-mvp-in-3-months"),
     challenge: ["Parcelwise had a funding milestone in three months and nothing built yet."],
-    approach: ["Chris cut the scope to the one journey that proved the business, and the team shipped it to real users every week from week three."],
+    approach: [
+      "Chris cut the scope to the one journey that proved the business, and the team shipped it to real users every week from week three.",
+    ],
     outcome: ["The MVP launched on schedule and Parcelwise closed its seed round two weeks later."],
     results: [
       { label: "Weeks to launch", value: "12" },
       { label: "Weekly releases", value: "10" },
       { label: "Paying customers at launch", value: "18" },
     ],
-    testimonial: { text: "Three months from idea to paying customers. Chris never once surprised us with bad news.", name: "Arjun Mehta", title: "Founder, Parcelwise" },
+    testimonial: {
+      text: "Three months from idea to paying customers. Chris never once surprised us with bad news.",
+      name: "Arjun Mehta",
+      title: "Founder, Parcelwise",
+    },
   },
   {
     slug: "zero-downtime-cloud-migration",
@@ -150,10 +179,13 @@ const works: Work[] = [
     duration: "4 months",
     crafts: ["cloud"],
     team: ["taylor-kim", "morgan-lee"],
-    summary: "A live game platform moved between cloud providers without a second of downtime for three million players.",
+    summary:
+      "A live game platform moved between cloud providers without a second of downtime for three million players.",
     image: image("zero-downtime-cloud-migration"),
     challenge: ["Lumen needed to change cloud providers, but its players are online around the clock."],
-    approach: ["The team ran both clouds side by side, replicated state continuously and moved players region by region behind a global load balancer."],
+    approach: [
+      "The team ran both clouds side by side, replicated state continuously and moved players region by region behind a global load balancer.",
+    ],
     outcome: ["No player noticed the move. Infrastructure costs fell by a third."],
     results: [
       { label: "Downtime", value: "0 s" },
@@ -173,14 +205,22 @@ const works: Work[] = [
     summary: "An independent review of forty legacy systems and a costed three-year modernisation roadmap.",
     image: image("legacy-modernization-roadmap"),
     challenge: ["Meridian's board had approved a full rewrite. The CIO wanted a second opinion first."],
-    approach: ["Daniel reviewed every system against its business value and cost of change, and interviewed the teams who run them."],
-    outcome: ["The roadmap replaced the rewrite with targeted modernisation of two core systems, at a fraction of the cost."],
+    approach: [
+      "Daniel reviewed every system against its business value and cost of change, and interviewed the teams who run them.",
+    ],
+    outcome: [
+      "The roadmap replaced the rewrite with targeted modernisation of two core systems, at a fraction of the cost.",
+    ],
     results: [
       { label: "Systems reviewed", value: "40" },
       { label: "Lower programme cost", value: "60%" },
       { label: "Weeks to roadmap", value: "10" },
     ],
-    testimonial: { text: "Daniel's review saved us a rewrite we did not need and pointed at the two systems we did.", name: "Hanna Berg", title: "CIO, Meridian Insurance" },
+    testimonial: {
+      text: "Daniel's review saved us a rewrite we did not need and pointed at the two systems we did.",
+      name: "Hanna Berg",
+      title: "CIO, Meridian Insurance",
+    },
   },
   {
     slug: "clinical-data-platform",
@@ -194,7 +234,9 @@ const works: Work[] = [
     summary: "A compliant data platform that gives clinicians near-real-time insight across twelve hospitals.",
     image: image("clinical-data-platform"),
     challenge: ["Clinical data sat in twelve hospital systems, and reports took weeks to assemble."],
-    approach: ["The team built a secure data platform with streaming ingestion, a governed data model and dashboards designed with clinicians."],
+    approach: [
+      "The team built a secure data platform with streaming ingestion, a governed data model and dashboards designed with clinicians.",
+    ],
     outcome: ["Reports that took weeks now refresh every fifteen minutes."],
     results: [
       { label: "Hospitals connected", value: "12" },
@@ -211,7 +253,8 @@ const works: Work[] = [
     duration: "7 months",
     crafts: ["intelligence", "software", "experience"],
     team: ["hannah-weber", "amara-nwosu", "mateo-alvarez", "clara-dubois"],
-    summary: "A generative AI assistant that reads incoming claims, drafts a triage decision and cites its sources, halving handling time.",
+    summary:
+      "A generative AI assistant that reads incoming claims, drafts a triage decision and cites its sources, halving handling time.",
     image: image("claims-triage-assistant"),
     challenge: [
       "Meridian's claims handlers spent most of their day reading documents before making a decision that took minutes. Backlogs grew every winter.",
@@ -230,7 +273,11 @@ const works: Work[] = [
       { label: "Suggestions accepted", value: "81%" },
       { label: "Evaluation cases", value: "2,000" },
     ],
-    testimonial: { text: "Hannah showed us exactly how good the assistant was before we launched it. No surprises after.", name: "Hanna Berg", title: "CIO, Meridian Insurance" },
+    testimonial: {
+      text: "Hannah showed us exactly how good the assistant was before we launched it. No surprises after.",
+      name: "Hanna Berg",
+      title: "CIO, Meridian Insurance",
+    },
   },
   {
     slug: "internal-developer-platform",
@@ -241,7 +288,8 @@ const works: Work[] = [
     duration: "8 months",
     crafts: ["cloud", "delivery"],
     team: ["erik-lindqvist", "lucas-ferreira", "pieter-de-vries"],
-    summary: "A self-service platform with paved roads for forty product teams, taking time to first deploy from three weeks to one afternoon.",
+    summary:
+      "A self-service platform with paved roads for forty product teams, taking time to first deploy from three weeks to one afternoon.",
     image: image("internal-developer-platform"),
     challenge: [
       "Every Nordhavn team built its own infrastructure. New services waited weeks for tickets, and no two pipelines looked alike.",
@@ -258,7 +306,11 @@ const works: Work[] = [
       { label: "Teams onboarded", value: "38" },
       { label: "Deployment frequency", value: "5×" },
     ],
-    testimonial: { text: "Erik's platform cut our time to first deploy from weeks to an afternoon. Teams asked to be onboarded.", name: "Karin Åberg", title: "CTO, Nordhavn Energy" },
+    testimonial: {
+      text: "Erik's platform cut our time to first deploy from weeks to an afternoon. Teams asked to be onboarded.",
+      name: "Karin Åberg",
+      title: "CTO, Nordhavn Energy",
+    },
   },
   {
     slug: "open-banking-api-platform",
@@ -269,7 +321,8 @@ const works: Work[] = [
     duration: "10 months",
     crafts: ["software", "cloud"],
     team: ["sofia-marchetti", "tomasz-wojcik", "nadia-haddad"],
-    summary: "A secure, versioned partner API platform that took Vantor from three bespoke integrations to over a hundred self-service partners.",
+    summary:
+      "A secure, versioned partner API platform that took Vantor from three bespoke integrations to over a hundred self-service partners.",
     image: image("open-banking-api-platform"),
     challenge: [
       "Vantor's partners integrated through custom file transfers and one-off endpoints. Each new partner took months and a dedicated engineer.",
@@ -286,7 +339,11 @@ const works: Work[] = [
       { label: "Average integration time", value: "9 days" },
       { label: "API availability", value: "99.98%" },
     ],
-    testimonial: { text: "Our partners integrated in days, not months. Sofia's API contracts did half of our sales work.", name: "Marta Kowalczyk", title: "Head of Partnerships, Vantor Bank" },
+    testimonial: {
+      text: "Our partners integrated in days, not months. Sofia's API contracts did half of our sales work.",
+      name: "Marta Kowalczyk",
+      title: "Head of Partnerships, Vantor Bank",
+    },
   },
   {
     slug: "retail-banking-mobile-apps",
@@ -297,7 +354,8 @@ const works: Work[] = [
     duration: "9 months",
     crafts: ["native", "experience", "delivery"],
     team: ["ana-kovac", "rafael-costa", "elif-yilmaz", "aisha-rahman"],
-    summary: "New native iOS and Android banking apps with two-minute account opening, launched on the date promised to the regulator.",
+    summary:
+      "New native iOS and Android banking apps with two-minute account opening, launched on the date promised to the regulator.",
     image: image("retail-banking-mobile-apps"),
     challenge: [
       "Kestrel's hybrid app was slow, poorly rated and failed accessibility checks. A regulatory deadline fixed the launch date before the work began.",
@@ -315,7 +373,11 @@ const works: Work[] = [
       { label: "Account opening", value: "2 min" },
       { label: "Fewer support calls", value: "34%" },
     ],
-    testimonial: { text: "Aisha kept four teams, two vendors and our regulator in step. We launched on the day we promised.", name: "Ole Strand", title: "Head of Digital, Kestrel Bank" },
+    testimonial: {
+      text: "Aisha kept four teams, two vendors and our regulator in step. We launched on the day we promised.",
+      name: "Ole Strand",
+      title: "Head of Digital, Kestrel Bank",
+    },
   },
   {
     slug: "series-b-technology-due-diligence",
@@ -326,7 +388,8 @@ const works: Work[] = [
     duration: "3 weeks",
     crafts: ["digital-consultancy", "software"],
     team: ["henrik-jensen", "amara-nwosu", "leila-moradi"],
-    summary: "An independent technology due diligence on a B2B SaaS target, covering architecture, code quality, security and team, in three weeks.",
+    summary:
+      "An independent technology due diligence on a B2B SaaS target, covering architecture, code quality, security and team, in three weeks.",
     image: image("series-b-technology-due-diligence"),
     challenge: [
       "Halcyon was about to lead a Series B round in a fast-growing SaaS company. The product looked strong; nobody on the deal team could judge what sat underneath it.",
@@ -343,7 +406,11 @@ const works: Work[] = [
       { label: "Risks costed", value: "14" },
       { label: "Lines of code reviewed", value: "1.2M" },
     ],
-    testimonial: { text: "Henrik's report changed the price we paid and the first hundred days after we paid it.", name: "Sofie Kragh", title: "Partner, Halcyon Capital" },
+    testimonial: {
+      text: "Henrik's report changed the price we paid and the first hundred days after we paid it.",
+      name: "Sofie Kragh",
+      title: "Partner, Halcyon Capital",
+    },
   },
   {
     slug: "predictive-maintenance-platform",
@@ -354,7 +421,8 @@ const works: Work[] = [
     duration: "11 months",
     crafts: ["intelligence", "cloud", "native"],
     team: ["oliver-bennett", "yuki-tanaka", "kwame-mensah", "lucas-ferreira"],
-    summary: "Machine learning that predicts train component failures weeks ahead, with a rugged tablet app that puts each alert in front of the right technician.",
+    summary:
+      "Machine learning that predicts train component failures weeks ahead, with a rugged tablet app that puts each alert in front of the right technician.",
     image: image("predictive-maintenance-platform"),
     challenge: [
       "Rijnspoor's fleet produced billions of sensor readings a day, and almost none of them were used. Maintenance ran on fixed schedules, and unplanned failures still took trains out of service.",
@@ -371,7 +439,11 @@ const works: Work[] = [
       { label: "Failures predicted ahead", value: "3 weeks" },
       { label: "Daily sensor events", value: "2B" },
     ],
-    testimonial: { text: "Oliver's models caught failures our best engineers would have missed, and told them why.", name: "Agnieszka Brandt", title: "Head of Fleet Engineering, Rijnspoor" },
+    testimonial: {
+      text: "Oliver's models caught failures our best engineers would have missed, and told them why.",
+      name: "Agnieszka Brandt",
+      title: "Head of Fleet Engineering, Rijnspoor",
+    },
   },
   {
     slug: "logistics-transformation-strategy",
@@ -382,7 +454,8 @@ const works: Work[] = [
     duration: "12 weeks",
     crafts: ["digital-consultancy", "delivery", "cloud"],
     team: ["katarina-horvat", "fiona-gallagher", "leila-moradi", "erik-lindqvist"],
-    summary: "A digital transformation strategy and three-year roadmap for a mid-sized logistics group, sequenced so every quarter delivers value.",
+    summary:
+      "A digital transformation strategy and three-year roadmap for a mid-sized logistics group, sequenced so every quarter delivers value.",
     image: image("logistics-transformation-strategy"),
     challenge: [
       "Alpenhof had grown through acquisitions and ran four warehouse systems, three transport systems and no shared customer view. Two earlier transformation programmes had stalled.",
@@ -399,7 +472,11 @@ const works: Work[] = [
       { label: "Run cost reduction", value: "24%" },
       { label: "Quarterly increments", value: "12" },
     ],
-    testimonial: { text: "Katarina's roadmap was the first strategy document our engineers asked to read.", name: "Markus Hofer", title: "COO, Alpenhof Logistics" },
+    testimonial: {
+      text: "Katarina's roadmap was the first strategy document our engineers asked to read.",
+      name: "Markus Hofer",
+      title: "COO, Alpenhof Logistics",
+    },
   },
   {
     slug: "public-sector-design-system",
@@ -410,7 +487,8 @@ const works: Work[] = [
     duration: "8 months",
     crafts: ["experience", "software", "delivery"],
     team: ["jonas-becker", "maya-goldberg", "tomasz-wojcik", "diego-santos"],
-    summary: "An accessible design system and component library that unified thirty resident services and brought them all to WCAG 2.2 AA.",
+    summary:
+      "An accessible design system and component library that unified thirty resident services and brought them all to WCAG 2.2 AA.",
     image: image("public-sector-design-system"),
     challenge: [
       "Northmoor's residents met thirty online services with thirty different designs. Most failed accessibility checks, and each fix had to be made thirty times.",
@@ -427,18 +505,23 @@ const works: Work[] = [
       { label: "WCAG level", value: "2.2 AA" },
       { label: "Faster service launch", value: "3×" },
     ],
-    testimonial: { text: "Maya did not just fix our accessibility issues. She made it impossible for us to create new ones.", name: "Ciarán Doyle", title: "Digital Director, Northmoor Council" },
+    testimonial: {
+      text: "Maya did not just fix our accessibility issues. She made it impossible for us to create new ones.",
+      name: "Ciarán Doyle",
+      title: "Digital Director, Northmoor Council",
+    },
   },
   {
     slug: "fractional-cto-for-a-health-scale-up",
     title: "Fractional CTO for a Health Scale-up",
     client: "Pulsewell",
-    industry: "Digital health",
+    industry: "Healthcare",
     year: 2022,
     duration: "14 months",
     crafts: ["digital-consultancy", "native", "intelligence"],
     team: ["james-whitfield", "ingrid-solberg", "mateo-alvarez"],
-    summary: "Technical leadership, a rebuilt mobile app and a first production model for a health scale-up on its way to Series A.",
+    summary:
+      "Technical leadership, a rebuilt mobile app and a first production model for a health scale-up on its way to Series A.",
     image: image("fractional-cto-for-a-health-scale-up"),
     challenge: [
       "Pulsewell's founders had a growing patient base, an outsourced app that crashed weekly and investors asking for a technology plan.",
@@ -455,7 +538,11 @@ const works: Work[] = [
       { label: "Engineers hired", value: "9" },
       { label: "Series A raised", value: "£18M" },
     ],
-    testimonial: { text: "James gave us a CTO's judgement two days a week, and a team that no longer needed him by the end.", name: "Sanna Holm", title: "CEO, Pulsewell" },
+    testimonial: {
+      text: "James gave us a CTO's judgement two days a week, and a team that no longer needed him by the end.",
+      name: "Sanna Holm",
+      title: "CEO, Pulsewell",
+    },
   },
 ];
 

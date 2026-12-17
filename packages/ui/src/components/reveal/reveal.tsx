@@ -1,6 +1,7 @@
 "use client";
 
 import { MotionConfig, motion } from "motion/react";
+import { EASE_OUT, ENTRANCE_SECONDS, STEP_SECONDS } from "../../lib/motion";
 
 type RevealElement = "div" | "li" | "h2";
 
@@ -12,8 +13,6 @@ interface RevealProps {
   className?: string;
   children?: React.ReactNode;
 }
-
-const STEP_SECONDS = 0.15;
 
 // The distance is the `md` spacing step (24px). Motion animates numbers, not tokens.
 const variants = {
@@ -40,7 +39,7 @@ const Reveal: React.FC<RevealProps> = ({ as = "div", step = 0, className, childr
         whileInView="shown"
         // Once, a little after the top edge clears the bottom of the viewport.
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-        transition={{ duration: 1.2, ease: [0.25, 1, 0.5, 1], delay: step * STEP_SECONDS }}
+        transition={{ duration: ENTRANCE_SECONDS, ease: EASE_OUT, delay: step * STEP_SECONDS }}
       >
         {children}
       </Component>

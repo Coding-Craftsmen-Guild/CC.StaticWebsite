@@ -11,6 +11,8 @@ import {
   cn,
 } from "@repo/ui";
 import type { BreadcrumbItem, MediaProp } from "@repo/ui";
+import type { LucideIcon } from "lucide-react";
+import FoilIcon from "../../foil-icon";
 import type { ButtonData } from "../../../data/page-content";
 
 interface StandardBannerProps {
@@ -22,6 +24,8 @@ interface StandardBannerProps {
   bgImage: string;
   /** Extra lines under the subtitle, such as an article's author and date. */
   children?: React.ReactNode;
+  /** A large foil icon in the right-hand columns from lg up, such as a craft's icon. */
+  icon?: LucideIcon;
 }
 
 const StandardBannerSection: React.FC<StandardBannerProps> = ({
@@ -32,6 +36,7 @@ const StandardBannerSection: React.FC<StandardBannerProps> = ({
   buttons,
   bgImage,
   children,
+  icon,
 }) => {
   const BannerBg = ({ className }: { className?: string }) => (
     <NextImage src={bgImage} alt="" fill className={cn("object-cover", className)} />
@@ -41,7 +46,7 @@ const StandardBannerSection: React.FC<StandardBannerProps> = ({
   return (
     <GridRowContainer bgColor="background" className="pt-header" media={media}>
       <GridColumnContainer colSpan={12}>
-        <Section py="xl">
+        <Section py="xl" className="items-center">
           <GridColumnContainer colSpan={{ base: 12, lg: 8 }} className="flex flex-col gap-md">
             <Breadcrumbs items={breadcrumbs} linkComponent={NextLink} />
             <Tag label={tag} />
@@ -64,6 +69,14 @@ const StandardBannerSection: React.FC<StandardBannerProps> = ({
               </ButtonsContainer>
             )}
           </GridColumnContainer>
+          {icon && (
+            <GridColumnContainer
+              colSpan={{ base: 12, lg: 4 }}
+              className="hidden justify-end lg:flex"
+            >
+              <FoilIcon icon={icon} className="size-60" />
+            </GridColumnContainer>
+          )}
         </Section>
       </GridColumnContainer>
     </GridRowContainer>

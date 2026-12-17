@@ -2,14 +2,7 @@ import type { LucideIcon } from "lucide-react";
 
 /** Sample content model for the static build. A CMS would later fill the same shapes. */
 
-type CraftSlug =
-  | "software"
-  | "cloud"
-  | "intelligence"
-  | "native"
-  | "experience"
-  | "delivery"
-  | "digital-consultancy";
+type CraftSlug = "software" | "cloud" | "intelligence" | "native" | "experience" | "delivery" | "digital-consultancy";
 
 interface Craft {
   slug: CraftSlug;
@@ -64,6 +57,10 @@ interface CraftTechnology {
   weight: 1 | 2 | 3;
   /** Short note, e.g. "40k hrs". */
   detail?: string;
+  /** Where the term links, e.g. works in an industry. */
+  href?: string;
+  /** Label of the link in the tooltip. */
+  cta?: string;
 }
 
 interface CraftBenchmark {
@@ -121,7 +118,10 @@ type ProfileBlock =
   | { type: "quote"; text: string };
 
 type ProfileBackground =
-  | { kind: "preset"; preset: "aubergine" | "foil-grain" | "emblem-pattern" | "blueprint" }
+  | {
+      kind: "preset";
+      preset: "aubergine" | "foil-grain" | "emblem-pattern" | "blueprint";
+    }
   | { kind: "image"; src: string };
 
 interface ProfileTab {

@@ -1,17 +1,7 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { Check } from "lucide-react";
-import {
-  Button,
-  Card,
-  CardContent,
-  CardIcon,
-  FaqList,
-  LogoWall,
-  Reveal,
-  StatList,
-  StepList,
-} from "@repo/ui";
+import { Check, Compass } from "lucide-react";
+import { Button, Card, CardContent, CardIcon, FaqList, LogoCarousel, Reveal, StatList, StepList } from "@repo/ui";
 import CardGrid from "../components/card-grid";
 import WorkCard from "../components/cards/work-card";
 import PeopleCarousel, { toPerson } from "../components/people-carousel";
@@ -23,6 +13,7 @@ import TestimonialCarousel from "../components/testimonial-carousel";
 import { discovery, type DiscoveryCard } from "../data/discovery";
 import { rowImages } from "../data/imagery";
 import { contactHref, getMembersByCraft, getTestimonialsByCraft, getWorksByCraft } from "../data/queries";
+import { clientLogos } from "../data/logos";
 
 export const metadata: Metadata = {
   title: "Discovery",
@@ -53,7 +44,7 @@ const IconCardGrid: React.FC<IconCardGridProps> = ({ cards }) => (
 export default function DiscoveryPage() {
   const bookHref = contactHref(undefined, "consultation");
   const team = [...getMembersByCraft("delivery"), ...getMembersByCraft("digital-consultancy")].filter(
-    (member) => member.availability !== "booked"
+    (member) => member.availability !== "booked",
   );
   const testimonials = getTestimonialsByCraft("delivery");
   const cases = getWorksByCraft("delivery");
@@ -121,10 +112,15 @@ export default function DiscoveryPage() {
               <TestimonialCarousel testimonials={testimonials} label="Discovery client testimonials" />
             </Reveal>
             <Reveal step={4}>
-              <LogoWall
+              <LogoCarousel
+                bleed
                 label="Clients who started with discovery"
-                columns={6}
-                items={clients.map((work) => ({ name: work.client, detail: work.industry }))}
+                items={clientLogos(
+                  clients.map((work) => ({
+                    name: work.client,
+                    detail: work.industry,
+                  })),
+                )}
               />
             </Reveal>
           </div>
@@ -209,6 +205,7 @@ export default function DiscoveryPage() {
         subtitle={discovery.banner.subtitle}
         buttons={[{ label: "Book a discovery call", href: bookHref, variant: "filled" }]}
         bgImage={bannerImage}
+        icon={Compass}
       >
         <p className="text-sm text-muted">{discovery.banner.note}</p>
       </StandardBannerSection>

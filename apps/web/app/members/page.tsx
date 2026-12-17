@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { LayoutGrid, List } from "lucide-react";
-import { Button, EmptyState, LogoWall, MeterList, Reveal, ViewToggle } from "@repo/ui";
+import { Button, EmptyState, LogoCarousel, MeterList, Reveal, ViewToggle } from "@repo/ui";
 import CardGrid from "../components/card-grid";
 import MemberCard from "../components/cards/member-card";
 import CardPair from "../components/card-pair";
@@ -24,6 +24,7 @@ import {
   members,
 } from "../data/queries";
 import content from "./content.json";
+import { certificationLogos } from "../data/logos";
 
 export const metadata: Metadata = {
   title: "Members",
@@ -39,7 +40,11 @@ const gridColumns: Record<View, 1 | 3> = { grid: 3, list: 1 };
 const craftMeters = () => {
   const totals = crafts.map((craft) => {
     const team = getMembersByCraft(craft.slug);
-    return { craft, count: team.length, years: getTenure(team).reduce((sum, t) => sum + t.years, 0) };
+    return {
+      craft,
+      count: team.length,
+      years: getTenure(team).reduce((sum, t) => sum + t.years, 0),
+    };
   });
   const most = Math.max(1, ...totals.map((t) => t.years));
   return totals
@@ -133,15 +138,23 @@ export default async function MembersPage({ searchParams }: MembersPageProps) {
           <div className="flex flex-col gap-xl">
             <CardPair
               items={[
-                { key: "tenure", title: "Longest in practice", content: <MeterList items={tenureMeters()} /> },
-                { key: "crafts", title: copy.crafts, content: <MeterList items={craftMeters()} /> },
+                {
+                  key: "tenure",
+                  title: "Longest in practice",
+                  content: <MeterList items={tenureMeters()} />,
+                },
+                {
+                  key: "crafts",
+                  title: copy.crafts,
+                  content: <MeterList items={craftMeters()} />,
+                },
               ]}
             />
             <Reveal step={5}>
-              <LogoWall
+              <LogoCarousel
+                bleed
                 label="Certifications held by guild members"
-                columns={6}
-                items={getGuildCertifications().map((c) => ({ name: c.name, detail: c.issuer }))}
+                items={certificationLogos(getGuildCertifications())}
               />
             </Reveal>
           </div>

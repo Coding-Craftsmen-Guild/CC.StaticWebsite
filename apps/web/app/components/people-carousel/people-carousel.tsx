@@ -7,6 +7,8 @@ interface PeopleCarouselProps {
   people: PersonData[];
   /** Accessible name of the carousel. */
   label?: string;
+  /** Cards visible from `lg` up. Use 1.5 in a narrow column, so a card and a half show. Default 3. */
+  slidesPerView?: number;
 }
 
 /** Card props for a guild member. */
@@ -18,8 +20,8 @@ const toPerson = (member: Member): PersonData => ({
 });
 
 /** The 3D carousel of craftsman cards, as on the homepage. Wrap it in a Reveal when it is below the first screen. */
-const PeopleCarousel: React.FC<PeopleCarouselProps> = ({ people, label = "Guild craftsmen" }) => (
-  <Carousel3D autoplay label={label}>
+const PeopleCarousel: React.FC<PeopleCarouselProps> = ({ people, label = "Guild craftsmen", slidesPerView }) => (
+  <Carousel3D autoplay label={label} slidesPerView={slidesPerView}>
     {people.map((person) => (
       <Card key={person.name} interactive={Boolean(person.href)}>
         <div className="flex flex-row gap-md items-center">

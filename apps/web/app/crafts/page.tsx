@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LogoWall, Reveal, TechCloud } from "@repo/ui";
+import { LogoCarousel, Reveal, TechCloud } from "@repo/ui";
 import CardGrid from "../components/card-grid";
 import CardPair from "../components/card-pair";
 import CraftCard from "../components/cards/craft-card";
@@ -19,6 +19,9 @@ import {
   getGuildTechnologies,
 } from "../data/queries";
 import content from "./content.json";
+import NextLink from "next/link";
+import { linkIndustries } from "../data/filters";
+import { certificationLogos, clientLogos } from "../data/logos";
 
 export const metadata: Metadata = {
   title: "Crafts",
@@ -68,7 +71,8 @@ export default function CraftsPage() {
                 title: "Industries served",
                 content: (
                   <TechCloud
-                    items={getGuildIndustries()}
+                    items={linkIndustries(getGuildIndustries())}
+                    linkComponent={NextLink}
                     label="Industries served by the guild"
                     weightLabels={industryWeightLabels}
                     className="flex-1 content-center"
@@ -88,16 +92,22 @@ export default function CraftsPage() {
         <ListingSection {...copy.credentials}>
           <div className="flex flex-col gap-xl">
             <Reveal step={3}>
-              <LogoWall
+              <LogoCarousel
+                bleed
                 label="Certifications and partnerships"
-                items={getGuildCertifications().map((c) => ({ name: c.name, detail: c.issuer }))}
+                items={certificationLogos(getGuildCertifications())}
               />
             </Reveal>
             <Reveal step={4}>
-              <LogoWall
+              <LogoCarousel
+                bleed
                 label="Clients"
-                columns={6}
-                items={getClients().map((client) => ({ name: client.name, detail: client.industry }))}
+                items={clientLogos(
+                  getClients().map((client) => ({
+                    name: client.name,
+                    detail: client.industry,
+                  })),
+                )}
               />
             </Reveal>
           </div>

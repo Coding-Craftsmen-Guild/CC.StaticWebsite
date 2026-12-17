@@ -1,5 +1,5 @@
-import { crafts, isCraftSlug } from "./queries";
-import type { CraftSlug } from "./types";
+import { crafts, isCraftSlug, works } from "./queries";
+import type { CraftSlug, CraftTechnology } from "./types";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -13,6 +13,19 @@ const param = (params: SearchParams, key: string) => {
 const craftParam = (params: SearchParams): CraftSlug | undefined => {
   const value = param(params, "craft");
   return value && isCraftSlug(value) ? value : undefined;
+};
+
+/** URL form of an industry name: "B2B software" → "b2b-software". */
+const industrySlug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** The `?industry=` filter, as the industry name of a published work. */
+const industryParam = (params: SearchParams): string | undefined => {
+  const value = param(params, "industry");
+  return value ? works.find((work) => industrySlug(work.industry) === value)?.industry : undefined;
 };
 
 const withQuery = (path: string, query: Record<string, string | undefined>) => {
@@ -42,5 +55,30 @@ const craftFilterOptions = (
     })),
 ];
 
-export { craftFilterOptions, craftParam, param, withQuery };
+/**
+ * Makes an industry cloud clickable. An industry with published works links to them on /works,
+ * filtered by `craft` too when that craft has works there; one without works links to the
+ * consultation form.
+ */
+const linkIndustries = (items: CraftTechnology[], craft?: CraftSlug): CraftTechnology[] =>
+  items.map((item) => {
+    const inIndustry = works.filter((work) => work.industry === item.name);
+    if (inIndustry.length === 0)
+      return {
+        ...item,
+        href: "/contact?type=consultation",
+        cta: "Discuss a project",
+      };
+    const keepCraft = craft && inIndustry.some((work) => work.crafts.includes(craft)) ? craft : undefined;
+    return {
+      ...item,
+      href: withQuery("/works", {
+        craft: keepCraft,
+        industry: industrySlug(item.name),
+      }),
+      cta: "See works",
+    };
+  });
+
+export { craftFilterOptions, craftParam, industryParam, industrySlug, linkIndustries, param, withQuery };
 export type { SearchParams };

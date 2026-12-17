@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import NextLink from "next/link";
-import { BadgeCheck, Check, Handshake } from "lucide-react";
+import { Check } from "lucide-react";
 import {
   Button,
   Card,
   GridColumnContainer,
-  LogoWall,
+  LogoCarousel,
   MeterList,
   Reveal,
   Section,
@@ -37,19 +37,12 @@ import {
 import { rowImages } from "../../data/imagery";
 import { industryWeightLabels } from "../../data/page-sections";
 import type { Craft } from "../../data/types";
+import { linkIndustries } from "../../data/filters";
+import { certificationLogos, clientLogos } from "../../data/logos";
 
 interface CraftPageProps {
   params: Promise<{ slug: string }>;
 }
-
-/** Up to two initials, as a stand-in for a client logo. */
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((word) => word[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 
 export const dynamicParams = false;
 
@@ -128,9 +121,7 @@ export default async function CraftPage({ params }: CraftPageProps) {
 
   const testimonials = getTestimonialsByCraft(craft.slug);
   const clients = [...new Map(works.map((w) => [w.client, w])).values()];
-  const tenure = members
-    .map((m) => ({ member: m, years: yearsInPractice(m) }))
-    .sort((a, b) => b.years - a.years);
+  const tenure = members.map((m) => ({ member: m, years: yearsInPractice(m) })).sort((a, b) => b.years - a.years);
   const longestTenure = Math.max(1, ...tenure.map((t) => t.years));
   const combinedYears = tenure.reduce((sum, t) => sum + t.years, 0);
 
@@ -177,7 +168,8 @@ export default async function CraftPage({ params }: CraftPageProps) {
               <Card className="w-full gap-lg">
                 <h3 className="text-xl">Industries served</h3>
                 <TechCloud
-                  items={craft.industries}
+                  items={linkIndustries(craft.industries, craft.slug)}
+                  linkComponent={NextLink}
                   label={`Industries served by ${craft.name}`}
                   weightLabels={industryWeightLabels}
                   className="flex-1 content-center"
@@ -218,26 +210,24 @@ export default async function CraftPage({ params }: CraftPageProps) {
           <div className="flex flex-col gap-xl">
             <Reveal step={3} className="flex flex-col gap-md">
               <h3 className="text-xl">Certifications and partners</h3>
-              <LogoWall
+              <LogoCarousel
+                bleed
                 label={`${craft.name} certifications and partnerships`}
-                items={craft.certifications.map((c) => ({
-                  name: c.name,
-                  detail: c.issuer,
-                  mark: c.issuer === "Partner" ? <Handshake size={24} /> : <BadgeCheck size={24} />,
-                }))}
+                items={certificationLogos(craft.certifications)}
               />
             </Reveal>
             {clients.length > 0 && (
               <Reveal step={4} className="flex flex-col gap-md">
                 <h3 className="text-xl">Clients</h3>
-                <LogoWall
+                <LogoCarousel
+                  bleed
                   label={`${craft.name} clients`}
-                  columns={4}
-                  items={clients.map((w) => ({
-                    name: w.client,
-                    detail: w.industry,
-                    mark: <span className="text-2xl font-light">{initials(w.client)}</span>,
-                  }))}
+                  items={clientLogos(
+                    clients.map((w) => ({
+                      name: w.client,
+                      detail: w.industry,
+                    })),
+                  )}
                 />
               </Reveal>
             )}
@@ -256,7 +246,7 @@ export default async function CraftPage({ params }: CraftPageProps) {
         >
           <div className="flex flex-col gap-y-lg lg:flex-row lg:items-center lg:gap-x-xl">
             <Reveal step={3} className="min-w-0 lg:flex-1">
-              <PeopleCarousel people={members.map(toPerson)} label={`${craft.name} craftsmen`} />
+              <PeopleCarousel people={members.map(toPerson)} label={`${craft.name} craftsmen`} slidesPerView={1.5} />
             </Reveal>
             <Reveal step={4} className="lg:w-4/12 lg:shrink-0">
               <Card className="flex flex-col gap-md">
@@ -311,7 +301,10 @@ export default async function CraftPage({ params }: CraftPageProps) {
           tag="Insights"
           heading={`Writing on ${craft.name}`}
           text={copy.insights}
-          link={{ label: "All insights", href: `/insights?craft=${craft.slug}` }}
+          link={{
+            label: "All insights",
+            href: `/insights?craft=${craft.slug}`,
+          }}
         >
           <CardGrid>
             {insights.slice(0, 3).map((insight) => (
@@ -332,6 +325,7 @@ export default async function CraftPage({ params }: CraftPageProps) {
         title={craft.name}
         subtitle={craft.summary}
         bgImage={craft.image}
+        icon={craft.icon}
       />
 
       <RowStack rows={rows} images={rowImages.filter((image) => image !== craft.image)} />

@@ -1,18 +1,27 @@
 import { cva } from "class-variance-authority";
+import { ArrowRight } from "lucide-react";
 import { cn } from "../../lib/utils";
+import { DefaultLink, type LinkComponent } from "../../lib/link";
+import { TechCloudFloat } from "./tech-cloud-float";
 
-// One term in the cloud. Weight sets size and contrast: 3 is the core of the
-// practice, 1 a tool used now and then. Colour stays neutral; no accent fills.
-const techCloudTermVariants = cva("font-light leading-tight", {
+// One term in the cloud. Weight sets size and contrast in a narrow range, so the
+// cloud reads as one block: 3 is the core of the practice, 1 used now and then.
+// Colour stays neutral; links turn accent on hover.
+const techCloudTermVariants = cva("font-light leading-tight transition-colors duration-300", {
   variants: {
     weight: {
-      1: "text-base text-muted",
+      1: "text-lg text-muted",
       2: "text-xl text-foreground-light",
-      3: "text-3xl text-foreground",
+      3: "text-2xl text-foreground",
+    },
+    interactive: {
+      true: "group-hover:text-brand-primary group-focus-within:text-brand-primary",
+      false: "",
     },
   },
   defaultVariants: {
     weight: 1,
+    interactive: false,
   },
 });
 
@@ -21,8 +30,12 @@ type TechCloudWeight = 1 | 2 | 3;
 interface TechCloudItem {
   name: string;
   weight: TechCloudWeight;
-  /** Small caps note after the name, e.g. "40k hrs". */
+  /** Shown in the tooltip, e.g. "40k hrs" or "14 projects". */
   detail?: string;
+  /** Makes the term a link, e.g. to a filtered listing. */
+  href?: string;
+  /** The tooltip's call to action for a linked term. Default "See more". */
+  cta?: string;
 }
 
 interface TechCloudProps {
@@ -31,6 +44,7 @@ interface TechCloudProps {
   label: string;
   /** Read after each name by screen readers, per weight. */
   weightLabels?: Record<TechCloudWeight, string>;
+  linkComponent?: LinkComponent;
   className?: string;
 }
 
@@ -40,27 +54,63 @@ const DEFAULT_WEIGHT_LABELS: Record<TechCloudWeight, string> = {
   3: "core",
 };
 
-/** A weighted word cloud of technologies: bigger and brighter means used more. A wrapping `<ul>`. */
+const tooltipClassName = cn(
+  "pointer-events-none absolute bottom-full left-1/2 z-30 mb-xs flex -translate-x-1/2 translate-y-2xs flex-col items-center gap-2xs",
+  "whitespace-nowrap rounded-sm border border-hairline bg-surface-raised px-sm py-xs opacity-0 shadow-overlay",
+  "transition duration-300 group-hover:translate-y-0 group-hover:opacity-100",
+  "group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:transition-none",
+);
+
+/**
+ * A weighted word cloud: names only, each drifting slowly. Hovering or focusing a term shows
+ * its `detail` and, when it links somewhere, a call to action. A wrapping `<ul>`.
+ */
 const TechCloud: React.FC<TechCloudProps> = ({
   items,
   label,
   weightLabels = DEFAULT_WEIGHT_LABELS,
+  linkComponent: Link = DefaultLink,
   className,
 }) => {
   return (
     <ul
       aria-label={label}
-      className={cn("flex flex-wrap items-baseline justify-center gap-x-md gap-y-sm list-none", className)}
+      className={cn("flex flex-wrap items-center justify-center gap-x-md gap-y-sm list-none", className)}
     >
-      {items.map((item) => (
-        <li key={item.name} className="flex items-baseline gap-2xs">
-          <span className={techCloudTermVariants({ weight: item.weight })}>{item.name}</span>
-          <span className="sr-only">, {weightLabels[item.weight]}</span>
-          {item.detail && (
-            <span className="text-2xs uppercase tracking-label text-muted">{item.detail}</span>
-          )}
-        </li>
-      ))}
+      {items.map((item, index) => {
+        const tooltip = (item.detail || item.href) && (
+          <span className={tooltipClassName}>
+            {item.detail && <span className="text-2xs uppercase tracking-label text-muted">{item.detail}</span>}
+            {item.href && (
+              <span className="flex items-center gap-2xs text-xs text-brand-primary">
+                {item.cta ?? "See more"}
+                <ArrowRight size={12} aria-hidden="true" />
+              </span>
+            )}
+          </span>
+        );
+        const term = (
+          <>
+            <span className={techCloudTermVariants({ weight: item.weight, interactive: Boolean(item.href) })}>
+              {item.name}
+            </span>
+            <span className="sr-only">, {weightLabels[item.weight]}</span>
+            {tooltip}
+          </>
+        );
+
+        return (
+          <TechCloudFloat key={item.name} index={index} className="group hover:z-30 focus-within:z-30">
+            {item.href ? (
+              <Link href={item.href} className="relative flex rounded-sm">
+                {term}
+              </Link>
+            ) : (
+              <span className="relative flex">{term}</span>
+            )}
+          </TechCloudFloat>
+        );
+      })}
     </ul>
   );
 };

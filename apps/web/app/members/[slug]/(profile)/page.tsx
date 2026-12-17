@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ProfilePage from "../../components/profile/profile-page";
-import { getMember, members } from "../../data/queries";
+import ProfileTabContent from "@me/app/components/profile/profile-tab-content";
+import { getProfile } from "@me/app/data/profile";
+import { getMember, members } from "@me/app/data/queries";
 
 interface MemberPageProps {
   params: Promise<{ slug: string }>;
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: MemberPageProps): Promise<Met
 /** A member's profile home: the first tab of their micro-site. */
 export default async function MemberPage({ params }: MemberPageProps) {
   const member = getMember((await params).slug);
-  if (!member) notFound();
-  return <ProfilePage member={member} tabIndex={0} />;
+  const tab = member && getProfile(member).tabs[0];
+  if (!member || !tab) notFound();
+  return <ProfileTabContent member={member} tab={tab} />;
 }

@@ -1,10 +1,10 @@
-import NextLink from "next/link";
 import { Button, EmptyState } from "@repo/ui";
+import ShallowLink from "../shallow-link";
 
 interface ListingEmptyProps {
   title: string;
   description?: string;
-  /** The unfiltered listing. */
+  /** The unfiltered listing. On the same page it is applied without a server request. */
   resetHref: string;
   resetLabel: string;
 }
@@ -17,7 +17,7 @@ const ListingEmpty: React.FC<ListingEmptyProps> = ({ title, description, resetHr
     description={description}
     action={
       <Button asChild size="sm">
-        <NextLink href={resetHref}>{resetLabel}</NextLink>
+        <ShallowLink href={resetHref}>{resetLabel}</ShallowLink>
       </Button>
     }
   />

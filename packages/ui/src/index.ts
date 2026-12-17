@@ -23,6 +23,7 @@ export * from "./components/key-value-list";
 export * from "./components/timeline";
 export * from "./components/tech-cloud";
 export * from "./components/meter-list";
+export * from "./components/radar-chart";
 export * from "./components/count-up";
 export * from "./components/step-list";
 export * from "./components/logo-wall";

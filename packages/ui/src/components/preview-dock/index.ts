@@ -1,4 +1,5 @@
 export {
+  PREVIEW_DOCK_NAVIGATE,
   PreviewDock,
   previewDockPaneVariants,
   previewDockSpacerVariants,
@@ -6,4 +7,4 @@ export {
   previewDockTabVariants,
   previewDockVariants,
 } from "./preview-dock";
-export type { PreviewDockItem, PreviewDockProps } from "./preview-dock";
+export type { PreviewDockItem, PreviewDockNavigateMessage, PreviewDockProps } from "./preview-dock";

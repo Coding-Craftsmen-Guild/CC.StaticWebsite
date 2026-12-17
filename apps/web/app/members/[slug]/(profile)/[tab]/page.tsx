@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ProfilePage from "../../../components/profile/profile-page";
-import { getProfile, tabLabel } from "../../../data/profile";
-import { getMember, members } from "../../../data/queries";
+import ProfileTabContent from "@me/app/components/profile/profile-tab-content";
+import { getProfile, tabLabel } from "@me/app/data/profile";
+import { getMember, members } from "@me/app/data/queries";
 
 interface MemberTabPageProps {
   params: Promise<{ slug: string; tab: string }>;
@@ -37,5 +37,5 @@ export default async function MemberTabPage({ params }: MemberTabPageProps) {
   const { member, tabIndex } = await findTab(params);
   // The first tab lives at /members/<slug>; its kind is not a static param here.
   if (!member || tabIndex < 1) notFound();
-  return <ProfilePage member={member} tabIndex={tabIndex} />;
+  return <ProfileTabContent member={member} tab={getProfile(member).tabs[tabIndex]!} />;
 }

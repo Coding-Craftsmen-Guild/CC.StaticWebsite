@@ -33,7 +33,7 @@ export default async function MemberPreviewPage({ params }: MemberPreviewPagePro
   return (
     <div data-embed>
       <EmbedLinks />
-      <ProfileTabContent member={member} tab={tab} border="none" py="md" />
+      <ProfileTabContent member={member} tab={tab} border="none" py="md" aside="static" />
     </div>
   );
 }

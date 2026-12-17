@@ -1,31 +1,39 @@
 import NextImage from "next/image";
 import NextLink from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Quote } from "lucide-react";
 import {
-  AvatarGroup,
+  Avatar,
   Button,
-  Card,
   CardGrid,
   Chip,
   ChipList,
   EmptyState,
+  FaqList,
+  MeterList,
+  RadarChart,
+  Reveal,
   StatList,
+  StepList,
   Timeline,
+  Video,
+  cn,
+  toMeters,
 } from "@repo/ui";
 import {
-  contactHref,
   formatDate,
   getInsightsByAuthor,
   getMembers,
   getWork,
   getWorksByMember,
 } from "../../../data/queries";
-import type { Member, ProfileBlock as ProfileBlockData } from "../../../data/types";
+import { getIndustries, getTechnologies, ladderChart } from "../../../data/profile";
+import type { Member, ProfileBlock as ProfileBlockData, Work } from "../../../data/types";
 import InsightCard from "../../cards/insight-card";
 import WorkCard from "../../cards/work-card";
+import { ContactLink } from "../../contact-dialog";
 
-/** Where a block sits in its tab: the wide main column, the sidebar, or a single full-width column. */
-type BlockPlacement = "main" | "aside" | "full";
+/** Where a block sits in its tab: the wide main column, the sidebar, a single full-width column, or one half of a "columns" block. */
+type BlockPlacement = "main" | "aside" | "full" | "column";
 
 interface ProfileBlockProps {
   block: ProfileBlockData;
@@ -33,20 +41,112 @@ interface ProfileBlockProps {
   placement: BlockPlacement;
 }
 
-const statColumns: Record<BlockPlacement, 2 | 4> = { main: 4, aside: 2, full: 4 };
-const gridColumns: Record<BlockPlacement, 1 | 2 | 3> = { main: 2, aside: 1, full: 3 };
+const statColumns: Record<BlockPlacement, 2 | 4> = { main: 4, aside: 2, full: 4, column: 2 };
+const gridColumns: Record<BlockPlacement, 1 | 2 | 3> = { main: 2, aside: 1, full: 3, column: 1 };
+const stepColumns: Record<BlockPlacement, 2 | 3> = { main: 3, aside: 2, full: 3, column: 2 };
+const galleryGrid: Record<BlockPlacement, string> = {
+  main: "sm:grid-cols-2 lg:grid-cols-3",
+  aside: "grid-cols-2",
+  full: "sm:grid-cols-2 lg:grid-cols-3",
+  column: "sm:grid-cols-2",
+};
+const peopleGrid: Record<BlockPlacement, string> = {
+  main: "sm:grid-cols-2",
+  aside: "",
+  full: "sm:grid-cols-2 lg:grid-cols-3",
+  column: "",
+};
+const quoteSize: Record<BlockPlacement, string> = { main: "text-2xl", aside: "text-base", full: "text-2xl", column: "text-xl" };
+const pullQuoteSize: Record<BlockPlacement, string> = {
+  main: "text-2xl md:text-3xl",
+  aside: "text-base",
+  full: "text-2xl md:text-3xl",
+  column: "text-2xl",
+};
+const leadSize: Record<BlockPlacement, string> = {
+  main: "text-xl md:text-2xl",
+  aside: "text-base",
+  full: "text-xl md:text-2xl",
+  column: "text-xl",
+};
 
-interface PanelProps {
+const quietLink = "inline-flex items-center gap-xs text-sm text-foreground-light hover:text-brand-primary transition-colors";
+
+interface FrameProps {
   title?: string;
+  /** A link at the end of the title row (main column only). */
+  action?: React.ReactNode;
   children: React.ReactNode;
 }
 
-/** A titled glass panel; most blocks render inside one. */
-const Panel: React.FC<PanelProps> = ({ title, children }) => (
-  <Card className="flex flex-col gap-md">
-    {title && <h3 className="text-xl">{title}</h3>}
+/** A block in the main column: an open section, its title followed by a hairline. Fades up on scroll. */
+const MainFrame: React.FC<FrameProps> = ({ title, action, children }) => (
+  <Reveal className="flex flex-col gap-md">
+    {title && (
+      <div className="flex items-center gap-md">
+        <h3 className="text-2xl">{title}</h3>
+        <span aria-hidden="true" className="h-px flex-1 bg-hairline" />
+        {action}
+      </div>
+    )}
     {children}
-  </Card>
+  </Reveal>
+);
+
+/** A block in the sidebar fact sheet: a small label over its content; the card divides the blocks. */
+const AsideFrame: React.FC<FrameProps> = ({ title, children }) => (
+  <div className="flex flex-col gap-sm py-md first:pt-0 last:pb-0">
+    {title && <h3 className="text-2xs uppercase tracking-label text-muted">{title}</h3>}
+    {children}
+  </div>
+);
+
+interface FrameSwitchProps extends FrameProps {
+  placement: BlockPlacement;
+}
+
+const Frame: React.FC<FrameSwitchProps> = ({ placement, ...props }) =>
+  placement === "aside" ? <AsideFrame {...props} /> : <MainFrame {...props} />;
+
+interface PersonLineProps {
+  name: string;
+  detail: string;
+}
+
+/** Avatar, name and one muted line: a collaborator or the source of a quote. */
+const PersonLine: React.FC<PersonLineProps> = ({ name, detail }) => (
+  <span className="flex items-center gap-sm">
+    <Avatar name={name} size="lg" />
+    <span className="flex flex-col">
+      <span className="text-sm text-foreground transition-colors group-hover:text-brand-primary">{name}</span>
+      <span className="text-xs text-muted">{detail}</span>
+    </span>
+  </span>
+);
+
+interface CompactItem {
+  key: string;
+  href: string;
+  title: string;
+  meta: string;
+}
+
+interface CompactListProps {
+  items: CompactItem[];
+}
+
+/** Works or insights as a list of titled links: how card grids appear in the sidebar. */
+const CompactList: React.FC<CompactListProps> = ({ items }) => (
+  <ul className="flex flex-col gap-sm list-none">
+    {items.map((item) => (
+      <li key={item.key}>
+        <NextLink href={item.href} className="group flex flex-col gap-2xs rounded-sm">
+          <span className="text-sm text-foreground transition-colors group-hover:text-brand-primary">{item.title}</span>
+          <span className="text-2xs uppercase tracking-label text-muted">{item.meta}</span>
+        </NextLink>
+      </li>
+    ))}
+  </ul>
 );
 
 interface BlockProps {
@@ -56,33 +156,37 @@ interface BlockProps {
 }
 
 const StatsBlock: React.FC<BlockProps> = ({ member, placement }) => (
-  <Panel title="At a glance">
+  <Frame title="At a glance" placement={placement}>
     <StatList items={member.stats} columns={statColumns[placement]} />
-  </Panel>
+  </Frame>
 );
 
-const AboutBlock: React.FC<BlockProps> = ({ member }) => (
-  <Panel title="About">
-    <div className="flex flex-col gap-sm max-w-measure">
-      {member.about.map((paragraph, index) => (
-        <p key={index}>{paragraph}</p>
-      ))}
-    </div>
-  </Panel>
-);
+const AboutBlock: React.FC<BlockProps> = ({ member, placement }) => {
+  const [lead, ...rest] = member.about;
+  return (
+    <Frame title="About" placement={placement}>
+      <div className="flex flex-col gap-sm max-w-measure">
+        {lead && <p className={cn("font-light text-foreground", leadSize[placement])}>{lead}</p>}
+        {rest.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
+        ))}
+      </div>
+    </Frame>
+  );
+};
 
-const SkillsBlock: React.FC<BlockProps> = ({ member }) => (
-  <Panel title="Skills">
+const SkillsBlock: React.FC<BlockProps> = ({ member, placement }) => (
+  <Frame title="Skills" placement={placement}>
     <ChipList>
       {member.skills.map((skill) => (
         <Chip key={skill} label={skill} />
       ))}
     </ChipList>
-  </Panel>
+  </Frame>
 );
 
-const ExperienceBlock: React.FC<BlockProps> = ({ member }) => (
-  <Panel title="Experience">
+const ExperienceBlock: React.FC<BlockProps> = ({ member, placement }) => (
+  <Frame title="Experience" placement={placement}>
     <Timeline
       as="h4"
       items={member.experience.map((entry) => ({
@@ -92,63 +196,73 @@ const ExperienceBlock: React.FC<BlockProps> = ({ member }) => (
         description: entry.summary,
       }))}
     />
-  </Panel>
+  </Frame>
 );
 
-const LinksBlock: React.FC<BlockProps> = ({ member }) => (
-  <Panel title="Elsewhere">
-    <ul className="flex flex-col gap-xs">
+const LinksBlock: React.FC<BlockProps> = ({ member, placement }) => (
+  <Frame title="Elsewhere" placement={placement}>
+    <ul className="flex flex-wrap gap-x-md gap-y-xs list-none">
       {member.links.map((link) => (
         <li key={link.href}>
-          <a
-            href={link.href}
-            className="inline-flex items-center gap-xs text-sm text-foreground-light hover:text-brand-primary transition-colors"
-          >
+          <a href={link.href} className={quietLink}>
             {link.label}
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </li>
       ))}
     </ul>
-  </Panel>
+  </Frame>
 );
 
-const CollaboratorsBlock: React.FC<BlockProps> = ({ member }) => {
-  const people = getMembers(member.collaborators).map((person) => ({
-    name: person.name,
-    href: `/members/${person.slug}`,
-  }));
+const CollaboratorsBlock: React.FC<BlockProps> = ({ member, placement }) => {
+  const people = getMembers(member.collaborators);
   if (people.length === 0) return null;
 
   return (
-    <Panel title="Works with">
-      <AvatarGroup people={people} size="lg" linkComponent={NextLink} />
-    </Panel>
+    <Frame title="Works with" placement={placement}>
+      <ul className={cn("grid gap-sm list-none", peopleGrid[placement])}>
+        {people.map((person) => (
+          <li key={person.slug}>
+            <NextLink href={`/members/${person.slug}`} className="group inline-flex rounded-sm">
+              <PersonLine name={person.name} detail={person.role} />
+            </NextLink>
+          </li>
+        ))}
+      </ul>
+    </Frame>
   );
 };
 
-const OpenToEngagementsBlock: React.FC<BlockProps> = ({ block, member }) => {
+const OpenToEngagementsBlock: React.FC<BlockProps> = ({ block, member, placement }) => {
   if (block.type !== "open-to-engagements") return null;
   return (
-    <Panel title="Open to engagements">
+    <Frame title="Open to engagements" placement={placement}>
       <p className="text-sm">{block.text}</p>
       <div>
         <Button asChild size="sm">
-          <NextLink href={contactHref(member, "consultation")}>Book a consultation</NextLink>
+          <ContactLink member={member.slug} inquiry="consultation">
+            Book a consultation
+          </ContactLink>
         </Button>
       </div>
-    </Panel>
+    </Frame>
   );
 };
 
-const FeaturedWorkBlock: React.FC<BlockProps> = ({ block }) => {
+const workItem = (work: Work): CompactItem => ({
+  key: work.slug,
+  href: `/works/${work.slug}`,
+  title: work.title,
+  meta: `${work.client} · ${work.year}`,
+});
+
+const FeaturedWorkBlock: React.FC<BlockProps> = ({ block, placement }) => {
   const work = block.type === "featured-work" ? getWork(block.work) : undefined;
   if (!work) return null;
   return (
-    <div className="flex flex-col gap-sm">
-      <h3 className="text-xl">Featured work</h3>
-      <WorkCard work={work} as="h4" />
-    </div>
+    <Frame title="Featured work" placement={placement}>
+      {placement === "aside" ? <CompactList items={[workItem(work)]} /> : <WorkCard work={work} as="h4" />}
+    </Frame>
   );
 };
 
@@ -159,19 +273,21 @@ const WorksGridBlock: React.FC<BlockProps> = ({ block, member, placement }) => {
   const more = all.length > works.length;
 
   return (
-    <div className="flex flex-col gap-sm">
-      <div className="flex items-baseline justify-between gap-sm">
-        <h3 className="text-xl">Works</h3>
-        {more && (
-          <NextLink
-            href={`/members/${member.slug}/works`}
-            className="text-sm text-foreground-light hover:text-brand-primary transition-colors"
-          >
+    <Frame
+      title="Works"
+      placement={placement}
+      action={
+        more && (
+          <NextLink href={`/members/${member.slug}/works`} className={quietLink}>
             All {all.length} works
+            <ArrowRight size={14} aria-hidden="true" />
           </NextLink>
-        )}
-      </div>
-      {works.length > 0 ? (
+        )
+      }
+    >
+      {works.length > 0 && placement === "aside" ? (
+        <CompactList items={works.map(workItem)} />
+      ) : works.length > 0 ? (
         <CardGrid columns={gridColumns[placement]}>
           {works.map((work) => (
             <WorkCard key={work.slug} work={work} as="h4" />
@@ -180,7 +296,7 @@ const WorksGridBlock: React.FC<BlockProps> = ({ block, member, placement }) => {
       ) : (
         <EmptyState as="h4" title="No works yet" description="Case studies appear here once an engagement is published." />
       )}
-    </div>
+    </Frame>
   );
 };
 
@@ -190,9 +306,17 @@ const InsightsListBlock: React.FC<BlockProps> = ({ block, member, placement }) =
   const insights = all.slice(0, limit ?? all.length);
 
   return (
-    <div className="flex flex-col gap-sm">
-      <h3 className="text-xl">Insights</h3>
-      {insights.length > 0 ? (
+    <Frame title="Insights" placement={placement}>
+      {insights.length > 0 && placement === "aside" ? (
+        <CompactList
+          items={insights.map((insight) => ({
+            key: insight.slug,
+            href: `/insights/${insight.slug}`,
+            title: insight.title,
+            meta: formatDate(insight.date),
+          }))}
+        />
+      ) : insights.length > 0 ? (
         <CardGrid columns={gridColumns[placement]}>
           {insights.map((insight) => (
             <InsightCard key={insight.slug} insight={insight} as="h4" hideAuthor />
@@ -201,32 +325,35 @@ const InsightsListBlock: React.FC<BlockProps> = ({ block, member, placement }) =
       ) : (
         <EmptyState as="h4" title="No insights yet" />
       )}
-    </div>
+    </Frame>
   );
 };
 
-const TestimonialsBlock: React.FC<BlockProps> = ({ member }) => {
+const TestimonialsBlock: React.FC<BlockProps> = ({ member, placement }) => {
   if (member.testimonials.length === 0) return null;
   return (
-    <Panel title="What clients say">
-      <div className="flex flex-col gap-md">
+    <Frame title="What clients say" placement={placement}>
+      <div className="flex flex-col gap-lg">
         {member.testimonials.map((testimonial) => (
-          <figure key={testimonial.name} className="flex flex-col gap-xs border-l border-hairline pl-md">
+          <figure key={testimonial.name} className="flex flex-col gap-md">
+            <Quote size={24} className="text-brand-primary" aria-hidden="true" />
             <blockquote>
-              <p>“{testimonial.text}”</p>
+              <p className={cn("font-light text-foreground max-w-measure", quoteSize[placement])}>
+                “{testimonial.text}”
+              </p>
             </blockquote>
-            <figcaption className="text-sm text-muted">
-              {testimonial.name}, {testimonial.title}
+            <figcaption>
+              <PersonLine name={testimonial.name} detail={testimonial.title} />
             </figcaption>
           </figure>
         ))}
       </div>
-    </Panel>
+    </Frame>
   );
 };
 
-const ActivityBlock: React.FC<BlockProps> = ({ member }) => (
-  <Panel title="Recent activity">
+const ActivityBlock: React.FC<BlockProps> = ({ member, placement }) => (
+  <Frame title="Recent activity" placement={placement}>
     <Timeline
       as="h4"
       items={member.activity.map((entry) => ({
@@ -240,36 +367,148 @@ const ActivityBlock: React.FC<BlockProps> = ({ member }) => (
         meta: formatDate(entry.date),
       }))}
     />
-  </Panel>
+  </Frame>
 );
 
-const TextBlock: React.FC<BlockProps> = ({ block }) => {
+const TextBlock: React.FC<BlockProps> = ({ block, placement }) => {
   if (block.type !== "text") return null;
   return (
-    <Panel title={block.heading}>
+    <Frame title={block.heading} placement={placement}>
       <p className="max-w-measure">{block.body}</p>
-    </Panel>
+    </Frame>
   );
 };
 
-const MediaBlock: React.FC<BlockProps> = ({ block }) => {
+const MediaBlock: React.FC<BlockProps> = ({ block, placement }) => {
   if (block.type !== "media") return null;
   return (
-    <figure className="flex flex-col gap-xs">
-      <div className="relative aspect-video overflow-hidden rounded-sm border border-hairline">
-        <NextImage src={block.image} alt={block.caption ?? ""} fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
-      </div>
-      {block.caption && <figcaption className="text-sm text-muted">{block.caption}</figcaption>}
-    </figure>
+    <Frame placement={placement}>
+      <figure className="flex flex-col gap-xs">
+        <div className="relative aspect-video overflow-hidden rounded-sm border border-hairline">
+          <NextImage src={block.image} alt={block.caption ?? ""} fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
+        </div>
+        {block.caption && <figcaption className="text-sm text-muted">{block.caption}</figcaption>}
+      </figure>
+    </Frame>
   );
 };
 
-const QuoteBlock: React.FC<BlockProps> = ({ block }) => {
+const QuoteBlock: React.FC<BlockProps> = ({ block, placement }) => {
   if (block.type !== "quote") return null;
   return (
-    <blockquote className="border-l border-brand-primary/30 pl-md">
-      <p className="text-2xl font-light text-foreground">“{block.text}”</p>
-    </blockquote>
+    <Frame placement={placement}>
+      <blockquote className="flex flex-col gap-md">
+        <Quote size={24} className="text-brand-primary" aria-hidden="true" />
+        <p className={cn("font-light text-foreground max-w-measure", pullQuoteSize[placement])}>“{block.text}”</p>
+      </blockquote>
+    </Frame>
+  );
+};
+
+const TechnologiesBlock: React.FC<BlockProps> = ({ member, placement }) => {
+  const items = getTechnologies(member);
+  if (items.length === 0) return null;
+  return (
+    <Frame title="Technology" placement={placement}>
+      <MeterList items={toMeters(items)} />
+    </Frame>
+  );
+};
+
+const IndustriesBlock: React.FC<BlockProps> = ({ member, placement }) => {
+  const items = getIndustries(member);
+  if (items.length === 0) return null;
+  return (
+    <Frame title="Industries" placement={placement}>
+      <MeterList items={toMeters(items)} />
+    </Frame>
+  );
+};
+
+const LadderBlock: React.FC<BlockProps> = ({ member, placement }) => (
+  <Frame title="Engineering ladder" placement={placement}>
+    <RadarChart axes={ladderChart(member)} label={`${member.name}'s engineering ladder`} />
+  </Frame>
+);
+
+const FaqBlock: React.FC<BlockProps> = ({ block, member, placement }) => {
+  if (block.type !== "faq") return null;
+  const items = block.items ?? member.faq ?? [];
+  if (items.length === 0) return null;
+  return (
+    <Frame title={block.heading ?? "Questions"} placement={placement}>
+      <FaqList items={items} as="h4" />
+    </Frame>
+  );
+};
+
+const GalleryBlock: React.FC<BlockProps> = ({ block, placement }) => {
+  if (block.type !== "gallery" || block.images.length === 0) return null;
+  return (
+    <Frame title={block.heading} placement={placement}>
+      <ul className={cn("grid gap-md list-none", galleryGrid[placement])}>
+        {block.images.map((item) => (
+          <li key={item.image}>
+            <figure className="flex flex-col gap-xs">
+              <div className="relative aspect-4/3 overflow-hidden rounded-sm border border-hairline">
+                <NextImage src={item.image} alt={item.caption ?? ""} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+              </div>
+              {item.caption && <figcaption className="text-sm text-muted">{item.caption}</figcaption>}
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </Frame>
+  );
+};
+
+const VideoBlock: React.FC<BlockProps> = ({ block, placement }) => {
+  if (block.type !== "video") return null;
+  return (
+    <Frame title={block.heading} placement={placement}>
+      <figure className="flex flex-col gap-xs">
+        <Video src={block.src} thumbnail={block.poster} controls playsInline className="aspect-video w-full rounded-sm border border-hairline object-cover" />
+        {block.caption && <figcaption className="text-sm text-muted">{block.caption}</figcaption>}
+      </figure>
+    </Frame>
+  );
+};
+
+const StepsBlock: React.FC<BlockProps> = ({ block, placement }) => {
+  if (block.type !== "steps") return null;
+  return (
+    <Frame title={block.heading} placement={placement}>
+      {placement === "aside" ? (
+        <ol className="flex flex-col gap-sm list-none">
+          {block.items.map((item, index) => (
+            <li key={item.title} className="flex flex-col gap-2xs">
+              <span className="text-2xs tracking-label text-brand-primary tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+              <span className="text-sm text-foreground">{item.title}</span>
+              <span className="text-sm text-foreground-light">{item.description}</span>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <StepList items={block.items} columns={stepColumns[placement]} as="h4" />
+      )}
+    </Frame>
+  );
+};
+
+/** Layout: two columns of blocks. In the sidebar the columns stack. */
+const ColumnsBlock: React.FC<BlockProps> = ({ block, member, placement }) => {
+  if (block.type !== "columns") return null;
+  const inner = placement === "aside" ? "aside" : "column";
+  return (
+    <div className="grid gap-xl md:grid-cols-2">
+      {block.columns.map((column, columnIndex) => (
+        <div key={columnIndex} className="flex flex-col gap-xl">
+          {column.map((item, index) => (
+            <ProfileBlock key={index} block={item} member={member} placement={inner} />
+          ))}
+        </div>
+      ))}
+    </div>
   );
 };
 
@@ -290,12 +529,20 @@ const registry: Record<ProfileBlockData["type"], React.FC<BlockProps>> = {
   text: TextBlock,
   media: MediaBlock,
   quote: QuoteBlock,
+  technologies: TechnologiesBlock,
+  industries: IndustriesBlock,
+  ladder: LadderBlock,
+  faq: FaqBlock,
+  gallery: GalleryBlock,
+  video: VideoBlock,
+  steps: StepsBlock,
+  columns: ColumnsBlock,
 };
 
-const ProfileBlock: React.FC<ProfileBlockProps> = ({ block, member, placement }) => {
+function ProfileBlock({ block, member, placement }: ProfileBlockProps) {
   const Block = registry[block.type];
   return <Block block={block} member={member} placement={placement} />;
-};
+}
 
 export default ProfileBlock;
 export type { BlockPlacement };

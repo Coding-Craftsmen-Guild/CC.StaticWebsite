@@ -96,7 +96,11 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
       ref={rootRef}
       className={cn("relative", className)}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+        // Tabbing out closes the panel. A click on an option label blurs the search box with no
+        // relatedTarget (labels take no focus), so that must not close it: the pointerdown
+        // listener above handles clicks outside.
+        const next = event.relatedTarget as Node | null;
+        if (next && !event.currentTarget.contains(next)) setOpen(false);
       }}
     >
       <button

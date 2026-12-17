@@ -5,16 +5,16 @@ import { cva } from "class-variance-authority";
 import { Menu, X } from "lucide-react";
 import { cn } from "../../lib/utils";
 
-const headerNavVariants = cva("gap-xs", {
+const headerNavVariants = cva("", {
   variants: {
     // Below md the nav is a disclosure panel under the header; from md up it is always an inline row.
     open: {
       true: [
-        "flex flex-col items-stretch absolute top-full inset-x-0 z-50 max-h-screen overflow-y-auto",
+        "block absolute top-full inset-x-0 z-50 max-h-screen overflow-y-auto",
         "p-sm bg-surface-raised border-b border-border shadow-overlay",
-        "md:static md:flex-row md:items-center md:p-0 md:bg-transparent md:border-0 md:shadow-none md:overflow-visible",
+        "md:static md:p-0 md:bg-transparent md:border-0 md:shadow-none md:overflow-visible",
       ],
-      false: "hidden md:flex md:items-center",
+      false: "hidden md:block",
     },
   },
   defaultVariants: {
@@ -23,6 +23,7 @@ const headerNavVariants = cva("gap-xs", {
 });
 
 interface HeaderNavProps {
+  /** HeaderNavItem elements; each renders an <li> of the nav list. */
   children: React.ReactNode;
   /** Always-visible controls next to the menu button, e.g. HeaderThemeToggle. */
   actions?: React.ReactNode;
@@ -57,7 +58,8 @@ const HeaderNav: React.FC<HeaderNavProps> = ({ children, actions, label = "Main"
   return (
     <div className={cn("flex items-center gap-xs", className)}>
       <nav ref={navRef} id={navId} aria-label={label} className={headerNavVariants({ open })}>
-        {children}
+        {/* The items are a list: each child is a HeaderNavItem, which renders an <li>. */}
+        <ul className="flex list-none flex-col items-stretch gap-xs md:flex-row md:items-center">{children}</ul>
       </nav>
       {actions}
       <button

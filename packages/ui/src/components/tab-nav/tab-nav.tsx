@@ -5,7 +5,7 @@ import { DefaultLink, type LinkComponent } from "../../lib/link";
 // Tabs as links: each tab is its own URL, so the current one is a page
 // (aria-current="page"), not an ARIA tab panel.
 const tabNavLinkVariants = cva(
-  "inline-flex items-center h-control-md whitespace-nowrap border-b -mb-px text-sm transition-colors duration-200",
+  "inline-flex items-center h-control-md whitespace-nowrap border-b text-sm transition-colors duration-200",
   {
     variants: {
       current: {
@@ -49,7 +49,9 @@ const TabNav: React.FC<TabNavProps> = ({
         className
       )}
     >
-      <nav aria-label={label} className="overflow-x-auto">
+      {/* -mb-px lays the current tab's underline over the bar's hairline; md:self-end keeps it
+          there when the actions sit beside the tabs. The strip scrolls without a visible bar. */}
+      <nav aria-label={label} className="-mb-px overflow-x-auto scrollbar-none md:self-end">
         <ul className="flex gap-md list-none">
           {items.map((item) => (
             <li key={item.href} className="flex">

@@ -25,12 +25,12 @@ interface StatListProps extends VariantProps<typeof statListVariants> {
   className?: string;
 }
 
-/** Key figures: a large value over a small caps label. A `<dl>`; the value reads after its label and counts up on first view. */
+/** Key figures: a large value over a small caps label; values line up along the top of a row. A `<dl>`; the value reads after its label and counts up on first view. */
 const StatList: React.FC<StatListProps> = ({ items, columns, className }) => {
   return (
     <dl className={cn(statListVariants({ columns }), className)}>
       {items.map((item, index) => (
-        <div key={item.label} className="flex flex-col-reverse gap-2xs border-l border-hairline pl-sm">
+        <div key={item.label} className="flex flex-col-reverse justify-end gap-2xs border-l border-hairline pl-sm">
           <dt className="text-2xs uppercase tracking-label text-muted">{item.label}</dt>
           <dd className="text-4xl font-light text-foreground tabular-nums">
             <CountUp value={item.value} step={Math.min(index, 5) as 0 | 1 | 2 | 3 | 4 | 5} />

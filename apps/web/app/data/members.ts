@@ -30,6 +30,8 @@ const members: Member[] = [
     links: [
       { label: "GitHub", href: "https://github.com" },
       { label: "LinkedIn", href: "https://www.linkedin.com" },
+      { label: "X", href: "https://x.com" },
+      { label: "Website", href: "https://example.com" },
     ],
     collaborators: ["jamie-fox", "morgan-lee", "samira-patel"],
     activity: [
@@ -40,14 +42,48 @@ const members: Member[] = [
     testimonials: [
       { text: "Alex left us with a codebase our own team could extend from week one. That is rare.", name: "Ines Duarte", title: "CTO, Tessellate" },
     ],
+    hoursPerWeek: 16,
+    photo: "/imagery/craftsman.png",
+    ladder: { technology: 4, system: 4, people: 3, process: 4, influence: 3 },
+    technologies: [
+      { label: "TypeScript", years: 11 },
+      { label: "Node.js", years: 12 },
+      { label: "PostgreSQL", years: 14 },
+      { label: "React", years: 9 },
+      { label: "Event sourcing", years: 7 },
+    ],
+    industries: [
+      { label: "Fintech", years: 8 },
+      { label: "B2B software", years: 6 },
+      { label: "E-commerce", years: 3 },
+    ],
+    faq: [
+      { question: "What kind of engagement suits you best?", answer: "Architecture reviews, and lead-engineer roles on products that need to last: a clear goal, a small team and room to simplify." },
+      { question: "Do you work with an existing team?", answer: "Yes. Most engagements pair me with the client's engineers, and the handover starts in the first week, not the last." },
+      { question: "How soon can you start?", answer: "Reviews can usually start within two weeks. Longer roles are booked from Q2 2027." },
+    ],
     profile: {
       background: { kind: "preset", preset: "foil-grain" },
       tabs: [
         {
           kind: "overview",
           template: "sidebar-main",
-          aside: [{ type: "open-to-engagements", text: "Open to architecture reviews and lead-engineer roles from Q2 2027." }, { type: "skills" }, { type: "links" }],
-          main: [{ type: "about" }, { type: "featured-work", work: "multitenant-saas-platform" }, { type: "testimonials" }, { type: "collaborators" }],
+          aside: [
+            { type: "open-to-engagements", text: "Open to architecture reviews and lead-engineer roles from Q2 2027." },
+            { type: "stats" },
+            { type: "skills" },
+            { type: "works-grid", limit: 3 },
+            { type: "insights-list", limit: 2 },
+            { type: "links" },
+          ],
+          main: [
+            { type: "about" },
+            { type: "columns", columns: [[{ type: "technologies" }], [{ type: "industries" }]] },
+            { type: "featured-work", work: "multitenant-saas-platform" },
+            { type: "testimonials" },
+            { type: "faq" },
+            { type: "collaborators" },
+          ],
         },
         { kind: "works", template: "single", aside: [], main: [{ type: "works-grid" }] },
         { kind: "insights", template: "single", aside: [], main: [{ type: "insights-list" }] },
@@ -213,8 +249,26 @@ const members: Member[] = [
             { type: "quote", text: "Accessibility is the first constraint, not the last check." },
             { type: "about" },
             { type: "media", image: "/imagery/watchmaking.webp", caption: "Detail work: the part of design nobody sees and everyone feels." },
+            {
+              type: "steps",
+              heading: "How I work",
+              items: [
+                { title: "Listen", description: "Interviews and a content audit before any screen is drawn." },
+                { title: "Systemise", description: "Tokens and components first, so every screen after is cheap." },
+                { title: "Ship as code", description: "The design system lands in the repository, documented and tested." },
+              ],
+            },
             { type: "featured-work", work: "komarov-experience-redesign" },
-            { type: "skills" },
+            {
+              type: "gallery",
+              heading: "From the studio",
+              images: [
+                { image: "/imagery/violin.webp", caption: "Material studies" },
+                { image: "/imagery/swordsmith.webp", caption: "Workshop day" },
+                { image: "/imagery/craftsmen.png", caption: "Design review" },
+              ],
+            },
+            { type: "columns", columns: [[{ type: "technologies" }], [{ type: "skills" }]] },
           ],
         },
         { kind: "works", label: "Selected work", template: "single", aside: [], main: [{ type: "works-grid" }] },
@@ -1208,6 +1262,10 @@ const members: Member[] = [
     ],
     testimonials: [
       { text: "Leila turned 300 applications into a one-page picture our board could make decisions from.", name: "Thomas Gruber", title: "CIO, Donau Versicherung" },
+    ],
+    faq: [
+      { question: "How long does a landscape review take?", answer: "Four to six weeks for a few hundred applications, ending with a one-page map and a costed target architecture." },
+      { question: "Who do you need access to?", answer: "The people who own budgets and the people who run the systems. A review without both produces a diagram nobody acts on." },
     ],
   },
   {

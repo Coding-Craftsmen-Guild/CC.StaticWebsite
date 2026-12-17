@@ -2,6 +2,7 @@
 
 import { animate, useInView } from "motion/react";
 import { useEffect, useRef } from "react";
+import { cn } from "../../lib/utils";
 import { EASE_OUT, ENTRANCE_SECONDS, STEP_SECONDS } from "../../lib/motion";
 import { usePrefersReducedMotion } from "../../lib/use-reduced-motion";
 
@@ -59,8 +60,9 @@ const CountUp: React.FC<CountUpProps> = ({ value, step = 0, className }) => {
   }, [inView, reduced, step, value]);
 
   return (
-    <span className={className}>
-      <span ref={ref} aria-hidden="true">
+    // The global `span` rule sets its own size and color; the figure takes its parent's type instead.
+    <span className={cn("[font:inherit] text-inherit", className)}>
+      <span ref={ref} aria-hidden="true" className="[font:inherit] text-inherit">
         {value}
       </span>
       <span className="sr-only">{value}</span>

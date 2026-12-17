@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import NextLink from "next/link";
-import { Avatar, Badge, DataTable, PreviewDock } from "@repo/ui";
+import { useRouter } from "next/navigation";
+import { Avatar, Badge, Button, DataTable, PreviewDock } from "@repo/ui";
 import type { DataTableColumn, PreviewDockItem } from "@repo/ui";
+import { ContactLink } from "../contact-dialog";
 
 interface MemberRow {
   slug: string;
@@ -12,6 +14,8 @@ interface MemberRow {
   craft: string;
   location: string;
   availability: string;
+  /** Hours a week open for work; sorts the availability column. */
+  hours: number;
   tone: "positive" | "accent" | "neutral";
   years: number;
   /** The first few skills, shown as chips. */
@@ -34,6 +38,7 @@ const MAX_OPEN = 4;
 const MembersDirectory: React.FC<MembersDirectoryProps> = ({ members }) => {
   const [open, setOpen] = useState<string[]>([]);
   const [active, setActive] = useState<string | undefined>();
+  const router = useRouter();
 
   const preview = (slug: string) => {
     setOpen((keys) => (keys.includes(slug) ? keys : [...keys, slug].slice(-MAX_OPEN)));
@@ -95,7 +100,7 @@ const MembersDirectory: React.FC<MembersDirectoryProps> = ({ members }) => {
       key: "availability",
       header: "Availability",
       hideBelow: "sm",
-      sortValue: (row) => row.availability,
+      sortValue: (row) => row.hours,
       cell: (row) => <Badge label={row.availability} tone={row.tone} className="whitespace-nowrap" />,
     },
     {
@@ -158,6 +163,16 @@ const MembersDirectory: React.FC<MembersDirectoryProps> = ({ members }) => {
         onCloseAll={closeAll}
         hrefLabel="Full profile"
         linkComponent={NextLink}
+        // The dock grows over the screen first, so the profile replaces the preview in place.
+        onNavigate={(href) => router.push(href)}
+        itemActions={(item) => (
+          <Button asChild variant="ghost" size="sm">
+            <ContactLink member={item.key}>
+              Talk to {item.title.split(" ")[0]}
+              <span className="sr-only">: open the contact form</span>
+            </ContactLink>
+          </Button>
+        )}
       />
     </>
   );

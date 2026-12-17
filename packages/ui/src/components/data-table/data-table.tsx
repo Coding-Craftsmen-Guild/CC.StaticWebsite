@@ -136,7 +136,7 @@ function DataTable<Row>({
   };
 
   return (
-    <div className={cn("overflow-x-auto rounded-sm border border-hairline", className)}>
+    <div className={cn("overflow-x-auto overflow-y-hidden rounded-sm border border-hairline", className)}>
       <table className="w-full border-collapse text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>

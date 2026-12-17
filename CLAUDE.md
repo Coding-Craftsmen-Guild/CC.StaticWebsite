@@ -133,6 +133,8 @@ Opacity variants are supported: `brand-primary/30`, `surface-raised/80`, etc. Ne
 - `max-h-listbox` → `320px` — tallest `MultiSelect` option list before it scrolls.
 - `h-dock` → `min(480px, 50dvh)` — open `PreviewDock` height.
 
+**Scrollbars** — `theme.css` makes every scrollbar thin with a `border-strong` thumb (`@layer base`). Rows that scroll sideways (tab strips) use `scrollbar-none`, which also clips vertical overflow so a 1px border overhang never adds a vertical scrollbar.
+
 **Focus** — `theme.css` sets a global `:focus-visible` outline (`2px solid var(--color-focus)`, offset 2px). Never add `outline-none` or a `focus:ring-*` replacement in components.
 
 ---
@@ -386,7 +388,7 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | FormSubmit | `form/` | Submit `Button`; disabled + `aria-busy` while submitting; `pendingLabel` |
 | FormRootError | `form/` | Form-level / submit error, `role="alert"` |
 | FormFieldset | `form/` | `<fieldset>` + `<legend>` for groups |
-| Header, HeaderLogo, HeaderNav, HeaderNavItem, HeaderThemeToggle | `header/` | Sticky glass header in a `GridRowContainer border="bottom"`; HeaderLogo takes a mark, an optional `title` / `subtitle` wordmark and a `label` (the site shows the mark alone); HeaderNav has `actions` and a mobile menu panel below `md`; nav items open by hover, keyboard or tap; theme toggle |
+| Header, HeaderLogo, HeaderNav, HeaderNavItem, HeaderThemeToggle | `header/` | Sticky glass header in a `GridRowContainer border="bottom"`; HeaderLogo takes a mark, an optional `title` / `subtitle` wordmark and a `label` (the site shows the mark alone); HeaderNav has `actions` and a mobile menu panel below `md`; HeaderNav renders a `<ul>`, each HeaderNavItem an `<li>` with `current` page/section (`page` sets `aria-current`); nav items open by hover, keyboard or tap; theme toggle |
 | Footer, FooterColumn, FooterLogo, FooterLinks, FooterText, FooterCopyright | `footer/` | Footer in a `GridRowContainer bgColor="background" border="top"`; FooterColumn takes a responsive `colSpan`; FooterLinks `as` heading (default h3) |
 | useZodForm | `lib/use-zod-form.ts` | `useForm` + zod resolver; validate on submit, re-validate on change, focus first error |
 | validation rules | `lib/validation.ts` | `requiredText`, `optionalText`, `emailAddress`, `requiredChoice`, `requiredCheckbox` |
@@ -396,16 +398,17 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | Chip, ChipList | `chip/` | Bordered label for skills and filters; a link with `href`, `selected` sets `aria-current` |
 | AvatarGroup | `avatar-group/` | Row of Avatars with "+N" past `max`; `size` sm/md/lg; people with `href` are links |
 | StatList | `stat-list/` | `<dl>` of big values and small labels; `columns` 2/3/4; values count up |
-| CountUp | `count-up/` | Counts the first number in a string up once in view (prefix, suffix, decimals kept); sr-only final value; client |
+| CountUp | `count-up/` | Counts the first number in a string up once in view (prefix, suffix, decimals kept); sr-only final value; inherits its parent's type (not the global `span` style); client |
 | KeyValueList | `key-value-list/` | `<dl>` rows; `layout` inline/stacked |
 | Timeline | `timeline/` | `<ol>` with a rail; `title` is a ReactNode |
 | TechCloud | `tech-cloud/` | The one word cloud (technologies, industries): names only, `weight` 1–3 sets size and tone, `size` md/lg (lg fills a row without a card), terms float; `detail` + `cta` in a hover/focus tooltip; `href` + `linkComponent` make terms links; `<ul aria-label>` |
 | MeterList, toMeters | `meter-list/` | `<dl>` of labelled values with a thin accent bar (0–100, 5% steps; the bar sits in the `dd`); value counts up, bar grows in. `toMeters(sources {label, amount, display}[])` scales amounts to the largest |
+| RadarChart | `radar-chart/` | SVG radar of one profile: `axes {label,value,display?}`, `max` (5), `label`; every axis labelled with name and level; `role="img"` |
 | StepList | `step-list/` | Numbered `<ol>` of steps; `columns` 2/3/4 |
 | LogoWall | `logo-wall/` | Grid of bordered cells (mark, name, detail); `columns` 3/4/6. Not used by the app now |
 | LogoCarousel | `logo-carousel/` | Certifications, partners and clients: `Carousel3D continuous` of logo cells; `bleed` runs it full viewport width with faded edges |
 | FaqList | `faq-list/` | Native `<details>` accordion; `as` heading level |
-| TabNav | `tab-nav/` | `<nav>` of links with `aria-current`; tabs are pages; `actions` slot |
+| TabNav | `tab-nav/` | `<nav>` of links with `aria-current`; tabs are pages; scrolls sideways with a hidden scrollbar; `actions` slot |
 | ViewToggle | `view-toggle/` | Segmented links (grid / list); not used by the app now |
 | EmptyState | `empty-state/` | Icon, heading, text and one action for empty listings |
 | SearchInput | `search-input/` | `Input type="search"` with a Search icon; `label` is the `aria-label` (and default placeholder); `ref` prop |
@@ -413,11 +416,11 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | FilterPanel | `filter-panel/` | Controlled `<search>` landmark: SearchInput, one MultiSelect per facet (`facets {key,label,options}`, `selection`, `onFacetChange`), Clear filters (focus back to search); `count` 3/4; `pending`; client |
 | FilterBar | `filter-bar/` | Single-choice filters as links (`options {label,href,selected}`), `actions` slot; server component |
 | DataTable | `data-table/` | Sortable table: `columns {key,header,cell,sortValue?,align?,hideBelow?,rowHeader?}`, `rows`, `getRowKey`, `isRowSelected?`, `defaultSort?`; sr-only caption; client |
-| PreviewDock | `preview-dock/` | Bottom panel of tabbed iframe previews with a full-page link, Compare (side by side), Minimize, Close all; portal; `data-preview-dock` drives scroll padding; client |
+| PreviewDock | `preview-dock/` | Bottom panel of tabbed iframe previews with a full-page link, Compare (side by side), Minimize, Close all; portal; `data-preview-dock` drives scroll padding; `itemActions` adds actions to a pane header; `onNavigate` makes the full-page link (and `PREVIEW_DOCK_NAVIGATE` messages from its iframes) expand the dock to full screen, then route client-side; client |
 | plural, resultCount | `lib/format.ts` | "3 works"; "3 of 12 works" while filtered |
 | DefaultLink | `lib/link.tsx` | Plain `<a>` fallback for every `linkComponent` prop; exports `LinkComponent`, `LinkComponentProps` |
 
-App building blocks in `apps/web/app/components/`: `ListingFilters` + `useListingQuery` (`FilterPanel` bound to the URL), `ListingEmpty` (empty listing with a reset link), `DataButton` (a `ButtonData` entry as a `Button`).
+App building blocks in `apps/web/app/components/`: `ListingFilters` + `useListingQuery` (`FilterPanel` bound to the URL with `history.replaceState`, no server request) and `useListingParams` (current params for client-side filtering), `ShallowLink` (query-only links via `history.pushState`), `WorksListing` / `MembersListing` / `InsightsListing` (filterable page bodies, filtered in the browser), `ListingEmpty` (empty listing with a reset link), `DataButton` (a `ButtonData` entry as a `Button`), `ContactDialogProvider` + `ContactLink` (the contact popup: a link to `/contact` that opens the form in a `Lightbox` on a plain click, also from inside a dock preview).
 
 When to use which, and what not to use them for: the catalog in `.claude/skills/react-component-standards/SKILL.md` §7.
 
@@ -481,7 +484,7 @@ Rules: use `Reveal` for scroll-in effects instead of writing `motion.*` props or
 
 ### Site data and routes
 
-Sample content is typed TS in `apps/web/app/data/` (crafts, members, works, insights, `discovery.ts` for the `/discovery` page, plus `queries.ts`, `profile.ts`, `filters.ts`, `search.ts` (the `/works` and `/members` text search, a stand-in for Lucene), `imagery.ts`). Row copy for the listing, guild and contact pages is in `data/page-sections.ts`; guild-wide aggregates (figures, tenure, industries, certifications, clients, testimonials) are in `queries.ts`. Long pages alternate plain and image rows with `RowStack` (`apps/web/app/components/row-stack/`); build shared rows with its `statsRow`, `stepsRow`, `testimonialsRow` and `faqRow`, and two side-by-side cards with `CardPair`. Keep the row before contact plain (`start="media"` when the stack follows a plain row). Routes, app cards, profile components and redirects: `DESIGN.md` §3.3.
+Sample content is typed TS in `apps/web/app/data/` (crafts, members, works, insights, `discovery.ts` for the `/discovery` page, plus `queries.ts`, `profile.ts`, `filters.ts`, `search.ts` (the `/works` and `/members` text search, a stand-in for Lucene), `imagery.ts`). Row copy for the listing, guild and contact pages is in `data/page-sections.ts`; guild-wide aggregates (figures, tenure, industries, certifications, clients, testimonials) are in `queries.ts`. Long pages alternate plain and image rows with `RowStack` (`apps/web/app/components/row-stack/`); build shared rows with its `statsRow`, `stepsRow`, `testimonialsRow` and `faqRow`, and two side-by-side cards with `CardPair`. Keep the row before contact plain (`start="media"` when the stack follows a plain row). A member's profile lives in the route group `members/[slug]/(profile)`: its layout renders the banner, tab bar and contact row once, and each tab is a page that renders only its blocks, so tab changes are client-side and keep the scroll position (`/members/[slug]/preview` sits outside the group). Availability is shown as hours a week (`availabilityText`, `weeklyHours` in `queries.ts`; `hoursPerWeek` on the member). Member profiles are built from blocks (`ProfileBlock` in `data/types.ts`, rendered by `components/profile/profile-block`): members order content blocks per tab and can set `photo`, `ladder`, `technologies`, `industries` and `faq`; `data/profile.ts` estimates the ladder and technology years and counts works per industry when they are not set. Routes, app cards, profile components and redirects: `DESIGN.md` §3.3.
 
 ---
 

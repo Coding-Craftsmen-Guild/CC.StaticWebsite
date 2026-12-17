@@ -177,9 +177,20 @@ const getMemberFigures = (list: Member[] = members): Stat[] => {
 };
 
 const availabilityLabel: Record<Availability, string> = {
-  available: "Available for work",
-  limited: "Limited availability",
+  available: "Full-time",
+  limited: "Part-time",
   booked: "Fully booked",
+};
+
+const defaultHours: Record<Availability, number> = { available: 40, limited: 20, booked: 0 };
+
+/** Hours a week the member can take on. */
+const weeklyHours = (member: Member) => member.hoursPerWeek ?? defaultHours[member.availability];
+
+/** Availability as an engagement size, e.g. "Part-time · 20 h/week". */
+const availabilityText = (member: Member) => {
+  const hours = weeklyHours(member);
+  return hours > 0 ? `${availabilityLabel[member.availability]} · ${hours} h/week` : availabilityLabel.booked;
 };
 
 const formatDate = (iso: string) =>
@@ -196,7 +207,9 @@ const contactHref = (member?: Member, type: "contact" | "consultation" | "partne
 };
 
 export {
+  weeklyHours,
   availabilityLabel,
+  availabilityText,
   contactHref,
   crafts,
   firstName,

@@ -14,7 +14,7 @@ interface ListingFiltersProps extends Pick<FilterPanelProps, "label" | "searchLa
   facets: ListingFacet[];
 }
 
-/** `FilterPanel` bound to the URL (/works, /members): see `useListingQuery`. */
+/** `FilterPanel` bound to the URL (/works, /members) without a server request: see `useListingQuery`. */
 const ListingFilters: React.FC<ListingFiltersProps> = ({ query, facets, ...panel }) => {
   const listing = useListingQuery({
     query,
@@ -30,7 +30,6 @@ const ListingFilters: React.FC<ListingFiltersProps> = ({ query, facets, ...panel
       selection={listing.selection}
       onFacetChange={listing.changeFacet}
       onClear={listing.clear}
-      pending={listing.pending}
     />
   );
 };

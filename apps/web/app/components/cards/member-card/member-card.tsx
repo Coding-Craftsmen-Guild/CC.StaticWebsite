@@ -2,7 +2,7 @@ import NextLink from "next/link";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Avatar, Badge, Card, CardCtaLink, Chip, ChipList } from "@repo/ui";
 import type { CardHeadingLevel } from "@repo/ui";
-import { availabilityLabel, getCraft } from "../../../data/queries";
+import { availabilityText, getCraft } from "../../../data/queries";
 import type { Availability, Member } from "../../../data/types";
 
 const memberCardBodyVariants = cva("flex gap-md", {
@@ -58,7 +58,7 @@ const MemberCard: React.FC<MemberCardProps> = ({ member, layout, as: Heading = "
           </div>
         </div>
         <div className="flex flex-1 flex-col gap-sm">
-          <Badge label={availabilityLabel[member.availability]} tone={availabilityTone[member.availability]} />
+          <Badge label={availabilityText(member)} tone={availabilityTone[member.availability]} />
           <p className="text-sm">{member.bio}</p>
           <ChipList>
             {member.skills.slice(0, 4).map((skill) => (

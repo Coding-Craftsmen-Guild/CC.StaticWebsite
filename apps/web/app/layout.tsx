@@ -3,6 +3,7 @@ import { Inter, Sora } from "next/font/google";
 import NextLink from "next/link";
 import "../styles/globals.css";
 import { Footer, FooterColumn, FooterLogo, FooterText, FooterLinks, FooterCopyright } from "@repo/ui";
+import { ContactDialogProvider } from "./components/contact-dialog";
 import { SiteHeader } from "./components/site-header";
 import GuildEmblem from "./components/guild-emblem";
 import { crafts } from "./data/queries";
@@ -57,9 +58,9 @@ export default function RootLayout({
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="-mt-header">
-          {children}
-        </main>
+        <ContactDialogProvider>
+          <main id="main" className="-mt-header">{children}</main>
+        </ContactDialogProvider>
         <Footer>
           <FooterColumn colSpan={4}>
             <FooterLogo component={GuildEmblem} label="Coding Craftsman Guild" />

@@ -198,6 +198,14 @@
     1;
 }
 
+/* A horizontal strip that scrolls by swipe, wheel or focus but shows no bar
+   (TabNav, the PreviewDock tabs). Hides the y axis too: overflow-x:auto turns
+   overflow-y to auto, and a 1px overhang would draw a tiny vertical bar. */
+@utility scrollbar-none {
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
 /* Member profile backgrounds (ProfileHeader). They sit in a media row, so they
    use the dark palette in both themes. Low contrast by design: they frame the
    header, they are not imagery. */
@@ -301,6 +309,16 @@
   color-scheme: light;
   /* Keep the scrollbar's space when a modal locks scrolling, so the page does not shift. */
   scrollbar-gutter: stable;
+}
+
+/* Every scrollbar is thin and themed: a strong-border thumb on a clear track,
+   instead of the platform's wide grey bar with arrows (Windows). In the base
+   layer so a utility (scrollbar-none) can override it. */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
 }
 
 /* A modal <dialog> (Lightbox) locks page scrolling while it is open. The

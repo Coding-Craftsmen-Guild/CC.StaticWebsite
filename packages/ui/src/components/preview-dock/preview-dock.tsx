@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cva } from "class-variance-authority";
 import { motion } from "motion/react";
@@ -39,7 +39,7 @@ const previewDockSpacerVariants = cva("", {
   },
 });
 
-const previewDockTabVariants = cva("flex shrink-0 items-center border-b -mb-px transition-colors", {
+const previewDockTabVariants = cva("flex shrink-0 items-center border-b transition-colors", {
   variants: {
     active: {
       true: "border-brand-primary",
@@ -52,7 +52,7 @@ const previewDockTabVariants = cva("flex shrink-0 items-center border-b -mb-px t
 });
 
 const previewDockTabLabelVariants = cva(
-  "flex h-control-lg min-w-0 max-w-listbox items-center pl-sm pr-2xs text-sm transition-colors",
+  "flex h-full min-w-0 max-w-listbox items-center pl-sm pr-2xs text-sm transition-colors",
   {
     variants: {
       active: {
@@ -89,6 +89,21 @@ interface PreviewDockItem {
   href: string;
 }
 
+/** Message a page in a pane posts to its parent to open a URL in the top window. */
+const PREVIEW_DOCK_NAVIGATE = "preview-dock:navigate";
+
+interface PreviewDockNavigateMessage {
+  type: typeof PREVIEW_DOCK_NAVIGATE;
+  /** Same-origin path, e.g. "/members/ada". */
+  href: string;
+}
+
+const isNavigateMessage = (data: unknown): data is PreviewDockNavigateMessage =>
+  typeof data === "object" &&
+  data !== null &&
+  (data as { type?: unknown }).type === PREVIEW_DOCK_NAVIGATE &&
+  typeof (data as { href?: unknown }).href === "string";
+
 interface PreviewDockProps {
   items: PreviewDockItem[];
   activeKey?: string;
@@ -100,6 +115,15 @@ interface PreviewDockProps {
   /** Label of each pane's link to the full page. */
   hrefLabel?: string;
   linkComponent?: LinkComponent;
+  /**
+   * Opens a page in the app without a reload (e.g. the router's push). When set, following the
+   * full-page link, or a link inside a pane (a page that posts PREVIEW_DOCK_NAVIGATE), first grows
+   * the dock over the whole screen around that pane, then calls this; the new page replaces it.
+   * Without it the full-page link is an ordinary link.
+   */
+  onNavigate?: (href: string) => void;
+  /** Extra actions in a pane's header, before the full-page link, e.g. a contact button. */
+  itemActions?: (item: PreviewDockItem) => React.ReactNode;
   className?: string;
 }
 
@@ -118,18 +142,41 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
   label,
   hrefLabel = "Full page",
   linkComponent: Link = DefaultLink,
+  onNavigate,
+  itemActions,
   className,
 }) => {
   const id = useId();
   const reducedMotion = usePrefersReducedMotion();
   const tabRefs = useRef(new Map<string, HTMLButtonElement>());
+  const frameRefs = useRef(new Map<string, HTMLIFrameElement>());
   const [compare, setCompare] = useState(false);
   const [minimized, setMinimized] = useState(false);
+  // The page being opened: the dock grows over the screen around its pane, then navigates.
+  const [opening, setOpening] = useState<string | undefined>();
+  const expanded = opening !== undefined;
+  const navigated = useRef<string | undefined>(undefined);
+
+  // A link clicked inside a pane asks, by message, to open its page in the app.
+  useEffect(() => {
+    if (!onNavigate) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin || !isNavigateMessage(event.data)) return;
+      const source = [...frameRefs.current].find(([, frame]) => frame.contentWindow === event.source);
+      if (!source) return;
+      onActivate(source[0]);
+      setCompare(false);
+      setMinimized(false);
+      setOpening(event.data.href);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [onNavigate, onActivate]);
 
   if (items.length === 0) return null;
 
   const active = items.find((item) => item.key === activeKey) ?? items[0]!;
-  const comparing = compare && items.length > 1;
+  const comparing = compare && items.length > 1 && !expanded;
   const tabId = (key: string) => `${id}-tab-${key}`;
   const paneId = (key: string) => `${id}-pane-${key}`;
   const panesId = `${id}-panes`;
@@ -168,16 +215,28 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
         aria-label={label}
         // Lets the page keep focused content clear of the dock (scroll-padding in the app CSS).
         data-preview-dock={minimized ? "minimized" : "open"}
+        aria-busy={expanded || undefined}
         initial={{ y: "100%" }}
-        animate={{ y: 0 }}
+        // Opening a page: from its docked height up to the whole viewport.
+        animate={expanded ? { y: 0, height: window.innerHeight } : { y: 0 }}
         transition={{ duration: reducedMotion ? 0 : 0.5, ease: EASE_OUT }}
+        onAnimationComplete={() => {
+          if (opening === undefined || navigated.current === opening) return;
+          navigated.current = opening;
+          onNavigate?.(opening);
+        }}
         onKeyDown={(event) => {
           if (event.key === "Escape" && !minimized) setMinimized(true);
         }}
         className={cn(previewDockVariants({ minimized }), className)}
       >
-        <div className="flex h-control-lg shrink-0 items-stretch gap-x-xs border-b border-hairline px-xs md:px-sm">
-          <div role="tablist" aria-label={label} className="flex min-w-0 flex-1 overflow-x-auto">
+        <motion.div
+          inert={expanded}
+          animate={expanded ? { height: 0, opacity: 0 } : {}}
+          transition={{ duration: reducedMotion ? 0 : 0.5, ease: EASE_OUT }}
+          className="flex h-control-lg shrink-0 items-stretch gap-x-xs overflow-hidden border-b border-hairline px-xs md:px-sm"
+        >
+          <div role="tablist" aria-label={label} className="-mb-px flex min-w-0 flex-1 overflow-x-auto scrollbar-none">
             {items.map((item, index) => {
               const selected = item.key === active.key;
               return (
@@ -251,9 +310,9 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
               <X size={16} aria-hidden="true" />
             </Button>
           </div>
-        </div>
+        </motion.div>
 
-        <div id={panesId} hidden={minimized} className="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto md:overflow-x-visible">
+        <div id={panesId} hidden={minimized} className="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto overflow-y-hidden md:overflow-visible">
           {items.map((item) => (
             <section
               key={item.key}
@@ -264,20 +323,41 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
               hidden={!comparing && item.key !== active.key}
               className={previewDockPaneVariants({ compare: comparing })}
             >
-              <div className="flex shrink-0 items-center justify-between gap-x-sm border-b border-hairline px-sm py-xs">
+              <motion.div
+                inert={expanded}
+                animate={expanded ? { height: 0, opacity: 0 } : {}}
+                transition={{ duration: reducedMotion ? 0 : 0.5, ease: EASE_OUT }}
+                className="flex shrink-0 items-center justify-between gap-x-sm overflow-hidden border-b border-hairline px-sm py-xs"
+              >
                 <div className="flex min-w-0 flex-col">
                   <p className="truncate text-base font-medium text-foreground">{item.title}</p>
                   {item.subtitle && <span className="truncate text-xs text-muted">{item.subtitle}</span>}
                 </div>
+                <div className="flex shrink-0 items-center gap-xs">
+                  {itemActions?.(item)}
                 <Button asChild variant="outlined" size="sm" className="shrink-0">
-                  <Link href={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={(event) => {
+                      // A plain click opens the page in place; modifier clicks keep the browser's behavior.
+                      if (!onNavigate || event.button !== 0) return;
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      setOpening(item.href);
+                    }}
+                  >
                     {hrefLabel}
                     <span className="sr-only">: {item.title}</span>
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </Link>
                 </Button>
-              </div>
+                </div>
+              </motion.div>
               <iframe
+                ref={(node) => {
+                  if (node) frameRefs.current.set(item.key, node);
+                  else frameRefs.current.delete(item.key);
+                }}
                 src={item.src}
                 title={`${item.title}: preview`}
                 loading="lazy"
@@ -297,6 +377,7 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
 };
 
 export {
+  PREVIEW_DOCK_NAVIGATE,
   PreviewDock,
   previewDockPaneVariants,
   previewDockSpacerVariants,
@@ -304,4 +385,4 @@ export {
   previewDockTabVariants,
   previewDockVariants,
 };
-export type { PreviewDockItem, PreviewDockProps };
+export type { PreviewDockItem, PreviewDockNavigateMessage, PreviewDockProps };

@@ -96,6 +96,22 @@ interface Testimonial {
   title: string;
 }
 
+/** Years (or another amount) behind one technology or industry: a bar in the profile. */
+interface ExperienceArea {
+  label: string;
+  years: number;
+}
+
+type LadderAxis = "technology" | "system" | "people" | "process" | "influence";
+
+/** A level, 1 to 5, on each axis of the Engineering Ladders framework (engineeringladders.com). */
+type Ladder = Record<LadderAxis, 1 | 2 | 3 | 4 | 5>;
+
+interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
 /* ── Member micro-site layout ─────────────────────────────── */
 
 type ProfileTabKind = "overview" | "works" | "insights" | "experience" | "activity";
@@ -115,7 +131,20 @@ type ProfileBlock =
   | { type: "activity" }
   | { type: "text"; heading?: string; body: string }
   | { type: "media"; image: string; caption?: string }
-  | { type: "quote"; text: string };
+  | { type: "quote"; text: string }
+  /** Bars: years per technology, and experience per industry. */
+  | { type: "technologies" }
+  | { type: "industries" }
+  /** The Engineering Ladders radar chart (also shown in the banner). */
+  | { type: "ladder" }
+  /** The member's `faq`, or the questions given here. */
+  | { type: "faq"; heading?: string; items?: FaqEntry[] }
+  | { type: "gallery"; heading?: string; images: Array<{ image: string; caption?: string }> }
+  | { type: "video"; heading?: string; src: string; poster?: string; caption?: string }
+  /** Numbered steps, e.g. how the member runs an engagement. */
+  | { type: "steps"; heading: string; items: Array<{ title: string; description: string }> }
+  /** Layout: two columns of blocks side by side from `md`. */
+  | { type: "columns"; columns: [ProfileBlock[], ProfileBlock[]] };
 
 type ProfileBackground =
   | {
@@ -157,6 +186,17 @@ interface Member {
   collaborators: string[];
   activity: ActivityEntry[];
   testimonials: Testimonial[];
+  /** Hours a week open for new work. Without it: 40 when available, 20 when limited, 0 when booked. */
+  hoursPerWeek?: number;
+  /** Portrait for the profile banner. Without one the banner shows the initials. */
+  photo?: string;
+  /** Engineering Ladders levels. Without them `getLadder` estimates from seniority. */
+  ladder?: Ladder;
+  /** Years per technology. Without them `getTechnologies` estimates from the skills. */
+  technologies?: ExperienceArea[];
+  /** Years per industry. Without them `getIndustries` counts the member's works. */
+  industries?: ExperienceArea[];
+  faq?: FaqEntry[];
   /** Optional layout. Members without one get `defaultProfile`. */
   profile?: MemberProfile;
 }
@@ -220,6 +260,10 @@ export type {
   ProfileBlock,
   ProfileTab,
   ProfileTabKind,
+  ExperienceArea,
+  FaqEntry,
+  Ladder,
+  LadderAxis,
   Stat,
   Testimonial,
   Work,

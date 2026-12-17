@@ -82,7 +82,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
         bgImage={work.image ?? workCrafts[0]?.image ?? "/imagery/swordsmith.webp"}
       />
 
-      <GridRowContainer bgColor="background-elevated" border="top">
+      <GridRowContainer stacked bgColor="background-elevated" border="top">
         <GridColumnContainer colSpan={12}>
           <Section py="2xl" className="gap-y-xl lg:gap-x-xl items-start">
             <GridColumnContainer colSpan={{ base: 12, lg: 8 }} className="flex flex-col gap-xl">
@@ -141,7 +141,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
       </GridRowContainer>
 
       {work.results.length > 0 && (
-        <GridRowContainer bgColor="background" border="top" media={imageMedia(rowImages[0] ?? "")}>
+        <GridRowContainer stacked bgColor="background" border="top" media={imageMedia(rowImages[0] ?? "")}>
           <GridColumnContainer colSpan={12}>
             <Section py="2xl" className="gap-y-lg">
               <GridColumnContainer colSpan={12} className="flex flex-col gap-md">
@@ -177,7 +177,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
       )}
 
       {related.length > 0 && (
-        <GridRowContainer bgColor="background-elevated" border="top">
+        <GridRowContainer stacked bgColor="background-elevated" border="top">
           <GridColumnContainer colSpan={12}>
             <ListingSection tag="More works" heading="Related engagements" link={{ label: "All works", href: "/works" }}>
               <CardGrid>

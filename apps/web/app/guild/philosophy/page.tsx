@@ -63,7 +63,7 @@ export default function PhilosophyPage() {
 
       <RowStack rows={rows} images={rowImages} start="media" />
 
-      <GridRowContainer bgColor="background" border="top" media={contactMedia}>
+      <GridRowContainer stacked bgColor="background" border="top" media={contactMedia}>
         <GridColumnContainer colSpan={12}>
           <ContactSection {...contactProps} />
         </GridColumnContainer>

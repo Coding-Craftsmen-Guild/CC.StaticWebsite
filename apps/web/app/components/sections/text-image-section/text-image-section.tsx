@@ -28,7 +28,7 @@ const TextImageSection: React.FC<TextImageSectionProps> = ({
   border = "none",
 }) => {
   return (
-    <GridRowContainer bgColor={bgColor} border={border} className="md:gap-x-xl">
+    <GridRowContainer stacked bgColor={bgColor} border={border} className="md:gap-x-xl">
       <GridColumnContainer colSpan={6} className={cn(imagePosition === "left" && "md:order-2")}>
         <TextSection tag={tag} heading={heading} paragraph={paragraph} button={button} py={py} />
       </GridColumnContainer>

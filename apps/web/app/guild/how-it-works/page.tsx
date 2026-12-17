@@ -45,7 +45,7 @@ export default function HowItWorksPage() {
 
       <RowStack rows={rows} images={[networkContent.bgImage]} />
 
-      <GridRowContainer bgColor="background" border="top" media={contactMedia}>
+      <GridRowContainer stacked bgColor="background" border="top" media={contactMedia}>
         <GridColumnContainer colSpan={12}>
           <ContactSection {...contactProps} />
         </GridColumnContainer>

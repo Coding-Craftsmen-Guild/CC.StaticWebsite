@@ -14,8 +14,10 @@ const COVERED_OPACITY = 0.6;
 
 /**
  * A page section that stays in place while the next one slides up over it,
- * like cards laid on a pile. Wrap each full-width section of a page except
- * the last; the sections must have an opaque background.
+ * like cards laid on a pile. Wrap each full-width section of a page; the
+ * sections must have an opaque background. The last child of its parent is
+ * never held (nothing comes after it to cover it), so the last section of a
+ * page scrolls into the footer as usual.
  *
  * A section taller than the screen scrolls normally until its bottom edge
  * reaches the bottom of the screen and only then stays, so none of its content
@@ -80,7 +82,7 @@ const StackedSection: React.FC<StackedSectionProps> = ({ className, children }) 
         ref={sectionRef}
         onFocus={handleFocus}
         // --stack-top is set from the measured height: 0 for a short section, negative for a tall one.
-        className={cn("relative md:motion-safe:sticky md:motion-safe:top-(--stack-top)", className)}
+        className={cn("relative md:motion-safe:not-last:sticky md:motion-safe:not-last:top-(--stack-top)", className)}
       >
         {children}
         <motion.div

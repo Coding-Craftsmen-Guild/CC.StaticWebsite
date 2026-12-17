@@ -31,7 +31,7 @@ const TextBackgroundSection: React.FC<TextBackgroundSectionProps> = ({
   const media: MediaProp = { kind: "image", component: BgImage };
 
   return (
-    <GridRowContainer bgColor={bgColor} border={border} media={media}>
+    <GridRowContainer stacked bgColor={bgColor} border={border} media={media}>
       <GridColumnContainer colSpan={{ base: 12, lg: 8 }} className="lg:col-start-3">
         <TextSection
           tag={tag}

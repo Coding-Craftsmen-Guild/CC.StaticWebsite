@@ -2,6 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 import { Background } from "../background";
 import type { MediaProp } from "../background";
+import { StackedSection } from "../stacked-section";
 
 const gridRowContainerVariants = cva("relative w-full", {
   variants: {
@@ -29,6 +30,8 @@ interface GridRowContainerProps {
   media?: MediaProp;
   /** The line texture of a plain row (a `bgColor`, no `media`). Default true; the footer turns it off. */
   texture?: boolean;
+  /** The row stays in place while the next one slides up over it (StackedSection). Needs a `bgColor`. */
+  stacked?: boolean;
   className?: string;
   children: React.ReactNode;
 }
@@ -38,10 +41,11 @@ const GridRowContainer: React.FC<GridRowContainerProps> = ({
   border,
   media,
   texture = true,
+  stacked,
   className,
   children,
 }) => {
-  return (
+  const row = (
     <div
       // clip, not hidden: `overflow: hidden` would make the row a scroll container,
       // and the media's scroll-driven drift (theme.css) must follow the page scroll.
@@ -59,6 +63,8 @@ const GridRowContainer: React.FC<GridRowContainerProps> = ({
       </div>
     </div>
   );
+
+  return stacked ? <StackedSection>{row}</StackedSection> : row;
 };
 
 export { GridRowContainer, gridRowContainerVariants };

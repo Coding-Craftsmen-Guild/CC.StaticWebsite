@@ -151,7 +151,7 @@ export default function Home() {
         </GridRowContainer>
       </StackedSection>
 
-      <RowStack rows={proofRows} images={["/imagery/watchmaking.webp"]} start="media" stacked />
+      <RowStack rows={proofRows} images={["/imagery/watchmaking.webp"]} start="media" />
 
       <GridRowContainer bgColor="background" border="top" media={contactMedia}>
         <GridColumnContainer colSpan={12}>

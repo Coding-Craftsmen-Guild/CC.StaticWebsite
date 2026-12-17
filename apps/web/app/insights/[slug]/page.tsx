@@ -64,7 +64,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
         </p>
       </StandardBannerSection>
 
-      <GridRowContainer bgColor="background-elevated" border="top">
+      <GridRowContainer stacked bgColor="background-elevated" border="top">
         <GridColumnContainer colSpan={12}>
           <Section py="2xl" className="gap-y-xl lg:gap-x-xl items-start">
             <GridColumnContainer colSpan={{ base: 12, lg: 8 }}>
@@ -95,7 +95,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
       </GridRowContainer>
 
       {craft && (
-        <GridRowContainer bgColor="background" border="top" media={imageMedia(rowImages[2] ?? "")}>
+        <GridRowContainer stacked bgColor="background" border="top" media={imageMedia(rowImages[2] ?? "")}>
           <GridColumnContainer colSpan={12}>
             <ListingSection
               tag="From the craft"
@@ -110,7 +110,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
       )}
 
       {related.length > 0 && (
-        <GridRowContainer bgColor="background-elevated" border="top">
+        <GridRowContainer stacked bgColor="background-elevated" border="top">
           <GridColumnContainer colSpan={12}>
             <ListingSection tag="Keep reading" heading="More insights" link={{ label: "All insights", href: "/insights" }}>
               <CardGrid>

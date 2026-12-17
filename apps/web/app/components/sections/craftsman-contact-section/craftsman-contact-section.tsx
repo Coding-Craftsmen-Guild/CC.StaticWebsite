@@ -36,7 +36,7 @@ const CraftsmanContactSection: React.FC<CraftsmanContactSectionProps> = ({ membe
   };
 
   return (
-    <GridRowContainer bgColor="background" border="top" media={contactMedia}>
+    <GridRowContainer stacked bgColor="background" border="top" media={contactMedia}>
       <GridColumnContainer colSpan={12}>
         <ContactSection
           {...contactProps}

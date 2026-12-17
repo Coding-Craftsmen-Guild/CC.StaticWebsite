@@ -487,12 +487,10 @@ Rules: use `Reveal` for scroll-in effects instead of writing `motion.*` props or
 
 - **Smooth scrolling** — `SmoothScroll` (`apps/web/app/components/smooth-scroll/`, mounted once in `layout.tsx`) runs Lenis on the page: a wheel notch eases to its target instead of jumping. It moves the native scroll position, so `sticky`, scroll-driven CSS and Motion `useScroll` work unchanged. Off under reduced motion; touch and keyboard scrolling stay native; nested scroll areas scroll natively (add `data-lenis-prevent` to one that does not). Tune it with `LERP` and `WHEEL_MULTIPLIER` in that file. Do not add `scroll-behavior: smooth` or another scroll library.
 
-- **Stacked sections** — `StackedSection` from `@repo/ui` makes a page section stay in place while the next one slides up over it. Wrap every full-width row of the page except the last (`RowStack` takes `stacked` to wrap its rows; it then needs a row after it). The rows must have an opaque background (`bgColor` on `GridRowContainer`). Used on the home page only; do not use it on listing pages (Works, Members, Insights), where filters and tables scroll normally.
+- **Stacked sections** — every page row stays in place while the next one slides up over it (`StackedSection` from `@repo/ui`). Turn it on with `stacked` on `GridRowContainer`; `RowStack` and the section components (`StandardBannerSection`, `TextImageSection`, `TextBackgroundSection`, `CraftsmanContactSection`) already do. A new page row must be `stacked` and have a `bgColor`. The last row of a page is never held, so no special case is needed. The member profile (`ProfileHeader`, `ProfileTabContent`) is the exception: its rows are not stacked.
 
 ```tsx
-<StackedSection>
-  <GridRowContainer bgColor="background">…</GridRowContainer>
-</StackedSection>
+<GridRowContainer stacked bgColor="background">…</GridRowContainer>
 ```
 
 ### Site data and routes

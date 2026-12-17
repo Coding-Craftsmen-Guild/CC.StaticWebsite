@@ -50,16 +50,16 @@ const MeterList: React.FC<MeterListProps> = ({ items, className }) => {
   return (
     <dl className={cn("flex flex-col gap-md", className)}>
       {items.map((item, index) => (
-        <div key={item.label} className="flex flex-col gap-xs">
-          <div className="flex items-baseline justify-between gap-sm">
-            <dt className="text-sm text-foreground-light">{item.label}</dt>
-            <dd className="text-xl font-light text-foreground tabular-nums">
-              <CountUp value={item.display} step={Math.min(index, 5) as 0 | 1 | 2 | 3 | 4 | 5} />
-            </dd>
-          </div>
-          <div aria-hidden="true" className="h-2xs w-full rounded-sm bg-hairline">
-            <MeterBar widthClassName={fillWidths[toStep(item.value)] ?? "w-0"} index={index} />
-          </div>
+        // A `<dl>` row may only hold dt / dd, so the bar sits inside the dd and is placed under the
+        // whole row: `pb-xs` is the gap above it, `mb-2xs` reserves its height.
+        <div key={item.label} className="relative flex items-baseline justify-between gap-sm pb-xs mb-2xs">
+          <dt className="text-sm text-foreground-light">{item.label}</dt>
+          <dd className="text-xl font-light text-foreground tabular-nums">
+            <CountUp value={item.display} step={Math.min(index, 5) as 0 | 1 | 2 | 3 | 4 | 5} />
+            <div aria-hidden="true" className="absolute inset-x-0 top-full h-2xs rounded-sm bg-hairline">
+              <MeterBar widthClassName={fillWidths[toStep(item.value)] ?? "w-0"} index={index} />
+            </div>
+          </dd>
         </div>
       ))}
     </dl>

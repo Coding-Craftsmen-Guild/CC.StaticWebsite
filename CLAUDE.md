@@ -139,7 +139,7 @@ Opacity variants are supported: `brand-primary/30`, `surface-raised/80`, etc. Ne
 
 ## Component Authoring Rules
 
-**File naming:** lowercase, single-word or hyphenated (`button.tsx`, `card.tsx`).
+**File naming:** kebab-case, lowercase single-word or hyphenated (`button.tsx`, `card-grid.tsx`, `use-listing-query.ts`, `card.stories.tsx`).
 **Component naming:** PascalCase (`Button`, `CardIcon`).
 **Props:** Interface named `{Component}Props`, defined before the component. Component declared as `const Name: React.FC<Props>`. All exports collected at the bottom of the file.
 
@@ -177,7 +177,9 @@ export type { FooProps };
 - Every component with more than one visual state MUST use CVA (see CVA section below).
 - **Typography is global — never set font families in component classNames.** `typography.css` defines fonts for all semantic HTML elements (`h1`–`h5`, `p`, `label`, `button`, `input`, `textarea`, `select`, etc.). Use the correct HTML element and inherit automatically. Only override `text-{size}` or `text-{color}` when the typography default doesn't fit the context — and keep even those overrides to a minimum.
 
-**`forwardRef` exception:** When a component requires ref forwarding, use `forwardRef` instead of `React.FC<Props>`. Still collect all exports at the bottom of the file.
+**Refs (React 19):** `ref` is an ordinary prop. Declare it in the props interface (`ref?: React.Ref<HTMLInputElement>`) and keep `React.FC<Props>`; never use `forwardRef`. A component that clones its child (`Button asChild`) leaves `ref` inside `...props` instead of destructuring it (the `react-hooks/refs` lint rule).
+
+**Composition over flags:** optional parts are slots (`actions`, `fallback`, `icon`, `action`) or sub-components (`CardSection`, `CardMeta`, `CardOverlay`), not booleans. Controlled UI lives in `packages/ui`; where its state lives (URL, server) is decided in the app by a headless `use*` hook (`useListingQuery`).
 
 **HTML attribute conflicts with CVA variant names:** If a CVA variant name conflicts with a native HTML attribute (e.g. `color` on `ButtonHTMLAttributes`), use `Omit<ElementHTMLAttributes, "conflicting-key">` in the props interface.
 
@@ -185,7 +187,7 @@ export type { FooProps };
 
 **Accessibility:** Always include `aria-label` on non-text interactive elements. Use semantic HTML. Decorative icons get `aria-hidden="true"`. Navigation is a link, never a `<button>`: use `<Button asChild><NextLink …/></Button>`. Respect `prefers-reduced-motion` (`usePrefersReducedMotion` in `packages/ui/src/lib/use-reduced-motion.ts`).
 
-**No stories or tests currently.** Do not add them unless asked.
+**Stories, not tests.** Every component in `packages/ui` that is part of the catalog has a colocated CSF3 story file; there are no unit tests for now (decision of 2026-12-16). See Storybook below.
 
 ---
 
@@ -361,11 +363,12 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 
 | Component | Folder | Notes |
 |-----------|--------|-------|
-| Button | `button/` | `variant` filled/outlined/ghost × `size` xs–xl × `color` primary/secondary/neutral, `glass` bool; defaults outlined/md/primary/false; filled primary is the main action (one per screen): glass fill, foil outline, foil label wrapped in a `<span>` (`buttonLabelVariants`); outlined has no fill; `asChild` renders the child link with button styles; `forwardRef`; not a client component |
+| Button | `button/` | `variant` filled/outlined/ghost × `size` xs–xl × `color` primary/secondary/neutral, `glass` bool; defaults outlined/md/primary/false; filled primary is the main action (one per screen): glass fill, foil outline, foil label wrapped in a `<span>` (`buttonLabelVariants`); outlined has no fill; `asChild` renders the child link with button styles; `ref` prop; not a client component |
 | ButtonsContainer | `buttons-container/` | `layout` horizontal/vertical; `flex gap-sm` |
-| Card | `card/` | Composite: Card (glass: `bg-background/80 backdrop-blur-sm`, `border-brand-primary/30`; `variant` vertical/horizontal, `interactive` bool), CardIcon (bare accent icon), CardImage (`fallback` slot), CardContent (`as` heading, default h3), CardCtaLink (real link when `href` is set; `context` sr-only suffix; `stretched` makes the card clickable; `linkComponent`) |
+| Card | `card/` | Composite: Card (glass: `bg-background/80 backdrop-blur-sm`, `border-brand-primary/30`; `variant` vertical/horizontal, `interactive` bool), CardIcon (bare accent icon), CardImage (`fallback` slot), CardContent (`as` heading, default h3), CardCtaLink (real link when `href` is set; `context` sr-only suffix; `stretched` makes the card clickable; `linkComponent`), CardSection (titled part; consecutive sections split by a hairline), CardMeta (uppercase fact line), CardOverlay (labels over the image, pointer-transparent) |
+| CardGrid | `card-grid/` | `<ul>` 12-col grid of cards; `columns` 1/2/3; each `<li>` a `Reveal` staggered by column, cards fill their cell |
 | Tag | `tag/` | Wide-tracked uppercase label; `variant` default (with a short foil rule) / small (label plate for use over images) |
-| Avatar | `avatar/` | `role="img"` span, image or initials; size and initials size set by consumer |
+| Avatar | `avatar/` | `role="img"` span, image or initials; `size` xs–4xl (default md) sets diameter and initials size together; exports `AvatarSize` |
 | ProfileCard | `profile-card/` | Compact craftsman card: Avatar + name/role/bio; `as` heading (default h3) |
 | Breadcrumbs | `breadcrumbs/` | `items: {label, href?}[]`, `linkComponent?`; `<ol>`, last item `aria-current="page"` |
 | Carousel3D | `carousel/` | Swiper 3D coverflow + A11y; `autoplay` default false, pause button and reduced-motion handling when on; `continuous` makes it a linear non-stop glide (every autoplaying carousel in the app uses it); `label` |
@@ -375,9 +378,9 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | GridRowContainer | `container/` | Full-width row: `bgColor`, `border` (a foil rule), `media`; inner `max-w-container` 12-col grid |
 | GridColumnContainer | `container/` | `colSpan` 1–12 or responsive object |
 | Section | `section/` | `<section>` 12-col grid + `py` |
-| Input | `form/` | `bg-field border-border`, `aria-invalid:border-error`; `size` sm/md/lg (`h-control-*`); `forwardRef` |
-| Textarea | `form/` | Same base as Input; `resize` none/vertical; `forwardRef` |
-| Select | `form/` | Same base as Input + ChevronDown overlay; `size` sm/md/lg; muted while the empty option is selected (CSS, no prop); `forwardRef` |
+| Input | `form/` | `bg-field border-border`, `aria-invalid:border-error`; `size` sm/md/lg (`h-control-*`); `ref` prop |
+| Textarea | `form/` | Same base as Input; `resize` none/vertical; `ref` prop |
+| Select | `form/` | Same base as Input + ChevronDown overlay; `size` sm/md/lg; muted while the empty option is selected (CSS, no prop); `ref` prop |
 | Form | `form/` | `form` from `useZodForm`, `onSubmit(values)`; `FormProvider` + `<form noValidate>`; a throw from `onSubmit` becomes the `root.submit` error |
 | FormField | `form/` | Label + one control + `hint` / `error`; wires `id`, `required`, `aria-describedby`, `aria-invalid`; with `name` inside `Form` it registers the control and shows its schema error |
 | FormSubmit | `form/` | Submit `Button`; disabled + `aria-busy` while submitting; `pendingLabel` |
@@ -391,13 +394,13 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | Reveal | `reveal/` | `motion.div` (Motion library) that fades up once when scrolled into view; `step` 0–5 staggers, `as` div/li/h2; client component |
 | Badge | `badge/` | Status line with a dot; `tone` neutral/positive/accent; distinct from Tag |
 | Chip, ChipList | `chip/` | Bordered label for skills and filters; a link with `href`, `selected` sets `aria-current` |
-| AvatarGroup | `avatar-group/` | Row of Avatars with "+N" past `max`; people with `href` are links |
+| AvatarGroup | `avatar-group/` | Row of Avatars with "+N" past `max`; `size` sm/md/lg; people with `href` are links |
 | StatList | `stat-list/` | `<dl>` of big values and small labels; `columns` 2/3/4; values count up |
 | CountUp | `count-up/` | Counts the first number in a string up once in view (prefix, suffix, decimals kept); sr-only final value; client |
 | KeyValueList | `key-value-list/` | `<dl>` rows; `layout` inline/stacked |
 | Timeline | `timeline/` | `<ol>` with a rail; `title` is a ReactNode |
 | TechCloud | `tech-cloud/` | The one word cloud (technologies, industries): names only, `weight` 1–3 sets size and tone, `size` md/lg (lg fills a row without a card), terms float; `detail` + `cta` in a hover/focus tooltip; `href` + `linkComponent` make terms links; `<ul aria-label>` |
-| MeterList | `meter-list/` | `<dl>` of labelled values with a thin accent bar (0–100, 5% steps); value counts up, bar grows in |
+| MeterList, toMeters | `meter-list/` | `<dl>` of labelled values with a thin accent bar (0–100, 5% steps; the bar sits in the `dd`); value counts up, bar grows in. `toMeters(sources {label, amount, display}[])` scales amounts to the largest |
 | StepList | `step-list/` | Numbered `<ol>` of steps; `columns` 2/3/4 |
 | LogoWall | `logo-wall/` | Grid of bordered cells (mark, name, detail); `columns` 3/4/6. Not used by the app now |
 | LogoCarousel | `logo-carousel/` | Certifications, partners and clients: `Carousel3D continuous` of logo cells; `bleed` runs it full viewport width with faded edges |
@@ -405,13 +408,36 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | TabNav | `tab-nav/` | `<nav>` of links with `aria-current`; tabs are pages; `actions` slot |
 | ViewToggle | `view-toggle/` | Segmented links (grid / list); not used by the app now |
 | EmptyState | `empty-state/` | Icon, heading, text and one action for empty listings |
-| SearchInput | `search-input/` | `Input type="search"` with a Search icon; `label` is the `aria-label` (and default placeholder); `forwardRef` |
+| SearchInput | `search-input/` | `Input type="search"` with a Search icon; `label` is the `aria-label` (and default placeholder); `ref` prop |
 | MultiSelect | `multi-select/` | Dropdown of checkboxes with a search box for one facet: `label`, `options {value,label,count?}`, `value[]`, `onChange`; trigger shows the selection; Escape / click outside close it; client |
+| FilterPanel | `filter-panel/` | Controlled `<search>` landmark: SearchInput, one MultiSelect per facet (`facets {key,label,options}`, `selection`, `onFacetChange`), Clear filters (focus back to search); `count` 3/4; `pending`; client |
+| FilterBar | `filter-bar/` | Single-choice filters as links (`options {label,href,selected}`), `actions` slot; server component |
 | DataTable | `data-table/` | Sortable table: `columns {key,header,cell,sortValue?,align?,hideBelow?,rowHeader?}`, `rows`, `getRowKey`, `isRowSelected?`, `defaultSort?`; sr-only caption; client |
 | PreviewDock | `preview-dock/` | Bottom panel of tabbed iframe previews with a full-page link, Compare (side by side), Minimize, Close all; portal; `data-preview-dock` drives scroll padding; client |
+| plural, resultCount | `lib/format.ts` | "3 works"; "3 of 12 works" while filtered |
 | DefaultLink | `lib/link.tsx` | Plain `<a>` fallback for every `linkComponent` prop; exports `LinkComponent`, `LinkComponentProps` |
 
-Removed: `Image` (replaced by `ImageMedia.component`), `Container` / `GridContainer` (replaced by `GridRowContainer` + `GridColumnContainer` + `Section`), the `Carousel` alias, Tag `xsmall`, Select `isEmpty`.
+App building blocks in `apps/web/app/components/`: `ListingFilters` + `useListingQuery` (`FilterPanel` bound to the URL), `ListingEmpty` (empty listing with a reset link), `DataButton` (a `ButtonData` entry as a `Button`).
+
+When to use which, and what not to use them for: the catalog in `.claude/skills/react-component-standards/SKILL.md` §7.
+
+Removed: `Image` (replaced by `ImageMedia.component`), the app copies of `card-grid` and `filter-bar` (now in `@repo/ui`), `Container` / `GridContainer` (replaced by `GridRowContainer` + `GridColumnContainer` + `Section`), the `Carousel` alias, Tag `xsmall`, Select `isEmpty`.
+
+### Storybook
+
+Storybook (11, `@storybook/react-vite` + `@storybook/addon-a11y`) lives in `packages/ui` only. Run `pnpm --filter @repo/ui storybook` (port 6006) or `pnpm --filter @repo/ui build-storybook` (output `packages/ui/storybook-static`, gitignored).
+
+- `.storybook/preview.tsx` loads the web app's `theme.css` + `typography.css` (through `storybook.css`) and Inter/Sora, and has a **Theme** toolbar (dark default, light) that sets `data-theme`. `staticDirs` serves `apps/web/public`, so `/imagery/...` works.
+- Stories are colocated (`button/button.stories.tsx`); cross-component patterns go in `packages/ui/src/stories/` (e.g. `filterable-listing.stories.tsx`: filters + count + card grid + empty/error). Sample data: `src/stories/fixtures.ts`.
+- CSF3: `const meta = {…, tags: ["autodocs"]} satisfies Meta<typeof X>; export default meta; type Story = StoryObj<typeof meta>;`. Story names: `Default`, then those that apply of `WithSlotsAndActions`, `Loading`, `Empty`, `Error`, `Disabled`, `PartialDraftData`.
+- Controlled components render through a stateful wrapper in the story file. Stories never import from `apps/web` or need `next/*`.
+- The a11y addon runs with `test: "error"`: every story must pass axe in both themes.
+
+Full conventions: `.claude/skills/react-component-standards/SKILL.md` §8.
+
+### Definition of Done
+
+A component change is done when: it sits in the right package and is exported with its prop types; every call site is migrated and duplicates are deleted; roles, keyboard behavior, focus and edge states are unchanged unless intended; a `packages/ui` catalog component has its stories; `pnpm check-types`, `pnpm lint` and `pnpm --filter @repo/ui build-storybook` pass from `src/` and the a11y panel is clean in both themes; this file, `DESIGN.md` §3 and the skill catalog are updated. Details: the skill §9.
 
 ### Forms
 
@@ -447,10 +473,9 @@ Two scroll effects, both off or reduced under `prefers-reduced-motion`:
 ```tsx
 <Reveal><Tag label={tag} /></Reveal>
 <Reveal as="h2" step={1}>{heading}</Reveal>
-<Reveal as="li" step={(index % 3) as 0 | 1 | 2} className="col-span-12 lg:col-span-4 flex">
-  <Card className="w-full">…</Card>
-</Reveal>
 ```
+
+Card grids get their reveals from `CardGrid` (`<CardGrid columns={3}>{items.map(… <Card key=…>)}</CardGrid>`); do not wrap cards in `Reveal as="li"` by hand.
 
 Rules: use `Reveal` for scroll-in effects instead of writing `motion.*` props or keyframes per section, so timing stays the same everywhere. `Reveal` is a client component; the sections that use it stay server components. Do not use it on the hero, the page banner or anything else in the first screen. Other Motion animations go in a `"use client"` component.
 

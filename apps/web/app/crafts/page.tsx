@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { LogoCarousel, Reveal, TechCloud } from "@repo/ui";
-import CardGrid from "../components/card-grid";
+import { CardGrid, LogoCarousel, Reveal, TechCloud } from "@repo/ui";
 import CardPair from "../components/card-pair";
 import CraftCard from "../components/cards/craft-card";
 import RowStack, { faqRow, statsRow, stepsRow, testimonialsRow, type RowStackRow } from "../components/row-stack";
 import CraftsmanContactSection from "../components/sections/craftsman-contact-section";
 import ListingSection from "../components/sections/listing-section";
 import StandardBannerSection from "../components/sections/standard-banner";
-import { rowImages } from "../data/imagery";
+import { rowImagesExcept } from "../data/imagery";
 import { industryWeightLabels, pageSections } from "../data/page-sections";
 import {
   crafts,
@@ -121,7 +120,7 @@ export default function CraftsPage() {
   return (
     <>
       <StandardBannerSection {...content.banner} />
-      <RowStack rows={rows} images={rowImages.filter((image) => image !== content.banner.bgImage)} />
+      <RowStack rows={rows} images={rowImagesExcept(content.banner.bgImage)} />
       <CraftsmanContactSection type="consultation" />
     </>
   );

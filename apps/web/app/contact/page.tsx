@@ -3,7 +3,7 @@ import CraftsmanContactSection from "../components/sections/craftsman-contact-se
 import type { ContactType } from "../components/sections/craftsman-contact-section";
 import StandardBannerSection from "../components/sections/standard-banner";
 import RowStack, { faqRow, stepsRow, testimonialsRow, type RowStackRow } from "../components/row-stack";
-import { rowImages } from "../data/imagery";
+import { rowImagesExcept } from "../data/imagery";
 import { pageSections } from "../data/page-sections";
 import { param } from "../data/filters";
 import type { SearchParams } from "../data/filters";
@@ -46,7 +46,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         subtitle={member ? `${member.role}. ${member.bio}` : content.banner.subtitle}
       />
       <CraftsmanContactSection member={member} type={isContactType(type) ? type : "contact"} />
-      <RowStack rows={rows} images={rowImages.filter((image) => image !== content.banner.bgImage)} />
+      <RowStack rows={rows} images={rowImagesExcept(content.banner.bgImage)} />
     </>
   );
 }

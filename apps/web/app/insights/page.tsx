@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { Button, Card, EmptyState, MeterList, Reveal } from "@repo/ui";
-import CardGrid from "../components/card-grid";
+import { Card, CardGrid, FilterBar, MeterList, plural, Reveal, toMeters } from "@repo/ui";
 import InsightCard from "../components/cards/insight-card";
-import FilterBar from "../components/filter-bar";
 import PeopleCarousel, { toPerson } from "../components/people-carousel";
 import RowStack, { statsRow, type RowStackRow } from "../components/row-stack";
 import CraftsmanContactSection from "../components/sections/craftsman-contact-section";
 import ListingSection from "../components/sections/listing-section";
 import StandardBannerSection from "../components/sections/standard-banner";
+import ListingEmpty from "../components/listing-empty";
 import { craftFilterOptions, craftParam } from "../data/filters";
 import type { SearchParams } from "../data/filters";
-import { rowImages } from "../data/imagery";
+import { rowImagesExcept } from "../data/imagery";
 import { pageSections } from "../data/page-sections";
 import { crafts, getInsightsByCraft, getMembers, insights } from "../data/queries";
 import type { Insight, Stat } from "../data/types";
@@ -35,15 +34,12 @@ const journalFigures = (shown: Insight[]): Stat[] => {
 /** Articles per craft, as bars against the busiest craft. */
 const craftMeters = () => {
   const counts = crafts.map((craft) => ({ craft, count: getInsightsByCraft(craft.slug).length }));
-  const most = Math.max(1, ...counts.map((c) => c.count));
-  return counts
-    .filter((c) => c.count > 0)
-    .sort((a, b) => b.count - a.count)
-    .map(({ craft, count }) => ({
-      label: craft.name,
-      value: (count / most) * 100,
-      display: `${count} ${count === 1 ? "article" : "articles"}`,
-    }));
+  return toMeters(
+    counts
+      .filter((c) => c.count > 0)
+      .sort((a, b) => b.count - a.count)
+      .map(({ craft, count }) => ({ label: craft.name, amount: count, display: plural(count, "article") }))
+  );
 };
 
 interface InsightsPageProps {
@@ -64,7 +60,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
         <ListingSection
           tag="The journal"
           heading="Latest insights"
-          toolbar={<FilterBar label="Filter insights by craft" options={options} />}
+          toolbar={<FilterBar label="Filter insights by craft" options={options} linkComponent={NextLink} />}
         >
           {shown.length > 0 ? (
             <CardGrid>
@@ -73,14 +69,10 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
               ))}
             </CardGrid>
           ) : (
-            <EmptyState
-              as="h3"
+            <ListingEmpty
               title="Nothing written on this craft yet"
-              action={
-                <Button asChild size="sm">
-                  <NextLink href="/insights">Show all insights</NextLink>
-                </Button>
-              }
+              resetHref="/insights"
+              resetLabel="Show all insights"
             />
           )}
         </ListingSection>
@@ -112,7 +104,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
   return (
     <>
       <StandardBannerSection {...content.banner} />
-      <RowStack rows={rows} images={rowImages.filter((image) => image !== content.banner.bgImage)} />
+      <RowStack rows={rows} images={rowImagesExcept(content.banner.bgImage)} />
       <CraftsmanContactSection member={authors[0]} />
     </>
   );

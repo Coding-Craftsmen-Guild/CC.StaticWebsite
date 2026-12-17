@@ -1,6 +1,5 @@
 "use client";
 
-import { forwardRef } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 import { fieldBase } from "./field-styles";
@@ -19,22 +18,13 @@ const inputVariants = cva([...fieldBase, "placeholder:text-muted"], {
 interface InputProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size">,
     VariantProps<typeof inputVariants> {
+  ref?: React.Ref<HTMLInputElement>;
   className?: string;
 }
 
-const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ size, className, ...props }, ref) => {
-    return (
-      <input
-        ref={ref}
-        className={cn(inputVariants({ size }), className)}
-        {...props}
-      />
-    );
-  }
-);
-
-Input.displayName = "Input";
+const Input: React.FC<InputProps> = ({ size, className, ...props }) => {
+  return <input className={cn(inputVariants({ size }), className)} {...props} />;
+};
 
 export { Input, inputVariants };
 export type { InputProps };

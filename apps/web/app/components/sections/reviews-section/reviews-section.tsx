@@ -53,7 +53,7 @@ const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                 </div>
                 <div className="flex flex-row gap-md items-center pt-md border-t border-hairline">
                   <div className="shrink-0">
-                    <Avatar name={reviewerName} className="size-14 text-lg" />
+                    <Avatar name={reviewerName} size="xl" />
                   </div>
                   <div className="flex flex-col">
                     <span className="font-semibold text-foreground">

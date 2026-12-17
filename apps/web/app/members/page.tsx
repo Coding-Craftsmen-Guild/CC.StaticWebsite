@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import NextLink from "next/link";
-import { Button, EmptyState, LogoCarousel, MeterList, Reveal } from "@repo/ui";
+import { LogoCarousel, MeterList, Reveal, resultCount, toMeters } from "@repo/ui";
 import { availabilityTone } from "../components/cards/member-card";
 import CardPair from "../components/card-pair";
 import ListingFilters, { type ListingFacet } from "../components/listing-filters";
@@ -9,6 +8,7 @@ import RowStack, { statsRow, stepsRow, testimonialsRow, type RowStackRow } from 
 import CraftsmanContactSection from "../components/sections/craftsman-contact-section";
 import ListingSection from "../components/sections/listing-section";
 import StandardBannerSection from "../components/sections/standard-banner";
+import ListingEmpty from "../components/listing-empty";
 import {
   availabilitiesParam,
   countriesParam,
@@ -18,8 +18,8 @@ import {
   param,
   skillsParam,
 } from "../data/filters";
-import type { SearchParams } from "../data/filters";
-import { rowImages } from "../data/imagery";
+import { facetOptions, type SearchParams } from "../data/filters";
+import { rowImagesExcept } from "../data/imagery";
 import { certificationLogos } from "../data/logos";
 import { pageSections } from "../data/page-sections";
 import {
@@ -44,14 +44,6 @@ import content from "./content.json";
 export const metadata: Metadata = {
   title: "Members",
   description: content.banner.subtitle,
-};
-
-/** Options of one facet, with how many members each has, most common first. */
-const facetOptions = (values: Array<{ value: string; label: string }>): ListingFacet["options"] => {
-  const counts = new Map<string, { value: string; label: string; count: number }>();
-  for (const { value, label } of values)
-    counts.set(value, { value, label, count: (counts.get(value)?.count ?? 0) + 1 });
-  return [...counts.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 };
 
 /** One table row per member: plain data, so it can cross to the client directory. */
@@ -79,25 +71,24 @@ const craftMeters = () => {
       years: getTenure(team).reduce((sum, t) => sum + t.years, 0),
     };
   });
-  const most = Math.max(1, ...totals.map((t) => t.years));
-  return totals
-    .sort((a, b) => b.years - a.years)
-    .map(({ craft, count, years }) => ({
-      label: `${craft.name} · ${count} members`,
-      value: (years / most) * 100,
-      display: `${years} yrs`,
-    }));
+  return toMeters(
+    totals
+      .sort((a, b) => b.years - a.years)
+      .map(({ craft, count, years }) => ({
+        label: `${craft.name} · ${count} members`,
+        amount: years,
+        display: `${years} yrs`,
+      }))
+  );
 };
 
 /** The longest-serving members, as bars against the longest tenure. */
 const tenureMeters = (limit = 8) => {
-  const tenure = getTenure().slice(0, limit);
-  const longest = Math.max(1, ...tenure.map((t) => t.years));
-  return tenure.map(({ member, years }) => ({
-    label: member.name,
-    value: (years / longest) * 100,
-    display: `${years} yrs`,
-  }));
+  return toMeters(
+    getTenure()
+      .slice(0, limit)
+      .map(({ member, years }) => ({ label: member.name, amount: years, display: `${years} yrs` }))
+  );
 };
 
 interface MembersPageProps {
@@ -122,8 +113,7 @@ export default async function MembersPage({ searchParams }: MembersPageProps) {
     query,
   );
   const filtered = shown.length !== members.length || Boolean(query);
-  const count = `${shown.length}${filtered ? ` of ${members.length}` : ""}`;
-  const craftsmen = `${count} ${shown.length === 1 && !filtered ? "craftsman" : "craftsmen"}`;
+  const craftsmen = resultCount(shown.length, members.length, filtered, "craftsman", "craftsmen");
   const facets: ListingFacet[] = [
     {
       key: "craft",
@@ -185,15 +175,11 @@ export default async function MembersPage({ searchParams }: MembersPageProps) {
           {shown.length > 0 ? (
             <MembersDirectory members={shown.map(memberRow)} />
           ) : (
-            <EmptyState
-              as="h3"
+            <ListingEmpty
               title="No members match these filters"
               description="Try another search, or remove a filter or two."
-              action={
-                <Button asChild size="sm">
-                  <NextLink href="/members">Show all members</NextLink>
-                </Button>
-              }
+              resetHref="/members"
+              resetLabel="Show all members"
             />
           )}
         </ListingSection>
@@ -236,7 +222,7 @@ export default async function MembersPage({ searchParams }: MembersPageProps) {
   return (
     <>
       <StandardBannerSection {...content.banner} />
-      <RowStack rows={rows} images={rowImages.filter((image) => image !== content.banner.bgImage)} />
+      <RowStack rows={rows} images={rowImagesExcept(content.banner.bgImage)} />
       <CraftsmanContactSection />
     </>
   );

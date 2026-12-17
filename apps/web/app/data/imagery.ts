@@ -8,4 +8,7 @@ const rowImages = [
   "/imagery/craftsman.png",
 ];
 
-export { rowImages };
+/** The row images without the one the page already shows (its banner), so it is not repeated. */
+const rowImagesExcept = (shown: string): string[] => rowImages.filter((image) => image !== shown);
+
+export { rowImages, rowImagesExcept };

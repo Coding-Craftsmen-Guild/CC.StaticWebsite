@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import NextLink from "next/link";
-import { Button, ButtonsContainer, GridColumnContainer, Reveal, Section, Tag, cn } from "@repo/ui";
+import { ButtonsContainer, GridColumnContainer, Reveal, Section, Tag, cn } from "@repo/ui";
 import type { SectionProps } from "@repo/ui";
 import type { ButtonData } from "../../../data/page-content";
+import DataButton from "../../data-button";
 
 const textSectionVariants = cva("flex flex-col gap-md", {
   variants: {
@@ -51,15 +51,7 @@ const TextSection: React.FC<TextSectionProps> = ({
         {button && (
           <Reveal step={3}>
             <ButtonsContainer>
-              {button.href ? (
-                <Button asChild color={button.color} variant={button.variant}>
-                  <NextLink href={button.href}>{button.label}</NextLink>
-                </Button>
-              ) : (
-                <Button color={button.color} variant={button.variant}>
-                  {button.label}
-                </Button>
-              )}
+              <DataButton button={button} />
             </ButtonsContainer>
           </Reveal>
         )}

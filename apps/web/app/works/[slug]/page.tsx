@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import {
   Avatar,
   Card,
+  CardGrid,
+  CardSection,
   GridColumnContainer,
   GridRowContainer,
   KeyValueList,
@@ -12,7 +14,6 @@ import {
   StatList,
   Tag,
 } from "@repo/ui";
-import CardGrid from "../../components/card-grid";
 import WorkCard from "../../components/cards/work-card";
 import CraftsmanContactSection from "../../components/sections/craftsman-contact-section";
 import { imageMedia } from "../../components/row-stack";
@@ -92,8 +93,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
             <GridColumnContainer colSpan={{ base: 12, lg: 4 }} className="lg:sticky lg:top-header">
               <Reveal step={1}>
                 <Card className="flex flex-col gap-lg">
-                  <div className="flex flex-col gap-sm">
-                    <h3 className="text-xl">The engagement</h3>
+                  <CardSection title="The engagement">
                     <KeyValueList
                       items={[
                         { label: "Client", value: work.client },
@@ -114,13 +114,12 @@ export default async function WorkPage({ params }: WorkPageProps) {
                         },
                       ]}
                     />
-                  </div>
-                  <div className="flex flex-col gap-sm border-t border-hairline pt-md">
-                    <h3 className="text-xl">The team</h3>
+                  </CardSection>
+                  <CardSection title="The team">
                     <ul className="flex flex-col gap-sm">
                       {team.map((member, index) => (
                         <li key={member.slug} className="flex items-center gap-sm">
-                          <Avatar name={member.name} className="size-10 text-sm" />
+                          <Avatar name={member.name} size="md" />
                           <div className="flex flex-col">
                             <NextLink href={`/members/${member.slug}`} className={linkClass}>
                               {member.name}
@@ -133,7 +132,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </CardSection>
                 </Card>
               </Reveal>
             </GridColumnContainer>

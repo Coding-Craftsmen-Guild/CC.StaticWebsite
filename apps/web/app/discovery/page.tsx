@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { Check, Compass } from "lucide-react";
-import { Button, Card, CardContent, CardIcon, FaqList, LogoCarousel, Reveal, StatList, StepList } from "@repo/ui";
-import CardGrid from "../components/card-grid";
+import { Button, Card, CardContent, CardGrid, CardIcon, FaqList, LogoCarousel, Reveal, StatList, StepList } from "@repo/ui";
 import WorkCard from "../components/cards/work-card";
 import PeopleCarousel, { toPerson } from "../components/people-carousel";
 import RowStack, { type RowStackRow } from "../components/row-stack";
@@ -11,7 +10,7 @@ import ListingSection from "../components/sections/listing-section";
 import StandardBannerSection from "../components/sections/standard-banner";
 import TestimonialCarousel from "../components/testimonial-carousel";
 import { discovery, type DiscoveryCard } from "../data/discovery";
-import { rowImages } from "../data/imagery";
+import { rowImagesExcept } from "../data/imagery";
 import { contactHref, getMembersByCraft, getTestimonialsByCraft, getWorksByCraft } from "../data/queries";
 import { clientLogos } from "../data/logos";
 
@@ -210,7 +209,7 @@ export default function DiscoveryPage() {
         <p className="text-sm text-muted">{discovery.banner.note}</p>
       </StandardBannerSection>
 
-      <RowStack rows={rows} images={rowImages.filter((image) => image !== bannerImage)} />
+      <RowStack rows={rows} images={rowImagesExcept(bannerImage)} />
 
       <CraftsmanContactSection member={team[0]} type="consultation" />
     </>

@@ -59,7 +59,7 @@ const MembersDirectory: React.FC<MembersDirectoryProps> = ({ members }) => {
       sortValue: (row) => row.name,
       cell: (row) => (
         <div className="flex items-center gap-sm">
-          <Avatar name={row.name} className="size-control-sm shrink-0 text-xs" />
+          <Avatar name={row.name} size="sm" />
           <div className="flex min-w-0 flex-col">
             {/* Stretched over the whole row, so the row is the click target. */}
             <button

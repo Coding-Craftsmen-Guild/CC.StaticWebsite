@@ -75,7 +75,7 @@ The style of this project is already defined by real code. Your job is to **matc
 They are review aids. Their findings are checked against this skill before anything is proposed.
 
 - **web-design-guidelines** (Vercel): accessibility and interface checklist for reviews. Rules are bundled in `references/command.md`; no network.
-- **composition-patterns** (Vercel): component API review (boolean props, compound components). Its "no `forwardRef`" rule does not apply: `CLAUDE.md` allows `forwardRef`. Variants stay in CVA.
+- **composition-patterns** (Vercel): component API review (boolean props, compound components). Its "no `forwardRef`" rule applies (React 19: `ref` is a prop, see `CLAUDE.md`). Variants stay in CVA.
 - **impeccable**: use only `audit` and `critique`. Do not run `init`, `document`, `extract`, `live`, `hooks`, or any command that generates or restyles (`shape`, `craft`, `bolder`, `colorize`, `overdrive`, `quieter`, `delight`, `animate`, `typeset`, `layout`, `polish`, …). Those write `PRODUCT.md` / `DESIGN.md` / `.claude/settings*`, or restyle against this skill. If it asks for `PRODUCT.md` context, use `DESIGN.md` and the reference templates instead of creating one. Its `scripts/impeccable` launcher downloads a pinned engine binary (checksum-verified) on first use.
 
 ## Before you finish UI work

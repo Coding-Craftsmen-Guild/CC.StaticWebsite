@@ -1,0 +1,12 @@
+/* The web app's theme and typography, compiled against this package's sources only. */
+@import "tailwindcss";
+@source "../src/**/*.{ts,tsx}";
+
+@import "../../../apps/web/styles/theme.css";
+@import "../../../apps/web/styles/typography.css";
+
+/* next/font sets these in the app; Storybook loads the same families in preview-head.html. */
+:root {
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sora: "Sora", ui-sans-serif, system-ui, sans-serif;
+}

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { Button, EmptyState, LogoCarousel, Reveal, TechCloud } from "@repo/ui";
-import CardGrid from "../components/card-grid";
+import { CardGrid, LogoCarousel, plural, resultCount, Reveal, TechCloud } from "@repo/ui";
 import WorkCard from "../components/cards/work-card";
 import RowStack, { statsRow, stepsRow, testimonialsRow, type RowStackRow } from "../components/row-stack";
 import CraftsmanContactSection from "../components/sections/craftsman-contact-section";
 import ListingSection from "../components/sections/listing-section";
 import StandardBannerSection from "../components/sections/standard-banner";
+import ListingEmpty from "../components/listing-empty";
 import ListingFilters, { type ListingFacet } from "../components/listing-filters";
 import {
   craftsParam,
@@ -17,8 +17,8 @@ import {
   technologiesParam,
   workTechnologies,
 } from "../data/filters";
-import type { SearchParams } from "../data/filters";
-import { rowImages } from "../data/imagery";
+import { facetOptions, type SearchParams } from "../data/filters";
+import { rowImagesExcept } from "../data/imagery";
 import { clientLogos } from "../data/logos";
 import { industryWeightLabels, pageSections } from "../data/page-sections";
 import { crafts as allCrafts, getAllTestimonials, getClients, getMembers, works } from "../data/queries";
@@ -52,21 +52,13 @@ const industryCloud = (shown: Work[]): CraftTechnology[] => {
   return [...counts].map(([name, count]) => ({
     name,
     weight: count >= 3 ? 3 : count === 2 ? 2 : 1,
-    detail: `${count} ${count === 1 ? "work" : "works"}`,
+    detail: plural(count, "work"),
   }));
 };
 
 interface WorksPageProps {
   searchParams: Promise<SearchParams>;
 }
-
-/** Options of one facet, with how many works each has, most used first. */
-const facetOptions = (values: Array<{ value: string; label: string }>): ListingFacet["options"] => {
-  const counts = new Map<string, { value: string; label: string; count: number }>();
-  for (const { value, label } of values)
-    counts.set(value, { value, label, count: (counts.get(value)?.count ?? 0) + 1 });
-  return [...counts.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-};
 
 export default async function WorksPage({ searchParams }: WorksPageProps) {
   const params = await searchParams;
@@ -84,8 +76,7 @@ export default async function WorksPage({ searchParams }: WorksPageProps) {
     query,
   );
   const filtered = shown.length !== works.length || Boolean(query);
-  const count = `${shown.length}${filtered ? ` of ${works.length}` : ""}`;
-  const engagements = `${count} ${shown.length === 1 && !filtered ? "engagement" : "engagements"}`;
+  const engagements = resultCount(shown.length, works.length, filtered, "engagement");
   const facets: ListingFacet[] = [
     {
       key: "craft",
@@ -130,7 +121,7 @@ export default async function WorksPage({ searchParams }: WorksPageProps) {
               items={clientLogos(
                 clients.map((client) => ({
                   name: client.name,
-                  detail: `${client.works} ${client.works === 1 ? "work" : "works"}`,
+                  detail: plural(client.works, "work"),
                 })),
               )}
             />
@@ -153,15 +144,11 @@ export default async function WorksPage({ searchParams }: WorksPageProps) {
               ))}
             </CardGrid>
           ) : (
-            <EmptyState
-              as="h3"
+            <ListingEmpty
               title="No works match these filters"
               description="Try another search, or remove a filter or two."
-              action={
-                <Button asChild size="sm">
-                  <NextLink href="/works">Show all works</NextLink>
-                </Button>
-              }
+              resetHref="/works"
+              resetLabel="Show all works"
             />
           )}
         </ListingSection>
@@ -193,7 +180,7 @@ export default async function WorksPage({ searchParams }: WorksPageProps) {
   return (
     <>
       <StandardBannerSection {...content.banner} />
-      <RowStack rows={rows} images={rowImages.filter((image) => image !== content.banner.bgImage)} />
+      <RowStack rows={rows} images={rowImagesExcept(content.banner.bgImage)} />
       <CraftsmanContactSection member={getMembers(shown[0]?.team ?? [])[0]} />
     </>
   );

@@ -5,6 +5,7 @@ import {
   AvatarGroup,
   Button,
   Card,
+  CardGrid,
   Chip,
   ChipList,
   EmptyState,
@@ -20,7 +21,6 @@ import {
   getWorksByMember,
 } from "../../../data/queries";
 import type { Member, ProfileBlock as ProfileBlockData } from "../../../data/types";
-import CardGrid from "../../card-grid";
 import InsightCard from "../../cards/insight-card";
 import WorkCard from "../../cards/work-card";
 

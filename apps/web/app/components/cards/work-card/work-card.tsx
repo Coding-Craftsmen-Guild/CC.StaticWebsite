@@ -1,5 +1,5 @@
 import NextLink from "next/link";
-import { Card, CardContent, CardCtaLink, CardImage, Tag } from "@repo/ui";
+import { Card, CardContent, CardCtaLink, CardImage, CardMeta, CardOverlay, Tag } from "@repo/ui";
 import type { CardHeadingLevel } from "@repo/ui";
 import { getCraft } from "../../../data/queries";
 import type { Work } from "../../../data/types";
@@ -20,14 +20,14 @@ const WorkCard: React.FC<WorkCardProps> = ({ work, as, className }) => {
   return (
     <Card interactive className={className}>
       {craft && (
-        <div className="absolute left-lg top-lg z-10 pointer-events-none">
+        <CardOverlay>
           <Tag variant="small" label={craft.name} />
-        </div>
+        </CardOverlay>
       )}
       <CardImage src={work.image} fallback={imageFallback} />
-      <p className="text-2xs uppercase tracking-label text-muted">
+      <CardMeta>
         {work.client} · {work.year}
-      </p>
+      </CardMeta>
       <CardContent as={as} title={work.title} description={work.summary} />
       <CardCtaLink
         label="Read the case study"

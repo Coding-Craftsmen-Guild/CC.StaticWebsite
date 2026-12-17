@@ -1,7 +1,8 @@
-import NextLink from "next/link";
-import { Chip, ChipList, cn } from "@repo/ui";
+import { cn } from "../../lib/utils";
+import { DefaultLink, type LinkComponent } from "../../lib/link";
+import { Chip, ChipList } from "../chip/chip";
 
-interface FilterOption {
+interface FilterBarOption {
   label: string;
   href: string;
   selected: boolean;
@@ -10,14 +11,21 @@ interface FilterOption {
 interface FilterBarProps {
   /** Accessible name, e.g. "Filter works by craft". */
   label: string;
-  options: FilterOption[];
+  options: FilterBarOption[];
   /** Content at the end of the bar, e.g. a ViewToggle. */
   actions?: React.ReactNode;
+  linkComponent?: LinkComponent;
   className?: string;
 }
 
-/** Filters as links: each option is a URL, so a filtered listing can be shared. */
-const FilterBar: React.FC<FilterBarProps> = ({ label, options, actions, className }) => {
+/** Single-choice filters as links: each option is a URL, so a filtered listing can be shared. */
+const FilterBar: React.FC<FilterBarProps> = ({
+  label,
+  options,
+  actions,
+  linkComponent = DefaultLink,
+  className,
+}) => {
   return (
     <div className={cn("flex flex-col gap-y-sm md:flex-row md:items-center md:justify-between md:gap-x-md", className)}>
       <ChipList label={label}>
@@ -28,7 +36,7 @@ const FilterBar: React.FC<FilterBarProps> = ({ label, options, actions, classNam
               label={option.label}
               href={option.href}
               selected={option.selected}
-              linkComponent={NextLink}
+              linkComponent={linkComponent}
             />
           </li>
         ))}
@@ -38,5 +46,5 @@ const FilterBar: React.FC<FilterBarProps> = ({ label, options, actions, classNam
   );
 };
 
-export default FilterBar;
-export type { FilterOption };
+export { FilterBar };
+export type { FilterBarProps, FilterBarOption };

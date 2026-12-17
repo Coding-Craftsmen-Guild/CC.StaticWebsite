@@ -3,3 +3,9 @@ packages:
   - "packages/*"
 minimumReleaseAgeExclude:
   - "@hookform/resolvers@7.0.20"
+  - "@storybook/addon-a11y@11.0.7"
+  - "@storybook/addon-docs@11.0.7"
+  - "@storybook/builder-vite@11.0.7"
+  - "@storybook/react-vite@11.0.7"
+  - "@storybook/react@11.0.7"
+  - storybook@11.0.7

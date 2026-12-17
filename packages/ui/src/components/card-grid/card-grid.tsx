@@ -1,6 +1,7 @@
 import { Children } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Reveal, cn } from "@repo/ui";
+import { cn } from "../../lib/utils";
+import { Reveal } from "../reveal/reveal";
 
 // `*:flex-1`: each card fills its cell, so cards in a row match and list rows span the full width.
 const cardGridItemVariants = cva("col-span-12 flex *:flex-1", {
@@ -42,4 +43,5 @@ const CardGrid: React.FC<CardGridProps> = ({ children, columns, className }) => 
   );
 };
 
-export default CardGrid;
+export { CardGrid, cardGridItemVariants };
+export type { CardGridProps };

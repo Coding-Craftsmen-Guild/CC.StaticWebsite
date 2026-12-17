@@ -1,4 +1,5 @@
 import { availabilityLabel, crafts, isCraftSlug, memberCountry, members, works } from "./queries";
+import { plural, type MultiSelectOption } from "@repo/ui";
 import type { Availability, CraftSlug, CraftTechnology, Member, Work } from "./types";
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -19,6 +20,14 @@ const params = (search: SearchParams, key: string): string[] => {
 const craftParam = (params: SearchParams): CraftSlug | undefined => {
   const value = param(params, "craft");
   return value && isCraftSlug(value) ? value : undefined;
+};
+
+/** Options of one facet, with how many items each value has, most common first. */
+const facetOptions = (values: Array<{ value: string; label: string }>): MultiSelectOption[] => {
+  const counts = new Map<string, { value: string; label: string; count: number }>();
+  for (const { value, label } of values)
+    counts.set(value, { value, label, count: (counts.get(value)?.count ?? 0) + 1 });
+  return [...counts.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 };
 
 /** URL form of an industry name: "B2B software" → "b2b-software". */
@@ -175,7 +184,7 @@ const linkTechnologies = (items: CraftTechnology[], craft?: CraftSlug): CraftTec
       return { ...item, href: withQuery("/members", { craft }), cta: "See members" };
     const keepCraft = craft && team.some((member) => member.craft === craft) ? craft : undefined;
     const shown = keepCraft ? team.filter((member) => member.craft === keepCraft).length : team.length;
-    const count = `${shown} ${shown === 1 ? "member" : "members"}`;
+    const count = plural(shown, "member");
     return {
       ...item,
       detail: item.detail ? `${item.detail} · ${count}` : count,
@@ -186,6 +195,7 @@ const linkTechnologies = (items: CraftTechnology[], craft?: CraftSlug): CraftTec
 
 export {
   availabilitiesParam,
+  facetOptions,
   countriesParam,
   craftFilterOptions,
   craftParam,

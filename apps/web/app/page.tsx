@@ -1,4 +1,4 @@
-import { GridColumnContainer, GridRowContainer, LogoCarousel, Reveal, cn } from "@repo/ui";
+import { CardGrid, cn, GridColumnContainer, GridRowContainer, LogoCarousel, Reveal } from "@repo/ui";
 import type { MediaProp } from "@repo/ui";
 import NextImage from "next/image";
 import {
@@ -18,7 +18,6 @@ import PeopleSection from "./components/sections/people-section";
 import ReviewsSection from "./components/sections/reviews-section";
 import ContactSection from "./components/sections/contact-section";
 import ListingSection from "./components/sections/listing-section";
-import CardGrid from "./components/card-grid";
 import InsightCard from "./components/cards/insight-card";
 import RowStack, { statsRow, type RowStackRow } from "./components/row-stack";
 import { pageSections } from "./data/page-sections";

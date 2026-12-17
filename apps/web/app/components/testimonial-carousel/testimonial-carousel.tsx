@@ -20,7 +20,7 @@ const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({ testimonials,
           <p className="text-lg text-foreground">&ldquo;{testimonial.text}&rdquo;</p>
         </blockquote>
         <div className="flex flex-row gap-sm items-center pt-md border-t border-hairline">
-          <Avatar name={testimonial.name} className="size-12 shrink-0" />
+          <Avatar name={testimonial.name} size="lg" className="text-sm" />
           <div className="flex flex-col">
             <span className="font-semibold text-sm text-foreground">{testimonial.name}</span>
             <span className="text-xs text-muted">{testimonial.title}</span>

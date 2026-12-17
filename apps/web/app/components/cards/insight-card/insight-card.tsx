@@ -1,5 +1,5 @@
 import NextLink from "next/link";
-import { Avatar, Card, CardContent, CardCtaLink, CardImage, Tag } from "@repo/ui";
+import { Avatar, Card, CardContent, CardCtaLink, CardImage, CardMeta, CardOverlay, Tag } from "@repo/ui";
 import type { CardHeadingLevel } from "@repo/ui";
 import { formatDate, getCraft, getMember } from "../../../data/queries";
 import type { Insight } from "../../../data/types";
@@ -23,18 +23,18 @@ const InsightCard: React.FC<InsightCardProps> = ({ insight, as, hideAuthor = fal
   return (
     <Card interactive className={className}>
       {craft && (
-        <div className="absolute left-lg top-lg z-10 pointer-events-none">
+        <CardOverlay>
           <Tag variant="small" label={craft.name} />
-        </div>
+        </CardOverlay>
       )}
       <CardImage src={insight.image} fallback={imageFallback} />
-      <p className="text-2xs uppercase tracking-label text-muted">
+      <CardMeta>
         <time dateTime={insight.date}>{formatDate(insight.date)}</time> · {insight.readingMinutes} min read
-      </p>
+      </CardMeta>
       <CardContent as={as} title={insight.title} description={insight.excerpt} />
       {!hideAuthor && author && (
         <div className="flex items-center gap-xs">
-          <Avatar name={author.name} className="size-8 text-xs" />
+          <Avatar name={author.name} size="xs" />
           <p className="text-sm text-foreground-light">{author.name}</p>
         </div>
       )}

@@ -1,20 +1,9 @@
-import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 import { DefaultLink, type LinkComponent } from "../../lib/link";
-import { Avatar } from "../avatar";
+import { Avatar, avatarVariants, type AvatarSize } from "../avatar";
 
-const avatarGroupItemVariants = cva("", {
-  variants: {
-    size: {
-      sm: "size-8 text-xs",
-      md: "size-10 text-sm",
-      lg: "size-12 text-base",
-    },
-  },
-  defaultVariants: {
-    size: "md",
-  },
-});
+// The group's three sizes, on the Avatar scale. The "+N" counter takes the same size.
+const groupSizes = { sm: "xs", md: "md", lg: "lg" } as const satisfies Record<string, AvatarSize>;
 
 interface AvatarGroupPerson {
   name: string;
@@ -23,10 +12,11 @@ interface AvatarGroupPerson {
   href?: string;
 }
 
-interface AvatarGroupProps extends VariantProps<typeof avatarGroupItemVariants> {
+interface AvatarGroupProps {
   people: AvatarGroupPerson[];
   /** Avatars shown before the "+N" counter. */
   max?: number;
+  size?: keyof typeof groupSizes;
   linkComponent?: LinkComponent;
   className?: string;
 }
@@ -35,13 +25,13 @@ interface AvatarGroupProps extends VariantProps<typeof avatarGroupItemVariants> 
 const AvatarGroup: React.FC<AvatarGroupProps> = ({
   people,
   max = 5,
-  size,
+  size = "md",
   linkComponent: Link = DefaultLink,
   className,
 }) => {
   const shown = people.slice(0, max);
   const rest = people.length - shown.length;
-  const itemClass = avatarGroupItemVariants({ size });
+  const avatarSize = groupSizes[size];
 
   return (
     <ul className={cn("flex items-center -space-x-xs list-none", className)}>
@@ -49,10 +39,10 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
         <li key={person.name} className="flex">
           {person.href ? (
             <Link href={person.href} className="flex rounded-full">
-              <Avatar name={person.name} src={person.src} className={itemClass} />
+              <Avatar name={person.name} src={person.src} size={avatarSize} />
             </Link>
           ) : (
-            <Avatar name={person.name} src={person.src} className={itemClass} />
+            <Avatar name={person.name} src={person.src} size={avatarSize} />
           )}
         </li>
       ))}
@@ -60,8 +50,8 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
         <li className="flex">
           <span
             className={cn(
-              "inline-flex items-center justify-center rounded-full border border-hairline bg-background-elevated text-foreground-light",
-              itemClass
+              avatarVariants({ size: avatarSize }),
+              "bg-background-elevated text-foreground-light font-normal"
             )}
           >
             +{rest}
@@ -73,5 +63,5 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
   );
 };
 
-export { AvatarGroup, avatarGroupItemVariants };
+export { AvatarGroup };
 export type { AvatarGroupProps, AvatarGroupPerson };

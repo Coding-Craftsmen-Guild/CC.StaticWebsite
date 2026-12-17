@@ -29,7 +29,7 @@ const PeopleCarousel: React.FC<PeopleCarouselProps> = ({ people, label = "Guild 
       <Card key={person.name} interactive={Boolean(person.href)}>
         <div className="flex flex-row gap-md items-center">
           <div className="shrink-0">
-            <Avatar name={person.name} className="size-20 text-xl" />
+            <Avatar name={person.name} size="3xl" />
           </div>
           <div className="flex flex-col">
             <h3>{person.name}</h3>

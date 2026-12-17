@@ -50,7 +50,7 @@ const MemberCard: React.FC<MemberCardProps> = ({ member, layout, as: Heading = "
     <Card interactive className={className}>
       <div className={memberCardBodyVariants({ layout })}>
         <div className={memberCardIdentityVariants({ layout })}>
-          <Avatar name={member.name} className="size-16 text-lg" />
+          <Avatar name={member.name} size="2xl" />
           <div className="flex flex-col gap-2xs min-w-0">
             <Heading className="text-xl">{member.name}</Heading>
             <p className="text-xs uppercase tracking-label text-muted">{member.role}</p>

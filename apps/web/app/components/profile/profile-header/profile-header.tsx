@@ -73,7 +73,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ member, background, tabs 
               linkComponent={NextLink}
             />
             <div className="flex flex-col gap-y-md md:flex-row md:items-center md:gap-x-lg">
-              <Avatar name={member.name} className="size-24 text-3xl" />
+              <Avatar name={member.name} size="4xl" />
               <div className="flex flex-col gap-sm">
                 {craft && <Tag label={craft.name} />}
                 <h1 className="text-5xl">{member.name}</h1>

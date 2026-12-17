@@ -5,6 +5,8 @@ import { Check } from "lucide-react";
 import {
   Button,
   Card,
+  CardGrid,
+  CardSection,
   GridColumnContainer,
   LogoCarousel,
   MeterList,
@@ -14,8 +16,8 @@ import {
   StepList,
   Tag,
   TechCloud,
+  toMeters,
 } from "@repo/ui";
-import CardGrid from "../../components/card-grid";
 import InsightCard from "../../components/cards/insight-card";
 import WorkCard from "../../components/cards/work-card";
 import PeopleCarousel, { toPerson } from "../../components/people-carousel";
@@ -34,7 +36,7 @@ import {
   isCraftSlug,
   yearsInPractice,
 } from "../../data/queries";
-import { rowImages } from "../../data/imagery";
+import { rowImagesExcept } from "../../data/imagery";
 import { industryWeightLabels } from "../../data/page-sections";
 import type { Craft } from "../../data/types";
 import { linkIndustries, linkTechnologies } from "../../data/filters";
@@ -95,14 +97,12 @@ const CraftCoversSection: React.FC<CraftCoversSectionProps> = ({ craft }) => (
     <GridColumnContainer colSpan={{ base: 12, lg: 5 }}>
       <Reveal step={1}>
         <Card className="flex flex-col gap-lg">
-          <div className="flex flex-col gap-sm">
-            <h3 className="text-xl">What it includes</h3>
+          <CardSection title="What it includes">
             <CheckList items={craft.includes} />
-          </div>
-          <div className="flex flex-col gap-sm border-t border-hairline pt-md">
-            <h3 className="text-xl">What the craftsman owns</h3>
+          </CardSection>
+          <CardSection title="What the craftsman owns">
             <CheckList items={craft.responsibilities} />
-          </div>
+          </CardSection>
         </Card>
       </Reveal>
     </GridColumnContainer>
@@ -122,7 +122,6 @@ export default async function CraftPage({ params }: CraftPageProps) {
   const testimonials = getTestimonialsByCraft(craft.slug);
   const clients = [...new Map(works.map((w) => [w.client, w])).values()];
   const tenure = members.map((m) => ({ member: m, years: yearsInPractice(m) })).sort((a, b) => b.years - a.years);
-  const longestTenure = Math.max(1, ...tenure.map((t) => t.years));
   const combinedYears = tenure.reduce((sum, t) => sum + t.years, 0);
 
   // Plain and image rows alternate down the page; rows with nothing to show are left out.
@@ -252,11 +251,9 @@ export default async function CraftPage({ params }: CraftPageProps) {
                   <p className="text-sm text-muted">{combinedYears} years between them</p>
                 </div>
                 <MeterList
-                  items={tenure.map((t) => ({
-                    label: t.member.name,
-                    value: (t.years / longestTenure) * 100,
-                    display: `${t.years} yrs`,
-                  }))}
+                  items={toMeters(
+                    tenure.map((t) => ({ label: t.member.name, amount: t.years, display: `${t.years} yrs` }))
+                  )}
                 />
               </Card>
             </Reveal>
@@ -325,7 +322,7 @@ export default async function CraftPage({ params }: CraftPageProps) {
         icon={craft.icon}
       />
 
-      <RowStack rows={rows} images={rowImages.filter((image) => image !== craft.image)} />
+      <RowStack rows={rows} images={rowImagesExcept(craft.image)} />
 
       <CraftsmanContactSection member={members.find((m) => m.availability !== "booked")} type="consultation" />
     </>

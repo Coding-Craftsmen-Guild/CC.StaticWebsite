@@ -1,6 +1,5 @@
 "use client";
 
-import { forwardRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
@@ -28,27 +27,24 @@ const selectVariants = cva(
 interface SelectProps
   extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "size">,
     VariantProps<typeof selectVariants> {
+  ref?: React.Ref<HTMLSelectElement>;
   className?: string;
 }
 
-const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ size, className, children, ...props }, ref) => {
-    return (
-      <div className="relative w-full">
-        <select ref={ref} className={cn(selectVariants({ size }), className)} {...props}>
-          {children}
-        </select>
-        <ChevronDown
-          size={16}
-          aria-hidden="true"
-          className="absolute right-sm top-1/2 -translate-y-1/2 pointer-events-none text-foreground-light"
-        />
-      </div>
-    );
-  }
-);
-
-Select.displayName = "Select";
+const Select: React.FC<SelectProps> = ({ size, className, children, ...props }) => {
+  return (
+    <div className="relative w-full">
+      <select className={cn(selectVariants({ size }), className)} {...props}>
+        {children}
+      </select>
+      <ChevronDown
+        size={16}
+        aria-hidden="true"
+        className="absolute right-sm top-1/2 -translate-y-1/2 pointer-events-none text-foreground-light"
+      />
+    </div>
+  );
+};
 
 export { Select, selectVariants };
 export type { SelectProps };

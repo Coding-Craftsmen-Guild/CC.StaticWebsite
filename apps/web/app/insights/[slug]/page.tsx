@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
-import { Avatar, Card, GridColumnContainer, GridRowContainer, Section, StatList, cn } from "@repo/ui";
+import { Avatar, Card, CardGrid, CardMeta, cn, GridColumnContainer, GridRowContainer, Section, StatList } from "@repo/ui";
 import ArticleBody from "../../components/article-body";
-import CardGrid from "../../components/card-grid";
 import InsightCard from "../../components/cards/insight-card";
 import CraftsmanContactSection from "../../components/sections/craftsman-contact-section";
 import { imageMedia } from "../../components/row-stack";
@@ -55,7 +54,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
         <p className="flex flex-wrap items-center gap-x-sm gap-y-xs text-sm text-foreground-light">
           {author && (
             <NextLink href={`/members/${author.slug}`} className={cn("inline-flex items-center gap-xs", linkClass)}>
-              <Avatar name={author.name} className="size-8 text-xs" />
+              <Avatar name={author.name} size="xs" />
               {author.name}
             </NextLink>
           )}
@@ -76,9 +75,9 @@ export default async function InsightPage({ params }: InsightPageProps) {
             {author && (
               <GridColumnContainer colSpan={{ base: 12, lg: 4 }} className="lg:sticky lg:top-header">
                 <Card className="flex flex-col gap-md">
-                  <p className="text-2xs uppercase tracking-label text-muted">Written by</p>
+                  <CardMeta>Written by</CardMeta>
                   <div className="flex items-center gap-sm">
-                    <Avatar name={author.name} className="size-12 text-base" />
+                    <Avatar name={author.name} size="lg" />
                     <div className="flex flex-col">
                       <h2 className="text-xl">{author.name}</h2>
                       <span className="text-sm text-muted">{author.role}</span>

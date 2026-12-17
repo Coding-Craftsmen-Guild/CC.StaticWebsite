@@ -1,4 +1,4 @@
-import { cloneElement, forwardRef, isValidElement } from "react";
+import { cloneElement, isValidElement } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
@@ -156,40 +156,44 @@ interface ButtonProps
    * nested inside buttons.
    */
   asChild?: boolean;
+  /** With `asChild`, the ref goes to the child element. */
+  ref?: React.Ref<HTMLButtonElement>;
   className?: string;
 }
 
-const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  (
-    { variant, size, color, glass, asChild = false, className, type = "button", children, ...props },
-    ref
-  ) => {
-    const classes = buttonVariants({ variant, size, color, glass });
-    const labelClasses = buttonLabelVariants({ variant, color, size });
-    const wrapLabel = (label: React.ReactNode) =>
-      labelClasses ? <span className={labelClasses}>{label}</span> : label;
+const Button: React.FC<ButtonProps> = ({
+  variant,
+  size,
+  color,
+  glass,
+  asChild = false,
+  className,
+  type = "button",
+  children,
+  ...props
+}) => {
+  const classes = buttonVariants({ variant, size, color, glass });
+  const labelClasses = buttonLabelVariants({ variant, color, size });
+  const wrapLabel = (label: React.ReactNode) =>
+    labelClasses ? <span className={labelClasses}>{label}</span> : label;
 
-    if (asChild && isValidElement<{ className?: string; children?: React.ReactNode }>(children)) {
-      return cloneElement(
-        children,
-        {
-          ...props,
-          ref,
-          className: cn(classes, children.props.className, className),
-        } as React.Attributes & { className?: string },
-        wrapLabel(children.props.children)
-      );
-    }
-
-    return (
-      <button ref={ref} type={type} className={cn(classes, className)} {...props}>
-        {wrapLabel(children)}
-      </button>
+  if (asChild && isValidElement<{ className?: string; children?: React.ReactNode }>(children)) {
+    return cloneElement(
+      children,
+      {
+        ...props,
+        className: cn(classes, children.props.className, className),
+      } as React.Attributes & { className?: string },
+      wrapLabel(children.props.children)
     );
   }
-);
 
-Button.displayName = "Button";
+  return (
+    <button type={type} className={cn(classes, className)} {...props}>
+      {wrapLabel(children)}
+    </button>
+  );
+};
 
 export { Button, buttonVariants, buttonLabelVariants };
 export type { ButtonProps, ButtonVariant, ButtonSize, ButtonColor };

@@ -255,11 +255,11 @@
    their own surface colour. The images are transparent overlays cut from the
    artwork at full resolution: in dark, black and white at the exact alpha that
    gives the artwork back over its base tone; in light, the same lines in brand
-   purple at 30%. So the texture works on both surface shades of each theme.
-   Repeated at half the 1254px artwork size so the lines stay fine. */
+   purple at 20%. So the texture works on both surface shades of each theme.
+   Repeated at 320px (the artwork is 1254px) so the lines stay fine. */
 @utility surface-lines {
   background-image: var(--surface-lines-image);
-  background-size: 627px 627px;
+  background-size: 320px 320px;
   background-repeat: repeat;
   background-position: center top;
 }

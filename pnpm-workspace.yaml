@@ -1,6 +1,8 @@
 packages:
   - "apps/*"
   - "packages/*"
+allowBuilds:
+  esbuild: true
 minimumReleaseAgeExclude:
   - "@hookform/resolvers@7.0.20"
   - "@storybook/addon-a11y@11.0.7"

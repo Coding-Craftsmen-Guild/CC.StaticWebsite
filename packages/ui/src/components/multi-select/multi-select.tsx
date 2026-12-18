@@ -65,8 +65,9 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
 
   useEffect(() => {
     if (!open) return;
-    // Opening moves focus to the search box, so typing filters the options at once.
-    searchRef.current?.focus();
+    // Opening moves focus to the search box, so typing filters the options at once. Not on touch
+    // screens: focus there raises the keyboard over the options.
+    if (!window.matchMedia("(pointer: coarse)").matches) searchRef.current?.focus();
     const onPointer = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };

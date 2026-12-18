@@ -354,6 +354,12 @@
 }
 
 /* ===== DARK ===== */
+/* Inherited text colour is a computed value, so a media zone inside the light theme must set
+   it again; otherwise text without its own colour class stays dark on the dark surface. */
+[data-has-background] {
+  color: var(--color-foreground-light);
+}
+
 /* data-theme="dark" on <html>, and every media zone (GridRowContainer media,
    which sets data-has-background) in both themes. */
 [data-theme="dark"],

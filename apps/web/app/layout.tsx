@@ -59,8 +59,8 @@ export default function RootLayout({
           Skip to content
         </a>
         <SmoothScroll />
-        <SiteHeader />
         <ContactDialogProvider>
+          <SiteHeader />
           <main id="main" className="-mt-header">{children}</main>
         </ContactDialogProvider>
         <Footer>
@@ -81,6 +81,7 @@ export default function RootLayout({
           </FooterColumn>
           <FooterColumn colSpan={3}>
             <FooterLinks
+              as="h2"
               title="Navigate"
               linkComponent={NextLink}
               links={[
@@ -96,6 +97,7 @@ export default function RootLayout({
           </FooterColumn>
           <FooterColumn colSpan={3}>
             <FooterLinks
+              as="h2"
               title="Crafts"
               linkComponent={NextLink}
               links={crafts.map((craft) => ({
@@ -106,6 +108,7 @@ export default function RootLayout({
           </FooterColumn>
           <FooterColumn colSpan={2}>
             <FooterLinks
+              as="h2"
               title="Legal"
               linkComponent={NextLink}
               links={[

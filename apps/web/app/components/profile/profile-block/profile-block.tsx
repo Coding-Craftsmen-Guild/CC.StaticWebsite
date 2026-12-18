@@ -179,7 +179,9 @@ const SkillsBlock: React.FC<BlockProps> = ({ member, placement }) => (
   <Frame title="Skills" placement={placement}>
     <ChipList>
       {member.skills.map((skill) => (
-        <Chip key={skill} label={skill} />
+        <li key={skill}>
+          <Chip label={skill} />
+        </li>
       ))}
     </ChipList>
   </Frame>

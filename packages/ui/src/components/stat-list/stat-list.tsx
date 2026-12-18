@@ -31,7 +31,7 @@ const StatList: React.FC<StatListProps> = ({ items, columns, className }) => {
     <dl className={cn(statListVariants({ columns }), className)}>
       {items.map((item, index) => (
         <div key={item.label} className="flex flex-col-reverse justify-end gap-2xs border-l border-hairline pl-sm">
-          <dt className="text-2xs uppercase tracking-label text-muted">{item.label}</dt>
+          <dt className="text-xs uppercase tracking-label text-muted">{item.label}</dt>
           <dd className="text-4xl font-light text-foreground tabular-nums">
             <CountUp value={item.value} step={Math.min(index, 5) as 0 | 1 | 2 | 3 | 4 | 5} />
           </dd>

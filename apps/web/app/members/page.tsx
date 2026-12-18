@@ -65,11 +65,12 @@ export default async function MembersPage({ searchParams }: MembersPageProps) {
   await searchParams;
   const copy = pageSections.members;
   const rows: RowStackRow[] = [
-    statsRow("figures", copy.figures, getMemberFigures()),
+    // The directory comes first: it is what the page is for. Figures and proof follow it.
     {
       key: "members",
       content: <MembersListing />,
     },
+    statsRow("figures", copy.figures, getMemberFigures()),
     {
       key: "tenure",
       content: (

@@ -291,7 +291,7 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
               type="button"
               variant="ghost"
               color="neutral"
-              size="xs"
+              size="sm"
               aria-label={minimized ? "Expand previews" : "Minimize previews"}
               aria-expanded={!minimized}
               aria-controls={panesId}
@@ -303,7 +303,7 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
               type="button"
               variant="ghost"
               color="neutral"
-              size="xs"
+              size="sm"
               aria-label="Close all previews"
               onClick={onCloseAll}
             >

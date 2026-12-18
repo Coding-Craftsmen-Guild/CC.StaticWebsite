@@ -129,7 +129,7 @@ const MembersListing: React.FC = () => {
           title="No members match these filters"
           description="Try another search, or remove a filter or two."
           resetHref="/members"
-          resetLabel="Show all members"
+          resetLabel="Clear filters"
         />
       )}
     </ListingSection>

@@ -61,7 +61,7 @@ const LogoCarousel: React.FC<LogoCarouselProps> = ({
             </span>
           )}
           <span className="text-xs uppercase tracking-label text-foreground">{item.name}</span>
-          {item.detail && <span className="text-xs text-muted">{item.detail}</span>}
+          {item.detail && <span className="text-xs text-foreground-light">{item.detail}</span>}
         </div>
       ))}
     </Carousel3D>

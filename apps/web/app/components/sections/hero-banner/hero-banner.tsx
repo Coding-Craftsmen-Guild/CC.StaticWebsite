@@ -33,7 +33,7 @@ const HeroBannerSection: React.FC<HeroBannerProps> = ({
           ))}
         </h1>
         <p className="max-w-measure">{paragraph}</p>
-        <ButtonsContainer>
+        <ButtonsContainer className="flex-col sm:flex-row">
           {buttons?.map((button, index) => {
             const ButtonIcon = button.icon as LucideIcon | undefined;
             const content = (

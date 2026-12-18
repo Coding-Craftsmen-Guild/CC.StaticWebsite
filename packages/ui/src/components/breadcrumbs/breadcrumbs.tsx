@@ -30,7 +30,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                 <span className="text-muted" aria-hidden="true">/</span>
               )}
               {item.href && !isCurrent ? (
-                <Link href={item.href} className="text-sm hover:text-foreground transition-colors">
+                <Link href={item.href} className="inline-flex min-h-control-xs items-center text-sm hover:text-foreground transition-colors">
                   {item.label}
                 </Link>
               ) : (

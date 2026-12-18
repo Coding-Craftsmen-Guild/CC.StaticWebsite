@@ -279,7 +279,7 @@ Import everything from `@repo/ui`. All accept `className` (merged last via `cn()
 | `Breadcrumbs` | `breadcrumbs/` | none | `items: {label, href?}[]`, `linkComponent?` | `<nav aria-label="Breadcrumb"><ol>`; `/` separators `text-muted`, `aria-hidden`; last item `aria-current="page"` |
 | `GridRowContainer` | `container/` | `bgColor`: none · background · background-elevated (default none); `border`: none · top · bottom (default none) | `media?: MediaProp`, `children` | Full-width row. Inner div: `max-w-container mx-auto px-sm md:px-md grid grid-cols-12` (`className` goes to the inner div). `border` draws a 1px foil rule (`rule-foil`). `media` adds `overflow-clip` and `data-has-background` → forced dark palette |
 | `GridColumnContainer` | `container/` | none | `colSpan?: ResponsiveColSpan` (default 12) | `min-w-0`. A number N < 12 → `col-span-12 md:col-span-N`. An object `{base?, sm?, md?, lg?}` sets each breakpoint (base defaults to 12). Exports `ColSpan`, `ResponsiveColSpan` |
-| `Section` | `section/` | `py`: none · xs · sm · md · lg · xl · 2xl · 3xl (default none) | `children` | `<section class="grid grid-cols-12 relative z-20">`. No max-width or horizontal padding of its own |
+| `Section` | `section/` | `py`: none · xs · sm · md · lg · xl · 2xl · 3xl (default none); below `md`, 2xl renders as xl and 3xl as 2xl | `children` | `<section class="grid grid-cols-12 relative z-20">`. No max-width or horizontal padding of its own |
 | `Background` | `background/` | none | `media: MediaProp` | `absolute inset-0 z-10 background-filter`. `MediaProp = {kind:"video", src, thumbnail?} \| {kind:"image", component}`. Video goes through `BackgroundVideo` (reduced-motion aware) |
 | `Video` | `video/` | none | `src`, `thumbnail?`, `autoPlay?`, `muted?`, `loop?`, `playsInline?`, `controls?` | Bare `<video>` |
 | `Carousel3D` | `carousel/` | none | `children[]`, `autoplay?` (false), `autoplaySpeed?` (3000), `continuous?` (false: a linear, non-stop glide; `autoplaySpeed` is then the ms per slide), `slidesPerView?` (3), `label?` ("Carousel") | Client. Swiper coverflow + A11y, `spaceBetween` 24. 1 slide below `md`, ≤ 2 at `md`, `slidesPerView` from `lg`. `<section aria-roledescription="carousel" aria-label>`; pause button when autoplay runs (§2.8). The `Carousel` alias was removed |
@@ -497,7 +497,7 @@ Levels follow the document outline; visual size is set separately, so a level is
 
 - Typography scales at `md` (h1–h3).
 - Container padding changes at `md`.
-- Header: inline nav from `md`; below it a menu button opens a panel. The theme toggle stays visible.
+- Header: inline nav from `md`; below it a menu button opens a panel of full-width 44px rows. The contact button ("Book a call", or "Talk to {first name}" on a member profile) and the theme toggle stay visible at every width.
 - Card grids: 1 → 2 (`md`) → 3 (`lg`) per row.
 - Text + image rows: stacked below `md`, 6 / 6 from `md`.
 - Banner and background-text columns: full width below `lg`, 8 columns from `lg`.

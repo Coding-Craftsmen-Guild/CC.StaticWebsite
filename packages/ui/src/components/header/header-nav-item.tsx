@@ -22,7 +22,10 @@ const headerNavMenuVariants = cva("z-50 md:absolute md:top-full md:left-0 md:pt-
 // The link of the section the visitor is in reads as selected (aria-current="page" on the exact page).
 // With a menu, the link and its chevron button are one control to the eye: the highlight
 // is on the wrapper around both (headerNavControlVariants), not on the link.
-const headerNavLinkVariants = cva("flex items-center py-xs text-sm transition-colors rounded-sm", {
+// Below md the link fills its row and is a 44px touch target.
+const headerNavLinkVariants = cva(
+  "flex flex-1 items-center min-h-control-md py-xs text-sm transition-colors rounded-sm md:flex-none md:min-h-0",
+  {
   variants: {
     current: {
       true: "text-foreground",
@@ -37,7 +40,8 @@ const headerNavLinkVariants = cva("flex items-center py-xs text-sm transition-co
     current: false,
     hasMenu: false,
   },
-});
+  },
+);
 
 const headerNavControlVariants = cva("flex items-center rounded-sm transition-colors", {
   variants: {
@@ -69,6 +73,9 @@ const headerNavChevronVariants = cva("transition-transform duration-200", {
     open: false,
   },
 });
+
+/** The md breakpoint: from here the nav is a row and its menus float. */
+const FLOATING_MENU_QUERY = "(min-width: 768px)";
 
 interface HeaderNavDropdownItem {
   label: string;
@@ -112,6 +119,9 @@ const HeaderNavItem: React.FC<HeaderNavItemProps> = ({
       buttonRef.current?.focus();
     };
     const onFocusOut = (event: FocusEvent) => {
+      // Only where the menu floats (from md up). In the phone panel a closing menu moves the rows
+      // under the finger, so the tap that took focus away would miss its target.
+      if (!window.matchMedia(FLOATING_MENU_QUERY).matches) return;
       if (!item.contains(event.relatedTarget as Node | null)) setOpen(false);
     };
     item.addEventListener("keydown", onKeyDown);
@@ -140,7 +150,7 @@ const HeaderNavItem: React.FC<HeaderNavItemProps> = ({
             aria-controls={menuId}
             aria-label={`${label} menu`}
             onClick={() => setOpen((value) => !value)}
-            className="flex items-center justify-center self-stretch pl-2xs pr-xs rounded-sm cursor-pointer text-foreground-light group-hover:text-foreground transition-colors"
+            className="flex items-center justify-center self-stretch w-control-md rounded-sm cursor-pointer text-foreground-light group-hover:text-foreground transition-colors md:w-auto md:pl-2xs md:pr-xs"
           >
             <ChevronDown size={14} aria-hidden="true" className={headerNavChevronVariants({ open })} />
           </button>
@@ -154,7 +164,7 @@ const HeaderNavItem: React.FC<HeaderNavItemProps> = ({
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="flex flex-col px-sm py-xs rounded-sm hover:bg-foreground/10 transition-colors"
+                  className="flex flex-col justify-center min-h-control-md px-sm py-xs rounded-sm hover:bg-foreground/10 transition-colors"
                 >
                   <span className="text-sm text-foreground">{item.label}</span>
                   {item.description && <span className="text-xs text-muted">{item.description}</span>}

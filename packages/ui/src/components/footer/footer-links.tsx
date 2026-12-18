@@ -30,7 +30,7 @@ const FooterLinks: React.FC<FooterLinksProps> = ({
           <li key={`${link.label}-${link.href}`}>
             <Link
               href={link.href}
-              className="text-sm text-foreground-light hover:text-foreground transition-colors"
+              className="inline-flex min-h-control-xs items-center text-sm text-foreground-light hover:text-foreground transition-colors"
             >
               {link.label}
             </Link>

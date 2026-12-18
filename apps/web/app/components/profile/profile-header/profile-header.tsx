@@ -155,7 +155,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ member, background, tabs 
                     <li key={link.href}>
                       <a
                         href={link.href}
-                        className="inline-flex items-center gap-xs text-sm text-foreground-light hover:text-brand-primary transition-colors"
+                        className="inline-flex min-h-control-xs items-center gap-xs text-sm text-foreground-light hover:text-brand-primary transition-colors"
                       >
                         <Icon size={16} aria-hidden="true" />
                         {link.label}

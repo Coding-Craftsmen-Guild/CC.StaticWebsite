@@ -59,7 +59,7 @@ const HeaderNav: React.FC<HeaderNavProps> = ({ children, actions, label = "Main"
     <div className={cn("flex items-center gap-xs", className)}>
       <nav ref={navRef} id={navId} aria-label={label} className={headerNavVariants({ open })}>
         {/* The items are a list: each child is a HeaderNavItem, which renders an <li>. */}
-        <ul className="flex list-none flex-col items-stretch gap-xs md:flex-row md:items-center">{children}</ul>
+        <ul className="flex list-none flex-col items-stretch gap-2xs md:flex-row md:items-center md:gap-xs">{children}</ul>
       </nav>
       {actions}
       <button
@@ -68,7 +68,7 @@ const HeaderNav: React.FC<HeaderNavProps> = ({ children, actions, label = "Main"
         aria-controls={navId}
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((value) => !value)}
-        className="flex items-center justify-center p-xs rounded-sm cursor-pointer text-foreground hover:bg-foreground/10 transition-colors md:hidden"
+        className="flex size-control-md shrink-0 items-center justify-center rounded-sm cursor-pointer text-foreground hover:bg-foreground/10 transition-colors md:hidden"
       >
         {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
       </button>

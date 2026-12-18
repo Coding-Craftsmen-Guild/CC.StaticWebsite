@@ -52,14 +52,17 @@ const MemberSummary: React.FC<MemberSummaryProps> = ({ member }) => {
   return (
     <div className="flex flex-col gap-md">
       <div className="flex items-center gap-sm">
-        <Avatar name={member.name} src={member.photo} size="3xl" />
+        <Avatar name={member.name} src={member.photo} size="xl" className="lg:hidden" />
+        <Avatar name={member.name} src={member.photo} size="3xl" className="hidden lg:flex" />
         <div className="flex flex-col gap-2xs">
           <p className="text-xl text-foreground">{member.name}</p>
           <p className="text-sm text-muted">{member.role}</p>
         </div>
       </div>
       <Badge label={availabilityText(member)} tone={availabilityTone[member.availability]} />
+      {/* Below lg the form comes right after the name; the facts are on the profile behind. */}
       <KeyValueList
+        className="hidden lg:block"
         items={[
           { label: "Craft", value: craft?.name ?? member.craft },
           { label: "Years", value: yearsInPractice(member) },
@@ -112,8 +115,8 @@ const ContactDialogProvider: React.FC<ContactDialogProviderProps> = ({ children 
         <div className="grid max-h-[80dvh] gap-lg overflow-y-auto p-md md:p-lg lg:grid-cols-2">
           <div className="flex flex-col gap-md">
             <Tag label={contactContent.label} />
-            <h2 className="text-4xl">{heading}</h2>
-            <p className="text-base">{contactContent.text}</p>
+            <h2 className="text-2xl lg:text-4xl">{heading}</h2>
+            <p className="hidden text-base lg:block">{contactContent.text}</p>
             {member && <MemberSummary member={member} />}
           </div>
           <ContactForm
@@ -123,6 +126,7 @@ const ContactDialogProvider: React.FC<ContactDialogProviderProps> = ({ children 
             subjectOptions={contactContent.subjectOptions}
             subjectPlaceholder={contactContent.subjectPlaceholder}
             defaultSubject={subjectFor[request.inquiry ?? "contact"]}
+            draftKey={`contact-draft:${request.member ?? "guild"}`}
           />
         </div>
       </Lightbox>

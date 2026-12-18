@@ -108,25 +108,6 @@ const WorksListing: React.FC<WorksListingProps> = ({ images }) => {
     : getAllTestimonials();
   const clients = getClients(inCraft);
   const candidateRows: Array<RowStackRow | false> = [
-    clients.length > 0 && {
-      key: "clients",
-      content: (
-        <ListingSection {...copy.clients}>
-          <Reveal step={3}>
-            <LogoCarousel
-              bleed
-              label="Clients of the published works"
-              items={clientLogos(
-                clients.map((client) => ({
-                  name: client.name,
-                  detail: plural(client.works, "work"),
-                })),
-              )}
-            />
-          </Reveal>
-        </ListingSection>
-      ),
-    },
     {
       key: "works",
       content: (
@@ -146,9 +127,28 @@ const WorksListing: React.FC<WorksListingProps> = ({ images }) => {
               title="No works match these filters"
               description="Try another search, or remove a filter or two."
               resetHref="/works"
-              resetLabel="Show all works"
+              resetLabel="Clear filters"
             />
           )}
+        </ListingSection>
+      ),
+    },
+    clients.length > 0 && {
+      key: "clients",
+      content: (
+        <ListingSection {...copy.clients}>
+          <Reveal step={3}>
+            <LogoCarousel
+              bleed
+              label="Clients of the published works"
+              items={clientLogos(
+                clients.map((client) => ({
+                  name: client.name,
+                  detail: plural(client.works, "work"),
+                })),
+              )}
+            />
+          </Reveal>
         </ListingSection>
       ),
     },

@@ -53,7 +53,7 @@ const HeaderThemeToggle: React.FC<HeaderThemeToggleProps> = ({ className }) => {
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={cn(
-        "flex items-center cursor-pointer justify-center p-xs rounded-sm text-foreground-light hover:text-foreground hover:bg-foreground/10 transition-colors",
+        "flex size-control-md shrink-0 items-center cursor-pointer justify-center rounded-sm text-foreground-light hover:text-foreground hover:bg-foreground/10 transition-colors",
         className
       )}
     >

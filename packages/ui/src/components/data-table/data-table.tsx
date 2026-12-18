@@ -43,7 +43,7 @@ const dataTableRowVariants = cva("relative border-t border-hairline transition-c
 });
 
 const dataTableSortButtonVariants = cva(
-  "inline-flex items-center gap-2xs text-2xs font-medium uppercase tracking-label transition-colors hover:text-foreground",
+  "inline-flex min-h-control-xs items-center gap-2xs text-2xs font-medium uppercase tracking-label transition-colors hover:text-foreground",
   {
     variants: {
       active: {

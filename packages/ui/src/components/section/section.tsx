@@ -10,8 +10,9 @@ const sectionVariants = cva("grid grid-cols-12 relative z-20", {
       md: "py-md",
       lg: "py-lg",
       xl: "py-xl",
-      "2xl": "py-2xl",
-      "3xl": "py-3xl",
+      // The two largest steps drop one step below md, so long pages are shorter on phones.
+      "2xl": "py-xl md:py-2xl",
+      "3xl": "py-2xl md:py-3xl",
     },
   },
   defaultVariants: {

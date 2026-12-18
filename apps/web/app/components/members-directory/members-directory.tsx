@@ -28,6 +28,9 @@ interface MembersDirectoryProps {
   members: MemberRow[];
 }
 
+/** The md breakpoint: from here a row opens the preview dock; below it, the profile page. */
+const DOCK_QUERY = "(min-width: 768px)";
+
 /** Previews open at once; opening another closes the oldest. */
 const MAX_OPEN = 4;
 
@@ -41,6 +44,11 @@ const MembersDirectory: React.FC<MembersDirectoryProps> = ({ members }) => {
   const router = useRouter();
 
   const preview = (slug: string) => {
+    // On a phone the dock would leave a small window over the list, so the profile opens instead.
+    if (!window.matchMedia(DOCK_QUERY).matches) {
+      router.push(`/members/${slug}`);
+      return;
+    }
     setOpen((keys) => (keys.includes(slug) ? keys : [...keys, slug].slice(-MAX_OPEN)));
     setActive(slug);
   };
@@ -74,9 +82,12 @@ const MembersDirectory: React.FC<MembersDirectoryProps> = ({ members }) => {
               className="w-fit text-left text-sm font-medium text-foreground after:absolute after:inset-0 hover:text-brand-primary"
             >
               {row.name}
-              <span className="sr-only">: open a profile preview</span>
+              <span className="sr-only">: open the profile</span>
             </button>
             <span className="text-xs text-muted">{row.role}</span>
+            {/* The Craft and Availability columns are hidden on narrow screens; show them here. */}
+            <span className="pt-2xs text-xs text-foreground-light md:hidden">{row.craft}</span>
+            <Badge label={row.availability} tone={row.tone} className="mt-xs w-fit whitespace-nowrap sm:hidden" />
           </div>
         </div>
       ),
@@ -145,7 +156,7 @@ const MembersDirectory: React.FC<MembersDirectoryProps> = ({ members }) => {
   return (
     <>
       <DataTable
-        caption="Guild members. Select a member to open a profile preview at the bottom of the screen."
+        caption="Guild members. Select a member to open the profile."
         columns={columns}
         rows={members}
         getRowKey={(row) => row.slug}

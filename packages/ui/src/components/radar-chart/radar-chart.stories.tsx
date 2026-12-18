@@ -9,11 +9,11 @@ const meta = {
     label: "Engineering ladder",
     max: 5,
     axes: [
-      { label: "Technology", value: 4, display: "Masters" },
-      { label: "System", value: 4, display: "Evolves" },
-      { label: "People", value: 3, display: "Mentors" },
-      { label: "Process", value: 3, display: "Challenges" },
-      { label: "Influence", value: 2, display: "Team" },
+      { label: "Technology", value: 4, display: "Masters", description: "Knows the stack inside out and sets its direction." },
+      { label: "System", value: 4, display: "Evolves", description: "Reshapes the architecture of several systems as needs change." },
+      { label: "People", value: 3, display: "Mentors", description: "Mentors engineers over months and helps them grow." },
+      { label: "Process", value: 3, display: "Challenges", description: "Questions practices that slow the team down." },
+      { label: "Influence", value: 2, display: "Team", description: "Their decisions shape how the whole team builds." },
     ],
   },
   decorators: [
@@ -28,10 +28,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Five axes with a named level each: the level is written under the axis name. */
+/** Five axes with a named level each: the level is written under the axis name; hover or focus a point for its description. */
 export const Default: Story = {};
 
-/** Without `display` the number is shown. Any count of axes from three up works. */
+/** Without `display` the number is shown; without `description` the axis is not a tab stop. Any count of axes from three up works. */
 export const PartialDraftData: Story = {
   args: {
     label: "Review scores",

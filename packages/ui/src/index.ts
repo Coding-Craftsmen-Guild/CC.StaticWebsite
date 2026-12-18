@@ -16,6 +16,7 @@ export * from "./components/profile-card";
 export * from "./components/reveal";
 export * from "./components/stacked-section";
 export * from "./components/lightbox";
+export * from "./components/gallery";
 export * from "./components/badge";
 export * from "./components/chip";
 export * from "./components/avatar-group";

@@ -220,6 +220,8 @@ interface Work {
   outcome: string[];
   results: Stat[];
   testimonial?: Testimonial;
+  /** Pictures from the engagement. Without it the page shows the guild's imagery (`galleryImages`). */
+  gallery?: Array<{ src: string; alt: string }>;
 }
 
 type InsightBlock =

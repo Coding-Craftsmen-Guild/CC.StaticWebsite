@@ -114,14 +114,16 @@
   --spacing-control-xl: 60px;
 
   /* ===== LAYOUT ===== */
-  --max-width-container: 1280px;
+  --max-width-container: 1360px;
   /* Widest 16:9 frame that still fits the viewport height (video popup). */
-  --max-width-video-frame: min(1280px, calc((100dvh - 12rem) * 16 / 9));
+  --max-width-video-frame: min(1360px, calc((100dvh - 12rem) * 16 / 9));
   --max-width-measure: 60ch; /* ~75-80 characters of Inter: ch is the width of "0", wider than the average glyph */
   --min-width-menu: 180px;
   /* Tallest option list in a MultiSelect panel before it scrolls (max-h-listbox). */
   --spacing-listbox: 320px;
   --spacing-header: 64px;
+  /* Top offset of content that sticks under the site header and the sticky profile tab bar. */
+  --spacing-below-tabs: calc(var(--spacing-header) + var(--spacing-control-md) + var(--spacing-xs) + var(--spacing-md));
   /* Open height of the PreviewDock panel at the bottom of the viewport (h-dock). */
   --spacing-dock: min(480px, 50dvh);
 
@@ -341,6 +343,34 @@
 :root:has(dialog[open]) {
   overflow: hidden;
   background-color: black;
+}
+
+/* ===== CURSOR ===== */
+/* Every control shows the hand, so no component has to remember cursor-pointer: browsers
+   (and Tailwind v4's preflight) give a <button> the arrow. A disabled control shows not-allowed.
+   In the base layer, so a cursor-* utility still wins. */
+@layer base {
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="option"],
+  [role="menuitemcheckbox"],
+  [role="switch"],
+  summary,
+  label:has(input[type="checkbox"], input[type="radio"]),
+  select,
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="range"],
+  input[type="color"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 /* ===== FOCUS ===== */

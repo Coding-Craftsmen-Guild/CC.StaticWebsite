@@ -98,6 +98,31 @@ interface PreviewDockNavigateMessage {
   href: string;
 }
 
+// Resize limits for the open dock, in px: room for the tab bar, a pane header and some of the page,
+// and at most the viewport below the site header.
+const MIN_DOCK_HEIGHT = 200; // no theme token for this size
+const RESIZE_STEP = 40; // no theme token for this size
+
+// The site header's height (the theme's --spacing-header): the dock never covers it, so opening a
+// page lines the pane up with where that page will sit under the header.
+const headerHeight = () =>
+  parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--spacing-header")) || 0;
+
+const maxDockHeight = () => window.innerHeight - headerHeight();
+
+const clampDockHeight = (height: number) => Math.round(Math.min(maxDockHeight(), Math.max(MIN_DOCK_HEIGHT, height)));
+
+/**
+ * Message the dock posts to a pane's page when it starts growing to open `href`, so the page can
+ * show the parts the full page has above its content (e.g. a banner) while the dock grows.
+ */
+const PREVIEW_DOCK_EXPAND = "preview-dock:expand";
+
+interface PreviewDockExpandMessage {
+  type: typeof PREVIEW_DOCK_EXPAND;
+  href: string;
+}
+
 const isNavigateMessage = (data: unknown): data is PreviewDockNavigateMessage =>
   typeof data === "object" &&
   data !== null &&
@@ -118,7 +143,8 @@ interface PreviewDockProps {
   /**
    * Opens a page in the app without a reload (e.g. the router's push). When set, following the
    * full-page link, or a link inside a pane (a page that posts PREVIEW_DOCK_NAVIGATE), first grows
-   * the dock over the whole screen around that pane, then calls this; the new page replaces it.
+   * the dock up to the site header around that pane (posting PREVIEW_DOCK_EXPAND to the pane's
+   * page, which may unfold its banner meanwhile), then calls this; the new page replaces it.
    * Without it the full-page link is an ordinary link.
    */
   onNavigate?: (href: string) => void;
@@ -156,6 +182,20 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
   const [opening, setOpening] = useState<string | undefined>();
   const expanded = opening !== undefined;
   const navigated = useRef<string | undefined>(undefined);
+  // The height the person dragged the dock to; until then `h-dock` applies.
+  const [height, setHeight] = useState<number | undefined>();
+  const drag = useRef<{ startY: number; startHeight: number } | undefined>(undefined);
+
+  // A dragged height overrides --spacing-dock on <html>, so the dock, its spacer and the page's
+  // scroll padding (all sized from that variable) follow it together.
+  useEffect(() => {
+    if (height === undefined) return;
+    const root = document.documentElement;
+    root.style.setProperty("--spacing-dock", `${height}px`);
+    return () => {
+      root.style.removeProperty("--spacing-dock");
+    };
+  }, [height]);
 
   // A link clicked inside a pane asks, by message, to open its page in the app.
   useEffect(() => {
@@ -168,6 +208,10 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
       setCompare(false);
       setMinimized(false);
       setOpening(event.data.href);
+      source[1].contentWindow?.postMessage(
+        { type: PREVIEW_DOCK_EXPAND, href: event.data.href } satisfies PreviewDockExpandMessage,
+        window.location.origin,
+      );
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
@@ -180,6 +224,25 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
   const tabId = (key: string) => `${id}-tab-${key}`;
   const paneId = (key: string) => `${id}-pane-${key}`;
   const panesId = `${id}-panes`;
+
+  // Until dragged, the dock is `h-dock` tall: min(480px, 50dvh) in the app theme.
+  const currentHeight = () => height ?? Math.min(480, window.innerHeight / 2);
+
+  const onResizeKey = (event: React.KeyboardEvent) => {
+    const next =
+      event.key === "ArrowUp"
+        ? currentHeight() + RESIZE_STEP
+        : event.key === "ArrowDown"
+          ? currentHeight() - RESIZE_STEP
+          : event.key === "Home"
+            ? MIN_DOCK_HEIGHT
+            : event.key === "End"
+              ? window.innerHeight
+              : undefined;
+    if (next === undefined) return;
+    event.preventDefault();
+    setHeight(clampDockHeight(next));
+  };
 
   const activate = (key: string) => {
     onActivate(key);
@@ -217,8 +280,8 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
         data-preview-dock={minimized ? "minimized" : "open"}
         aria-busy={expanded || undefined}
         initial={{ y: "100%" }}
-        // Opening a page: from its docked height up to the whole viewport.
-        animate={expanded ? { y: 0, height: window.innerHeight } : { y: 0 }}
+        // Opening a page: from its docked height up to the site header.
+        animate={expanded ? { y: 0, height: maxDockHeight() } : { y: 0 }}
         transition={{ duration: reducedMotion ? 0 : 0.5, ease: EASE_OUT }}
         onAnimationComplete={() => {
           if (opening === undefined || navigated.current === opening) return;
@@ -230,6 +293,48 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
         }}
         className={cn(previewDockVariants({ minimized }), className)}
       >
+        {!minimized && !expanded && (
+          // The top edge: drag it, or focus it and use the arrow keys, to make the dock taller or shorter.
+          // A focusable separator with a value is a widget in ARIA (a window splitter); jsx-a11y
+          // only knows the static separator.
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
+          <div
+            role="separator"
+            aria-orientation="horizontal"
+            aria-label="Resize previews"
+            aria-controls={panesId}
+            aria-valuemin={MIN_DOCK_HEIGHT}
+            aria-valuemax={Math.round(maxDockHeight())}
+            aria-valuenow={Math.round(currentHeight())}
+            aria-valuetext={`${Math.round((currentHeight() / window.innerHeight) * 100)}% of the screen`}
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+            tabIndex={0}
+            onKeyDown={onResizeKey}
+            onPointerDown={(event) => {
+              if (event.button !== 0) return;
+              event.preventDefault();
+              event.currentTarget.setPointerCapture(event.pointerId);
+              drag.current = { startY: event.clientY, startHeight: currentHeight() };
+            }}
+            onPointerMove={(event) => {
+              if (!drag.current) return;
+              setHeight(clampDockHeight(drag.current.startHeight + drag.current.startY - event.clientY));
+            }}
+            onPointerUp={() => {
+              drag.current = undefined;
+            }}
+            onPointerCancel={() => {
+              drag.current = undefined;
+            }}
+            onDoubleClick={() => setHeight(undefined)}
+            className="group absolute inset-x-0 -top-xs z-10 flex h-sm cursor-row-resize touch-none select-none items-center justify-center"
+          >
+            <span
+              aria-hidden="true"
+              className="h-2xs w-xl rounded-sm bg-border-strong transition-colors group-hover:bg-brand-primary group-focus-visible:bg-brand-primary group-active:bg-brand-primary"
+            />
+          </div>
+        )}
         <motion.div
           inert={expanded}
           animate={expanded ? { height: 0, opacity: 0 } : {}}
@@ -344,6 +449,10 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
                       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                       event.preventDefault();
                       setOpening(item.href);
+                      frameRefs.current.get(item.key)?.contentWindow?.postMessage(
+                        { type: PREVIEW_DOCK_EXPAND, href: item.href } satisfies PreviewDockExpandMessage,
+                        window.location.origin,
+                      );
                     }}
                   >
                     {hrefLabel}
@@ -377,6 +486,7 @@ const PreviewDock: React.FC<PreviewDockProps> = ({
 };
 
 export {
+  PREVIEW_DOCK_EXPAND,
   PREVIEW_DOCK_NAVIGATE,
   PreviewDock,
   previewDockPaneVariants,
@@ -385,4 +495,4 @@ export {
   previewDockTabVariants,
   previewDockVariants,
 };
-export type { PreviewDockItem, PreviewDockNavigateMessage, PreviewDockProps };
+export type { PreviewDockExpandMessage, PreviewDockItem, PreviewDockNavigateMessage, PreviewDockProps };

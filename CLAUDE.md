@@ -126,16 +126,19 @@ Opacity variants are supported: `brand-primary/30`, `surface-raised/80`, etc. Ne
 **Border radius** — one corner for every box: `rounded-sm` (2px). `rounded-full` is for circles only (avatars); `rounded-none` is 0. Tailwind's own scale is cleared, so `rounded-md` / `rounded-lg` do not exist.
 
 **Layout** — special utility classes:
-- `max-w-container` → `1280px` — the standard max-width constraint for all page content. Never use `max-w-[1280px]` or any other arbitrary max-width. New design tokens go in `@theme {}` in `apps/web/styles/theme.css`.
+- `max-w-container` → `1360px` — the standard max-width constraint for all page content. Never use `max-w-[1360px]` or any other arbitrary max-width. New design tokens go in `@theme {}` in `apps/web/styles/theme.css`.
 - `max-w-measure` → `60ch` — line length for long-form paragraphs.
 - `max-w-video-frame` → the widest 16:9 frame that fits the viewport height (video popup).
 - `min-w-menu` → `180px` — nav dropdown and `MultiSelect` panel width.
 - `max-h-listbox` → `320px` — tallest `MultiSelect` option list before it scrolls.
-- `h-dock` → `min(480px, 50dvh)` — open `PreviewDock` height.
+- `h-dock` → `min(480px, 50dvh)` — open `PreviewDock` height until the visitor drags it; the dock then sets `--spacing-dock` on `<html>` itself.
+- `top-below-tabs` → the site header plus the sticky profile tab bar: where the profile's sticky aside stops.
 
 **Scrollbars** — `theme.css` makes every scrollbar thin with a `border-strong` thumb (`@layer base`). Rows that scroll sideways (tab strips) use `scrollbar-none`, which also clips vertical overflow so a 1px border overhang never adds a vertical scrollbar.
 
 **Focus** — `theme.css` sets a global `:focus-visible` outline (`2px solid var(--color-focus)`, offset 2px). Never add `outline-none` or a `focus:ring-*` replacement in components.
+
+**Cursor** — `theme.css` gives every control the pointer in `@layer base` (buttons, `summary`, checkbox/radio labels, selects, `role` button/tab/option/switch…) and `not-allowed` when disabled; links have it natively. Do not add `cursor-pointer` per component; a `cursor-*` utility still wins where another cursor is meant (`cursor-row-resize` on the dock grip).
 
 ---
 
@@ -286,7 +289,7 @@ Every component in `packages/ui` must consume theme tokens. Never hardcode value
 
 Every page row is built from three `@repo/ui` components, nested row → column → section:
 
-- **`GridRowContainer`** (`components/container/grid-row-container.tsx`) — full-width outer surface. Owns `bgColor`, `border` and `media`. Its inner div owns the page constraint and grid: `max-w-container mx-auto px-sm md:px-md grid grid-cols-12`. `className` is applied to that **inner** div. With `media` it renders `Background`, adds `overflow-clip` (not `overflow-hidden`, which would stop the media's scroll-driven drift), and sets `data-has-background`, which forces the dark palette.
+- **`GridRowContainer`** (`components/container/grid-row-container.tsx`) — full-width outer surface. Owns `bgColor`, `border` and `media`. Its outer div holds the page gutter (`px-sm md:px-md`, so the content is the full 1360px wide on large screens and only narrower screens get side padding); its inner div owns the constraint and grid: `max-w-container mx-auto grid grid-cols-12`. `className` is applied to that **inner** div. With `media` it renders `Background`, adds `overflow-clip` (not `overflow-hidden`, which would stop the media's scroll-driven drift), and sets `data-has-background`, which forces the dark palette.
 - **`GridColumnContainer`** (`components/container/grid-column-container.tsx`) — column span on the row grid. Responsive: a number N < 12 is full width below `md` and N columns from `md`; an object sets breakpoints (`{ base: 12, lg: 8 }`).
 - **`Section`** (`components/section/section.tsx`) — `<section class="grid grid-cols-12 relative z-20">` plus `py`. It has no max-width or horizontal padding; those come from `GridRowContainer`.
 
@@ -398,13 +401,14 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | Badge | `badge/` | Status line with a dot; `tone` neutral/positive/accent; distinct from Tag |
 | Chip, ChipList | `chip/` | Bordered label for skills and filters; a link with `href`, `selected` sets `aria-current` |
 | AvatarGroup | `avatar-group/` | Row of Avatars with "+N" past `max`; `size` sm/md/lg; people with `href` are links |
-| StatList | `stat-list/` | `<dl>` of big values and small labels; `columns` 2/3/4; values count up |
+| StatList | `stat-list/` | `<dl>` of big values and small labels; `columns` 2/3/4; `size` lg/md (md for narrow columns and asides, so figures stay one size per block); values count up |
 | CountUp | `count-up/` | Counts the first number in a string up once in view (prefix, suffix, decimals kept); sr-only final value; inherits its parent's type (not the global `span` style); client |
-| KeyValueList | `key-value-list/` | `<dl>` rows; `layout` inline/stacked |
+| KeyValueList | `key-value-list/` | `<dl>` rows; `layout` inline/stacked; the last row has no rule (the card edge closes it) |
+| Gallery | `gallery/` | A few thumbnails (`visible`, default 5; the first one large, the last says "+N") that open a `Lightbox` slideshow with previous/next and arrow keys; `renderImage` draws each picture (next/image in the app); client |
 | Timeline | `timeline/` | `<ol>` with a rail; `title` is a ReactNode |
 | TechCloud | `tech-cloud/` | The one word cloud (technologies, industries): names only, `weight` 1–3 sets size and tone, `size` md/lg (lg fills a row without a card), terms float; `detail` + `cta` in a hover/focus tooltip; `href` + `linkComponent` make terms links; `<ul aria-label>` |
 | MeterList, toMeters | `meter-list/` | `<dl>` of labelled values with a thin accent bar (0–100, 5% steps; the bar sits in the `dd`); value counts up, bar grows in. `toMeters(sources {label, amount, display}[])` scales amounts to the largest |
-| RadarChart | `radar-chart/` | SVG radar of one profile: `axes {label,value,display?}`, `max` (5), `label`; every axis labelled with name and level; `role="img"` |
+| RadarChart | `radar-chart/` | SVG radar of one profile: `axes {label,value,display?,description?}`, `max` (5), `label`; every axis labelled with name and level; an axis with a `description` shows it in a tooltip on hover or keyboard focus (and in its accessible name); client |
 | StepList | `step-list/` | Numbered `<ol>` of steps; `columns` 2/3/4 |
 | LogoWall | `logo-wall/` | Grid of bordered cells (mark, name, detail); `columns` 3/4/6. Not used by the app now |
 | LogoCarousel | `logo-carousel/` | Certifications, partners and clients: `Carousel3D continuous` of logo cells; `bleed` runs it full viewport width with faded edges |
@@ -417,7 +421,7 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | FilterPanel | `filter-panel/` | Controlled `<search>` landmark: SearchInput, one MultiSelect per facet (`facets {key,label,options}`, `selection`, `onFacetChange`), Clear filters (focus back to search); `count` 3/4; `pending`; client |
 | FilterBar | `filter-bar/` | Single-choice filters as links (`options {label,href,selected}`), `actions` slot; server component |
 | DataTable | `data-table/` | Sortable table: `columns {key,header,cell,sortValue?,align?,hideBelow?,rowHeader?}`, `rows`, `getRowKey`, `isRowSelected?`, `defaultSort?`; sr-only caption; client |
-| PreviewDock | `preview-dock/` | Bottom panel of tabbed iframe previews with a full-page link, Compare (side by side), Minimize, Close all; portal; `data-preview-dock` drives scroll padding; `itemActions` adds actions to a pane header; `onNavigate` makes the full-page link (and `PREVIEW_DOCK_NAVIGATE` messages from its iframes) expand the dock to full screen, then route client-side; client |
+| PreviewDock | `preview-dock/` | Bottom panel of tabbed iframe previews with a full-page link, Compare (side by side), Minimize, Close all; portal; `data-preview-dock` drives scroll padding; `itemActions` adds actions to a pane header; the top edge drags (or arrow keys) to resize it, double-click resets; `onNavigate` makes the full-page link (and `PREVIEW_DOCK_NAVIGATE` messages from its iframes) grow the dock up to the site header, posting `PREVIEW_DOCK_EXPAND` to that pane's page, then route client-side; client |
 | plural, resultCount | `lib/format.ts` | "3 works"; "3 of 12 works" while filtered |
 | DefaultLink | `lib/link.tsx` | Plain `<a>` fallback for every `linkComponent` prop; exports `LinkComponent`, `LinkComponentProps` |
 
@@ -495,7 +499,7 @@ Rules: use `Reveal` for scroll-in effects instead of writing `motion.*` props or
 
 ### Site data and routes
 
-Sample content is typed TS in `apps/web/app/data/` (crafts, members, works, insights, `discovery.ts` for the `/discovery` page, plus `queries.ts`, `profile.ts`, `filters.ts`, `search.ts` (the `/works` and `/members` text search, a stand-in for Lucene), `imagery.ts`). Row copy for the listing, guild and contact pages is in `data/page-sections.ts`; guild-wide aggregates (figures, tenure, industries, certifications, clients, testimonials) are in `queries.ts`. Long pages alternate plain and image rows with `RowStack` (`apps/web/app/components/row-stack/`); build shared rows with its `statsRow`, `stepsRow`, `testimonialsRow` and `faqRow`, and two side-by-side cards with `CardPair`. Keep the row before contact plain (`start="media"` when the stack follows a plain row). On a listing page (`/members`, `/works`, `/insights`) the list with its filters is the first row under the banner; figures, logos and other proof rows come after it. Below `md` the members table shows craft and availability under the name, and a row opens the profile page instead of the preview dock. A member's profile lives in the route group `members/[slug]/(profile)`: its layout renders the banner, tab bar and contact row once, and each tab is a page that renders only its blocks, so tab changes are client-side and keep the scroll position (`/members/[slug]/preview` sits outside the group). Availability is shown as hours a week (`availabilityText`, `weeklyHours` in `queries.ts`; `hoursPerWeek` on the member). Member profiles are built from blocks (`ProfileBlock` in `data/types.ts`, rendered by `components/profile/profile-block`): members order content blocks per tab and can set `photo`, `ladder`, `technologies`, `industries` and `faq`; `data/profile.ts` estimates the ladder and technology years and counts works per industry when they are not set. Routes, app cards, profile components and redirects: `DESIGN.md` §3.3.
+Sample content is typed TS in `apps/web/app/data/` (crafts, members, works, insights, `discovery.ts` for the `/discovery` page, plus `queries.ts`, `profile.ts`, `filters.ts`, `search.ts` (the `/works` and `/members` text search, a stand-in for Lucene), `imagery.ts`). Row copy for the listing, guild and contact pages is in `data/page-sections.ts`; guild-wide aggregates (figures, tenure, industries, certifications, clients, testimonials) are in `queries.ts`. Long pages alternate plain and image rows with `RowStack` (`apps/web/app/components/row-stack/`); build shared rows with its `statsRow`, `stepsRow`, `testimonialsRow` and `faqRow`, and two side-by-side cards with `CardPair`. Keep the row before contact plain (`start="media"` when the stack follows a plain row). On a listing page (`/members`, `/works`, `/insights`) the list with its filters is the first row under the banner; figures, logos and other proof rows come after it. Below `md` the members table shows craft and availability under the name, and a row opens the profile page instead of the preview dock. A member's profile lives in the route group `members/[slug]/(profile)`: its layout renders the banner, the tab bar (`ProfileTabs`: sticky under the site header; a new tab slides in from the side of the tab clicked) and the contact row once, and each tab is a page that renders only its blocks, so tab changes are client-side (`/members/[slug]/preview` sits outside the group; it holds the banner and tab bar folded in `PreviewExpand`, which unfolds them while the dock grows to open the profile). Availability is shown as hours a week (`availabilityText`, `weeklyHours` in `queries.ts`; `hoursPerWeek` on the member). Member profiles are built from blocks (`ProfileBlock` in `data/types.ts`, rendered by `components/profile/profile-block`): members order content blocks per tab and can set `photo`, `ladder`, `technologies`, `industries` and `faq`; `data/profile.ts` estimates the ladder and technology years and counts works per industry when they are not set. Routes, app cards, profile components and redirects: `DESIGN.md` §3.3.
 
 ---
 
@@ -511,7 +515,7 @@ Sample content is typed TS in `apps/web/app/data/` (crafts, members, works, insi
 - Do not use `export *` for single-export components — reserve it for composites.
 - Do not compose class names with template literals, string concatenation, or bare `clsx`. Always use `cn()`.
 - Do not create `tailwind.config.ts` — Tailwind v4 config lives in `@theme {}` in `apps/web/styles/theme.css`.
-- Never use `max-w-[1280px]` or any arbitrary max-width — use `max-w-container`.
+- Never use `max-w-[1360px]` or any arbitrary max-width — use `max-w-container`.
 - Never wrap page rows in raw `div` wrappers. Use `GridRowContainer` → `GridColumnContainer` → `Section` from `@repo/ui`.
 - Never put `bgColor`, `border` or `media` on `Section`. They belong on `GridRowContainer`.
 - Never add `max-w-container` or horizontal page padding inside a section. `GridRowContainer` already applies them.

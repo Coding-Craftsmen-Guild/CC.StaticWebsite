@@ -9,14 +9,15 @@ import type { BlockPlacement } from "../profile-block";
 interface ProfileTabContentProps {
   member: Member;
   tab: ProfileTab;
-  /** A foil rule above the row: on the profile page it follows the header. */
+  /** A foil rule above the row. Off by default: on the profile page the tab bar carries it. */
   border?: "none" | "top";
   py?: SectionProps["py"];
   /** "sticky" (default) keeps the fact sheet below the site header while the main column scrolls. */
   aside?: "sticky" | "static";
 }
 
-const asidePosition = { sticky: "lg:sticky lg:top-2xl", static: "" };
+// Sticky: below the site header and the sticky tab bar.
+const asidePosition = { sticky: "lg:sticky lg:top-below-tabs", static: "" };
 
 const mainSpan: Record<ProfileTab["template"], { base: 12; lg: 8 | 12 }> = {
   "sidebar-main": { base: 12, lg: 8 },
@@ -32,7 +33,7 @@ const mainPlacement: Record<ProfileTab["template"], BlockPlacement> = {
  * The blocks of one profile tab, laid out by its template: an open main column, plus in
  * "sidebar-main" one fact-sheet card that holds every aside block and stays in view from `lg`.
  */
-const ProfileTabContent: React.FC<ProfileTabContentProps> = ({ member, tab, border = "top", py = "xl", aside = "sticky" }) => {
+const ProfileTabContent: React.FC<ProfileTabContentProps> = ({ member, tab, border = "none", py = "xl", aside = "sticky" }) => {
   const hasAside = tab.template === "sidebar-main" && tab.aside.length > 0;
 
   return (

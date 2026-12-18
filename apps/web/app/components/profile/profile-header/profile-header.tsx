@@ -1,5 +1,6 @@
 import NextImage from "next/image";
 import NextLink from "next/link";
+import { cva, type VariantProps } from "class-variance-authority";
 import { ArrowUpRight, AtSign, Briefcase, Code, Globe, Link2, MapPin, type LucideIcon } from "lucide-react";
 import {
   Badge,
@@ -12,13 +13,12 @@ import {
   Tag,
   cn,
 } from "@repo/ui";
-import type { MediaProp, TabNavItem } from "@repo/ui";
+import type { MediaProp } from "@repo/ui";
 import { ladderChart } from "../../../data/profile";
 import { availabilityText, firstName, getCraft } from "../../../data/queries";
 import type { Member, ProfileBackground } from "../../../data/types";
 import { availabilityTone } from "../../cards/member-card";
 import { ContactLink } from "../../contact-dialog";
-import ProfileTabs from "../profile-tabs";
 import GuildEmblem from "../../guild-emblem";
 
 type Preset = Extract<ProfileBackground, { kind: "preset" }>["preset"];
@@ -56,11 +56,21 @@ const mediaFor = (background: ProfileBackground): MediaProp => {
   };
 };
 
-interface ProfileHeaderProps {
+// `header`: the banner starts behind the sticky site header. `none`: no site header above it
+// (the dock preview, where it unfolds under the dock's own top edge).
+const profileHeaderVariants = cva("", {
+  variants: {
+    offset: {
+      header: "pt-header",
+      none: "",
+    },
+  },
+  defaultVariants: { offset: "header" },
+});
+
+interface ProfileHeaderProps extends VariantProps<typeof profileHeaderVariants> {
   member: Member;
   background: ProfileBackground;
-  /** The tab bar marks the open tab itself, from the URL. */
-  tabs: Array<Omit<TabNavItem, "current">>;
 }
 
 // lucide has no brand marks: a generic icon per kind of link, with the name always written out.
@@ -110,15 +120,15 @@ const Portrait: React.FC<PortraitProps> = ({ member }) => (
 /**
  * The top of a member's micro-site, the same three parts for every member: the portrait, the
  * identity (craft, name, role, location, bio, main action, availability) and the Engineering
- * Ladders chart; the tab bar below.
+ * Ladders chart. The tab bar is a row of its own under it (ProfileTabs), so it can stick.
  */
-const ProfileHeader: React.FC<ProfileHeaderProps> = ({ member, background, tabs }) => {
+const ProfileHeader: React.FC<ProfileHeaderProps> = ({ member, background, offset }) => {
   const craft = getCraft(member.craft);
 
   return (
-    <GridRowContainer bgColor="background" className="pt-header" media={mediaFor(background)}>
+    <GridRowContainer bgColor="background" className={profileHeaderVariants({ offset })} media={mediaFor(background)}>
       <GridColumnContainer colSpan={12}>
-        <Section className="pt-xl gap-y-lg lg:gap-x-lg">
+        <Section className="py-xl gap-y-lg lg:gap-x-lg">
           <GridColumnContainer colSpan={12}>
             <Breadcrumbs
               items={[{ label: "Home", href: "/" }, { label: "Members", href: "/members" }, { label: member.name }]}
@@ -178,9 +188,6 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ member, background, tabs 
               </a>
             </div>
             <RadarChart axes={ladderChart(member)} label={`${member.name}'s engineering ladder`} />
-          </GridColumnContainer>
-          <GridColumnContainer colSpan={12}>
-            <ProfileTabs label={`${member.name}'s profile`} items={tabs} />
           </GridColumnContainer>
         </Section>
       </GridColumnContainer>

@@ -14,12 +14,69 @@ const tabLabels: Record<ProfileTabKind, string> = {
 /* ── Engineering Ladders ──────────────────────────────────── */
 
 /** The five axes in chart order, each with the name of its five levels (engineeringladders.com). */
-const ladderAxes: Array<{ key: LadderAxis; label: string; levels: [string, string, string, string, string] }> = [
-  { key: "technology", label: "Technology", levels: ["Adopts", "Specializes", "Evangelizes", "Masters", "Creates"] },
-  { key: "system", label: "System", levels: ["Enhances", "Designs", "Owns", "Evolves", "Leads"] },
-  { key: "people", label: "People", levels: ["Learns", "Supports", "Mentors", "Coordinates", "Manages"] },
-  { key: "process", label: "Process", levels: ["Follows", "Enforces", "Challenges", "Adjusts", "Defines"] },
-  { key: "influence", label: "Influence", levels: ["Subsystem", "Team", "Multiple teams", "Company", "Community"] },
+type Levels = [string, string, string, string, string];
+
+const ladderAxes: Array<{ key: LadderAxis; label: string; levels: Levels; descriptions: Levels }> = [
+  {
+    key: "technology",
+    label: "Technology",
+    levels: ["Adopts", "Specializes", "Evangelizes", "Masters", "Creates"],
+    descriptions: [
+      "Uses the team's tools and languages well and picks up new ones quickly.",
+      "Goes deep in one area and is the person others ask about it.",
+      "Researches and champions new tools, and brings them into the team.",
+      "Knows the stack inside out, across languages and platforms, and sets its direction.",
+      "Builds tools and techniques that others in the industry adopt.",
+    ],
+  },
+  {
+    key: "system",
+    label: "System",
+    levels: ["Enhances", "Designs", "Owns", "Evolves", "Leads"],
+    descriptions: [
+      "Improves existing parts of a system safely and with tests.",
+      "Designs new features and components that fit the architecture.",
+      "Owns a production system end to end: design, reliability and cost.",
+      "Reshapes the architecture of several systems as needs change.",
+      "Sets the technical direction for the systems of a whole organisation.",
+    ],
+  },
+  {
+    key: "people",
+    label: "People",
+    levels: ["Learns", "Supports", "Mentors", "Coordinates", "Manages"],
+    descriptions: [
+      "Learns from reviews and pairing, and asks for feedback.",
+      "Helps teammates with reviews, pairing and onboarding.",
+      "Mentors engineers over months and helps them grow.",
+      "Coordinates people across a team to deliver as one.",
+      "Leads and develops a team: hiring, growth and wellbeing.",
+    ],
+  },
+  {
+    key: "process",
+    label: "Process",
+    levels: ["Follows", "Enforces", "Challenges", "Adjusts", "Defines"],
+    descriptions: [
+      "Works within the team's way of working.",
+      "Holds the team to its agreed practices.",
+      "Questions practices that slow the team down and proposes better ones.",
+      "Tunes the process to fit each team and project.",
+      "Defines how teams work across the organisation.",
+    ],
+  },
+  {
+    key: "influence",
+    label: "Influence",
+    levels: ["Subsystem", "Team", "Multiple teams", "Company", "Community"],
+    descriptions: [
+      "Their work shapes one part of a system.",
+      "Their decisions shape how the whole team builds.",
+      "Their work is felt across several teams.",
+      "Their decisions shape the whole company's engineering.",
+      "Known in the wider community through talks, writing and open source.",
+    ],
+  },
 ];
 
 const yearsOfPractice = (member: Member) => {
@@ -44,10 +101,15 @@ const getLadder = (member: Member): Ladder => {
   ) as Ladder;
 };
 
-/** The ladder as radar axes: label, level and the level's name. */
+/** The ladder as radar axes: label, level, the level's name and what it means. */
 const ladderChart = (member: Member) => {
   const ladder = getLadder(member);
-  return ladderAxes.map(({ key, label, levels }) => ({ label, value: ladder[key], display: levels[ladder[key] - 1]! }));
+  return ladderAxes.map(({ key, label, levels, descriptions }) => ({
+    label,
+    value: ladder[key],
+    display: levels[ladder[key] - 1]!,
+    description: descriptions[ladder[key] - 1]!,
+  }));
 };
 
 /* ── Experience bars ──────────────────────────────────────── */

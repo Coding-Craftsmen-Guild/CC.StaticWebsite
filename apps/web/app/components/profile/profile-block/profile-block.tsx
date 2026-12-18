@@ -42,6 +42,7 @@ interface ProfileBlockProps {
 }
 
 const statColumns: Record<BlockPlacement, 2 | 4> = { main: 4, aside: 2, full: 4, column: 2 };
+const statSize: Record<BlockPlacement, "lg" | "md"> = { main: "lg", aside: "md", full: "lg", column: "md" };
 const gridColumns: Record<BlockPlacement, 1 | 2 | 3> = { main: 2, aside: 1, full: 3, column: 1 };
 const stepColumns: Record<BlockPlacement, 2 | 3> = { main: 3, aside: 2, full: 3, column: 2 };
 const galleryGrid: Record<BlockPlacement, string> = {
@@ -157,7 +158,7 @@ interface BlockProps {
 
 const StatsBlock: React.FC<BlockProps> = ({ member, placement }) => (
   <Frame title="At a glance" placement={placement}>
-    <StatList items={member.stats} columns={statColumns[placement]} />
+    <StatList items={member.stats} columns={statColumns[placement]} size={statSize[placement]} />
   </Frame>
 );
 

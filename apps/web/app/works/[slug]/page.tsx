@@ -20,7 +20,8 @@ import { imageMedia } from "../../components/row-stack";
 import ListingSection from "../../components/sections/listing-section";
 import StandardBannerSection from "../../components/sections/standard-banner";
 import { getCraft, getMembers, getRelatedWorks, getWork, works } from "../../data/queries";
-import { rowImages } from "../../data/imagery";
+import { galleryImages, rowImages } from "../../data/imagery";
+import WorkGallery from "../../components/work-gallery";
 
 interface WorkPageProps {
   params: Promise<{ slug: string }>;
@@ -89,6 +90,17 @@ export default async function WorkPage({ params }: WorkPageProps) {
               <StoryPart tag="Challenge" heading="What needed solving" paragraphs={work.challenge} />
               <StoryPart tag="Approach" heading="How the guild worked" paragraphs={work.approach} />
               <StoryPart tag="Outcome" heading="What changed" paragraphs={work.outcome} />
+              <div className="flex flex-col gap-md">
+                <Reveal>
+                  <Tag label="Gallery" />
+                </Reveal>
+                <Reveal as="h2" step={1}>
+                  From the workshop
+                </Reveal>
+                <Reveal step={2}>
+                  <WorkGallery images={work.gallery ?? galleryImages} label={`${work.title}: gallery`} />
+                </Reveal>
+              </div>
             </GridColumnContainer>
             <GridColumnContainer colSpan={{ base: 12, lg: 4 }} className="lg:sticky lg:top-header">
               <Reveal step={1}>
@@ -116,12 +128,19 @@ export default async function WorkPage({ params }: WorkPageProps) {
                     />
                   </CardSection>
                   <CardSection title="The team">
-                    <ul className="flex flex-col gap-sm">
+                    <ul className="flex flex-col gap-2xs">
                       {team.map((member, index) => (
-                        <li key={member.slug} className="flex items-center gap-sm">
+                        // The whole row is the link's target: the link stretches over it (after:inset-0).
+                        <li
+                          key={member.slug}
+                          className="group relative -mx-xs flex items-center gap-sm rounded-sm px-xs py-2xs transition-colors hover:bg-foreground/5"
+                        >
                           <Avatar name={member.name} size="md" />
                           <div className="flex flex-col">
-                            <NextLink href={`/members/${member.slug}`} className={linkClass}>
+                            <NextLink
+                              href={`/members/${member.slug}`}
+                              className="transition-colors group-hover:text-brand-primary after:absolute after:inset-0 after:rounded-sm"
+                            >
                               {member.name}
                             </NextLink>
                             <span className="text-xs text-muted">

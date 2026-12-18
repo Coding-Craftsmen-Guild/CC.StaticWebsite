@@ -1,31 +1,66 @@
 "use client";
 
-import NextLink from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { TabNav } from "@repo/ui";
-import type { LinkComponent, TabNavItem } from "@repo/ui";
+import { motion } from "motion/react";
+import { EASE_OUT, usePrefersReducedMotion } from "@repo/ui";
+import type { TabNavItem } from "@repo/ui";
+import ProfileTabBar from "../profile-tab-bar";
 
 interface ProfileTabsProps {
   /** Accessible name of the tab bar. */
   label: string;
   items: Array<Omit<TabNavItem, "current">>;
+  /** The open tab (the page). */
+  children: React.ReactNode;
 }
 
-// A tab swaps the content under the banner; the page keeps its scroll position.
-const TabLink: LinkComponent = (props) => <NextLink scroll={false} {...props} />;
-
 /**
- * The profile's tab bar. The banner around it belongs to the layout and stays mounted between
- * tabs, so the bar reads the open tab from the URL.
+ * The profile's tab bar and the open tab under it. The bar sticks below the site header while the
+ * tab scrolls past. A new tab slides in from the side of the tab that was clicked (from the right
+ * for a tab further along), like panels; if the bar was stuck, the page first returns to the top
+ * of the tab. The layout keeps this mounted between tabs, so it reads the open tab from the URL.
  */
-const ProfileTabs: React.FC<ProfileTabsProps> = ({ label, items }) => {
+const ProfileTabs: React.FC<ProfileTabsProps> = ({ label, items, children }) => {
   const pathname = usePathname();
+  const reducedMotion = usePrefersReducedMotion();
+  const frameRef = useRef<HTMLDivElement>(null);
+  const indexOf = (path: string) => items.findIndex((item) => item.href === path);
+
+  // The direction of the last change: 1 when the new tab is to the right of the old one.
+  const [shown, setShown] = useState(pathname);
+  const [direction, setDirection] = useState(1);
+  if (shown !== pathname) {
+    setDirection(indexOf(pathname) >= indexOf(shown) ? 1 : -1);
+    setShown(pathname);
+  }
+
+  // When the bar is stuck, bring the start of the new tab up under it.
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--spacing-header")) || 0;
+    const top = frame.getBoundingClientRect().top;
+    if (top < header) window.scrollTo({ top: window.scrollY + top - header });
+  }, [pathname]);
+
   return (
-    <TabNav
-      label={label}
-      linkComponent={TabLink}
-      items={items.map((item) => ({ ...item, current: item.href === pathname }))}
-    />
+    <div ref={frameRef}>
+      <div className="sticky top-header z-40">
+        <ProfileTabBar label={label} items={items} current={pathname} />
+      </div>
+      {/* clip: the sliding panel must not widen the page. */}
+      <div className="overflow-x-clip">
+        <motion.div
+          key={pathname}
+          initial={reducedMotion ? false : { x: direction * 64, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.45, ease: EASE_OUT }}
+        >
+          {children}
+        </motion.div>
+      </div>
+    </div>
   );
 };
 

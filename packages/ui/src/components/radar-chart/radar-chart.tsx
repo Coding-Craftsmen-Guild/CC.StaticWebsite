@@ -9,7 +9,7 @@ interface RadarChartAxis {
   value: number;
   /** The level as words, shown under the label, e.g. "Masters". Default: the number. */
   display?: string;
-  /** What the level means, shown when the point or its label is hovered or focused. */
+  /** What the level means: a tooltip when the point or its label is hovered, and part of the axis's accessible name. */
   description?: string;
 }
 
@@ -109,11 +109,8 @@ const RadarChart: React.FC<RadarChartProps> = ({ axes, max = 5, label, className
             key={axis.label}
             role="img"
             aria-label={axisName(axis)}
-            tabIndex={interactive ? 0 : undefined}
             onPointerEnter={interactive ? show : undefined}
             onPointerLeave={interactive ? hide : undefined}
-            onFocus={interactive ? show : undefined}
-            onBlur={interactive ? hide : undefined}
             className={cn("group", !interactive && "pointer-events-none")}
           >
             {/* A larger, invisible target around the point. */}
@@ -126,7 +123,7 @@ const RadarChart: React.FC<RadarChartProps> = ({ axes, max = 5, label, className
               className="fill-brand-primary stroke-background transition-all"
             />
             <text x={at.x} y={y} textAnchor={anchorFor(at.x)}>
-              <tspan x={at.x} className="fill-foreground text-base transition-colors group-hover:fill-brand-primary group-focus:fill-brand-primary">
+              <tspan x={at.x} className="fill-foreground text-base transition-colors group-hover:fill-brand-primary">
                 {axis.label}
               </tspan>
               <tspan x={at.x} dy={17} className="fill-muted text-xs uppercase">

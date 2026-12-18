@@ -51,9 +51,9 @@ const GridRowContainer: React.FC<GridRowContainerProps> = ({
       // and the media's scroll-driven drift (theme.css) must follow the page scroll.
       className={cn(
         gridRowContainerVariants({ bgColor, border }),
-        // The page gutter sits outside the content, so on a wide screen the content is the full
-        // max-w-container and the gutter only shows where the viewport is narrower than that.
-        "px-sm md:px-md",
+        // The page gutter: small on phones, a little more on tablets and small laptops, none once the
+        // viewport is as wide as max-w-container (the `container` breakpoint): there the content is the full 1360px.
+        "px-xs md:px-sm container:px-0",
         media && "overflow-clip",
         // A plain surface gets the line drawing (surface-lines in theme.css); media rows have their own picture.
         texture && !media && bgColor && bgColor !== "none" && "surface-lines",

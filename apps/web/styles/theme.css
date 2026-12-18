@@ -115,6 +115,8 @@
 
   /* ===== LAYOUT ===== */
   --max-width-container: 1360px;
+  /* `container:` variant: the viewport is as wide as max-w-container, so the content fills it with no page gutter. */
+  --breakpoint-container: 85rem;
   /* Widest 16:9 frame that still fits the viewport height (video popup). */
   --max-width-video-frame: min(1360px, calc((100dvh - 12rem) * 16 / 9));
   --max-width-measure: 60ch; /* ~75-80 characters of Inter: ch is the width of "0", wider than the average glyph */
@@ -343,6 +345,16 @@
 :root:has(dialog[open]) {
   overflow: hidden;
   background-color: black;
+}
+
+/* ===== FOCUS TARGETS ===== */
+/* An element with tabindex="-1" is not a control: script moves focus there (the contact form's
+   "sent" panel) so the next Tab continues from it. It is not something the visitor chose, so it
+   shows no outline; controls keep the global :focus-visible outline. */
+@layer base {
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
 }
 
 /* ===== CURSOR ===== */

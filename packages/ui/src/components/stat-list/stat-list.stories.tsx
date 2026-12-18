@@ -21,9 +21,9 @@ type Story = StoryObj<typeof meta>;
 /** A page row of key figures: four columns from `md`, large values. */
 export const Default: Story = {};
 
-/** A narrow column (profile sidebar): two columns and `size="md"`, so every value sits on one line at one size. */
+/** A narrow column (profile sidebar): `layout="rows"`, one figure per row with the label beside the value, so nothing wraps or sits alone. */
 export const Compact: Story = {
-  args: { columns: 2, size: "md" },
+  args: { layout: "rows" },
   decorators: [
     (Story) => (
       <div className="max-w-xs">

@@ -28,7 +28,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Five axes with a named level each: the level is written under the axis name; hover or focus a point for its description. */
+/** Five axes with a named level each: the level is written under the axis name; hover a point for its description. */
 export const Default: Story = {};
 
 /** Without `display` the number is shown; without `description` the axis is not a tab stop. Any count of axes from three up works. */

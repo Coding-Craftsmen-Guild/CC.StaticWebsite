@@ -126,6 +126,7 @@ Opacity variants are supported: `brand-primary/30`, `surface-raised/80`, etc. Ne
 **Border radius** — one corner for every box: `rounded-sm` (2px). `rounded-full` is for circles only (avatars); `rounded-none` is 0. Tailwind's own scale is cleared, so `rounded-md` / `rounded-lg` do not exist.
 
 **Layout** — special utility classes:
+- `container:` breakpoint → `85rem` (1360px): the viewport fits `max-w-container`; the page gutter is 0 from here.
 - `max-w-container` → `1360px` — the standard max-width constraint for all page content. Never use `max-w-[1360px]` or any other arbitrary max-width. New design tokens go in `@theme {}` in `apps/web/styles/theme.css`.
 - `max-w-measure` → `60ch` — line length for long-form paragraphs.
 - `max-w-video-frame` → the widest 16:9 frame that fits the viewport height (video popup).
@@ -136,7 +137,7 @@ Opacity variants are supported: `brand-primary/30`, `surface-raised/80`, etc. Ne
 
 **Scrollbars** — `theme.css` makes every scrollbar thin with a `border-strong` thumb (`@layer base`). Rows that scroll sideways (tab strips) use `scrollbar-none`, which also clips vertical overflow so a 1px border overhang never adds a vertical scrollbar.
 
-**Focus** — `theme.css` sets a global `:focus-visible` outline (`2px solid var(--color-focus)`, offset 2px). Never add `outline-none` or a `focus:ring-*` replacement in components.
+**Focus** — `theme.css` sets a global `:focus-visible` outline (`2px solid var(--color-focus)`, offset 2px). Never add `outline-none` or a `focus:ring-*` replacement in components. The one exception lives in `theme.css` too: an element with `tabindex="-1"` (focus moved there by script, such as the contact form's "sent" panel) shows no outline. Do not make a mouse-only hint (a chart point, a tooltip trigger) focusable just to show it; put its text in the accessible name instead.
 
 **Cursor** — `theme.css` gives every control the pointer in `@layer base` (buttons, `summary`, checkbox/radio labels, selects, `role` button/tab/option/switch…) and `not-allowed` when disabled; links have it natively. Do not add `cursor-pointer` per component; a `cursor-*` utility still wins where another cursor is meant (`cursor-row-resize` on the dock grip).
 
@@ -289,7 +290,7 @@ Every component in `packages/ui` must consume theme tokens. Never hardcode value
 
 Every page row is built from three `@repo/ui` components, nested row → column → section:
 
-- **`GridRowContainer`** (`components/container/grid-row-container.tsx`) — full-width outer surface. Owns `bgColor`, `border` and `media`. Its outer div holds the page gutter (`px-sm md:px-md`, so the content is the full 1360px wide on large screens and only narrower screens get side padding); its inner div owns the constraint and grid: `max-w-container mx-auto grid grid-cols-12`. `className` is applied to that **inner** div. With `media` it renders `Background`, adds `overflow-clip` (not `overflow-hidden`, which would stop the media's scroll-driven drift), and sets `data-has-background`, which forces the dark palette.
+- **`GridRowContainer`** (`components/container/grid-row-container.tsx`) — full-width outer surface. Owns `bgColor`, `border` and `media`. Its outer div holds the page gutter (`px-xs md:px-sm container:px-0`: 8px on phones, 16px on tablets and small laptops, none from the `container` breakpoint (1360px), where the content is the full 1360px wide); its inner div owns the constraint and grid: `max-w-container mx-auto grid grid-cols-12`. `className` is applied to that **inner** div. With `media` it renders `Background`, adds `overflow-clip` (not `overflow-hidden`, which would stop the media's scroll-driven drift), and sets `data-has-background`, which forces the dark palette.
 - **`GridColumnContainer`** (`components/container/grid-column-container.tsx`) — column span on the row grid. Responsive: a number N < 12 is full width below `md` and N columns from `md`; an object sets breakpoints (`{ base: 12, lg: 8 }`).
 - **`Section`** (`components/section/section.tsx`) — `<section class="grid grid-cols-12 relative z-20">` plus `py`. It has no max-width or horizontal padding; those come from `GridRowContainer`.
 
@@ -401,14 +402,14 @@ Everything exported from `packages/ui/src/index.ts`. Full props and classes: `DE
 | Badge | `badge/` | Status line with a dot; `tone` neutral/positive/accent; distinct from Tag |
 | Chip, ChipList | `chip/` | Bordered label for skills and filters; a link with `href`, `selected` sets `aria-current` |
 | AvatarGroup | `avatar-group/` | Row of Avatars with "+N" past `max`; `size` sm/md/lg; people with `href` are links |
-| StatList | `stat-list/` | `<dl>` of big values and small labels; `columns` 2/3/4; `size` lg/md (md for narrow columns and asides, so figures stay one size per block); values count up |
+| StatList | `stat-list/` | `<dl>` of big values and small labels; `layout` columns (default; `columns` 2/3/4, values over labels) / rows (narrow columns and asides: one figure per row, values aligned with the label beside each); values count up |
 | CountUp | `count-up/` | Counts the first number in a string up once in view (prefix, suffix, decimals kept); sr-only final value; inherits its parent's type (not the global `span` style); client |
 | KeyValueList | `key-value-list/` | `<dl>` rows; `layout` inline/stacked; the last row has no rule (the card edge closes it) |
 | Gallery | `gallery/` | A few thumbnails (`visible`, default 5; the first one large, the last says "+N") that open a `Lightbox` slideshow with previous/next and arrow keys; `renderImage` draws each picture (next/image in the app); client |
 | Timeline | `timeline/` | `<ol>` with a rail; `title` is a ReactNode |
 | TechCloud | `tech-cloud/` | The one word cloud (technologies, industries): names only, `weight` 1–3 sets size and tone, `size` md/lg (lg fills a row without a card), terms float; `detail` + `cta` in a hover/focus tooltip; `href` + `linkComponent` make terms links; `<ul aria-label>` |
 | MeterList, toMeters | `meter-list/` | `<dl>` of labelled values with a thin accent bar (0–100, 5% steps; the bar sits in the `dd`); value counts up, bar grows in. `toMeters(sources {label, amount, display}[])` scales amounts to the largest |
-| RadarChart | `radar-chart/` | SVG radar of one profile: `axes {label,value,display?,description?}`, `max` (5), `label`; every axis labelled with name and level; an axis with a `description` shows it in a tooltip on hover or keyboard focus (and in its accessible name); client |
+| RadarChart | `radar-chart/` | SVG radar of one profile: `axes {label,value,display?,description?}`, `max` (5), `label`; every axis labelled with name and level; an axis with a `description` shows it in a tooltip on hover and puts it in the axis's accessible name (axes are not focusable, so a click leaves no focus box); client |
 | StepList | `step-list/` | Numbered `<ol>` of steps; `columns` 2/3/4 |
 | LogoWall | `logo-wall/` | Grid of bordered cells (mark, name, detail); `columns` 3/4/6. Not used by the app now |
 | LogoCarousel | `logo-carousel/` | Certifications, partners and clients: `Carousel3D continuous` of logo cells; `bleed` runs it full viewport width with faded edges |

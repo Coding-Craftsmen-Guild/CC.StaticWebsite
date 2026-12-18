@@ -114,7 +114,7 @@ interface FaqEntry {
 
 /* ── Member micro-site layout ─────────────────────────────── */
 
-type ProfileTabKind = "overview" | "works" | "insights" | "experience" | "activity";
+type ProfileTabKind = "overview" | "principles" | "approach" | "works" | "insights" | "experience" | "activity";
 
 type ProfileBlock =
   | { type: "stats" }
@@ -143,6 +143,8 @@ type ProfileBlock =
   | { type: "video"; heading?: string; src: string; poster?: string; caption?: string }
   /** Numbered steps, e.g. how the member runs an engagement. */
   | { type: "steps"; heading: string; items: Array<{ title: string; description: string }> }
+  /** Working principles: short titled statements, in no order (unlike `steps`). */
+  | { type: "principles"; heading?: string; items: Array<{ title: string; description: string }> }
   /** Layout: two columns of blocks side by side from `md`. */
   | { type: "columns"; columns: [ProfileBlock[], ProfileBlock[]] };
 

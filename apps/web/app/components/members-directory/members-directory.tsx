@@ -174,8 +174,13 @@ const MembersDirectory: React.FC<MembersDirectoryProps> = ({ members }) => {
         onCloseAll={closeAll}
         hrefLabel="Full profile"
         linkComponent={NextLink}
-        // The dock grows over the screen first, so the profile replaces the preview in place.
-        onNavigate={(href) => router.push(href)}
+        // The dock grows over the screen first, so the profile replaces the preview in place. The
+        // list under it returns to the top first: the router keeps the offset while the new
+        // page's top is still in view, which would open the profile part way down.
+        onNavigate={(href) => {
+          window.scrollTo({ top: 0, behavior: "instant" });
+          router.push(href);
+        }}
         itemActions={(item) => (
           <Button asChild variant="ghost" size="sm">
             <ContactLink member={item.key}>

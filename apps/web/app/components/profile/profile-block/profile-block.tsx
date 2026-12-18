@@ -45,6 +45,8 @@ const statColumns: Record<BlockPlacement, 2 | 4> = { main: 4, aside: 2, full: 4,
 const statLayout: Record<BlockPlacement, "columns" | "rows"> = { main: "columns", aside: "rows", full: "columns", column: "rows" };
 const gridColumns: Record<BlockPlacement, 1 | 2 | 3> = { main: 2, aside: 1, full: 3, column: 1 };
 const stepColumns: Record<BlockPlacement, 2 | 3> = { main: 3, aside: 2, full: 3, column: 2 };
+// Four steps in three columns would leave one alone on a row: even counts go two by two.
+const evenSteps = (count: number, columns: 2 | 3) => (count % 2 === 0 && count % 3 !== 0 ? 2 : columns);
 const galleryGrid: Record<BlockPlacement, string> = {
   main: "sm:grid-cols-2 lg:grid-cols-3",
   aside: "grid-cols-2",
@@ -492,8 +494,32 @@ const StepsBlock: React.FC<BlockProps> = ({ block, placement }) => {
           ))}
         </ol>
       ) : (
-        <StepList items={block.items} columns={stepColumns[placement]} as="h4" />
+        <StepList items={block.items} columns={evenSteps(block.items.length, stepColumns[placement])} as="h4" />
       )}
+    </Frame>
+  );
+};
+
+const principleGrid: Record<BlockPlacement, string> = {
+  main: "md:grid-cols-2",
+  aside: "",
+  full: "md:grid-cols-2 lg:grid-cols-3",
+  column: "",
+};
+
+/** Working principles: a title over a short statement, each under a hairline, in a grid. */
+const PrinciplesBlock: React.FC<BlockProps> = ({ block, placement }) => {
+  if (block.type !== "principles") return null;
+  return (
+    <Frame title={block.heading ?? "Principles"} placement={placement}>
+      <ul className={cn("grid gap-x-xl gap-y-lg list-none", principleGrid[placement])}>
+        {block.items.map((item) => (
+          <li key={item.title} className="flex flex-col gap-xs border-t border-hairline pt-sm">
+            <h4 className={cn(placement === "aside" ? "text-base" : "text-xl")}>{item.title}</h4>
+            <p className="text-sm text-foreground-light max-w-measure">{item.description}</p>
+          </li>
+        ))}
+      </ul>
     </Frame>
   );
 };
@@ -539,6 +565,7 @@ const registry: Record<ProfileBlockData["type"], React.FC<BlockProps>> = {
   gallery: GalleryBlock,
   video: VideoBlock,
   steps: StepsBlock,
+  principles: PrinciplesBlock,
   columns: ColumnsBlock,
 };
 

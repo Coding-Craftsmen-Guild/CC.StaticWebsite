@@ -4,6 +4,7 @@ import type { Member } from "./types";
 
 const members: Member[] = [
   {
+    // The showcase profile: every field set and every profile block used, across seven tabs.
     slug: "alex-rivers",
     name: "Alex Rivers",
     role: "Principal Software Engineer",
@@ -14,8 +15,20 @@ const members: Member[] = [
     about: [
       "Alex has spent fifteen years building software that outlives its first team. The work ranges from payment platforms to multitenant SaaS products, and the constant is an insistence on simple architecture and thorough tests.",
       "Inside the guild, Alex leads the software craft's code review circle and runs workshops on domain modelling and API design.",
+      "Outside client work, Alex maintains a small open-source library for event-sourced aggregates and mentors two apprentices a year through the guild's programme.",
     ],
-    skills: ["TypeScript", "Node.js", "React", "PostgreSQL", "Domain-driven design", "API design", "Event sourcing"],
+    skills: [
+      "TypeScript",
+      "Node.js",
+      "React",
+      "PostgreSQL",
+      "Domain-driven design",
+      "API design",
+      "Event sourcing",
+      "Code review",
+      "Architecture reviews",
+      "Technical mentoring",
+    ],
     stats: [
       { label: "Years of practice", value: "15" },
       { label: "Guild works", value: "3" },
@@ -23,24 +36,31 @@ const members: Member[] = [
       { label: "Apprentices", value: "6" },
     ],
     experience: [
-      { role: "Principal Engineer", organization: "Coding Craftsman Guild", period: "2021 – now", summary: "Architecture and code review lead for guild software engagements." },
-      { role: "Staff Engineer", organization: "Northwind Payments", period: "2016 – 2021", summary: "Led the rebuild of the settlement platform on an event-sourced core." },
-      { role: "Senior Engineer", organization: "Brightline Labs", period: "2011 – 2016" },
+      { role: "Principal Engineer", organization: "Coding Craftsman Guild", period: "2021 – now", summary: "Architecture and code review lead for guild software engagements; runs the software craft's review circle." },
+      { role: "Staff Engineer", organization: "Northwind Payments", period: "2016 – 2021", summary: "Led the rebuild of the settlement platform on an event-sourced core: 40 million transactions a day, no data loss in five years." },
+      { role: "Senior Engineer", organization: "Brightline Labs", period: "2011 – 2016", summary: "Built the public API and the billing system of a B2B analytics product from its first customer to its five hundredth." },
+      { role: "Software Engineer", organization: "Cobalt Commerce", period: "2009 – 2011", summary: "Checkout and order management for a mid-sized online retailer." },
     ],
     links: [
       { label: "GitHub", href: "https://github.com" },
       { label: "LinkedIn", href: "https://www.linkedin.com" },
       { label: "X", href: "https://x.com" },
       { label: "Website", href: "https://example.com" },
+      { label: "Talks", href: "https://www.youtube.com" },
     ],
     collaborators: ["jamie-fox", "morgan-lee", "samira-patel"],
     activity: [
+      { date: "2026-12-04", text: "Spoke at Lisbon Software Craft on event sourcing without the hype." },
       { date: "2026-11-28", text: "Published “The case for boring architecture”.", href: "/insights/the-case-for-boring-architecture" },
+      { date: "2026-11-12", text: "Finished an architecture review for a logistics scale-up." },
       { date: "2026-10-02", text: "Joined the Multitenant SaaS Platform as lead engineer.", href: "/works/multitenant-saas-platform" },
+      { date: "2026-09-08", text: "Welcomed two new apprentices to the software craft." },
       { date: "2026-08-15", text: "Ran the guild workshop on domain modelling." },
     ],
     testimonials: [
       { text: "Alex left us with a codebase our own team could extend from week one. That is rare.", name: "Ines Duarte", title: "CTO, Tessellate" },
+      { text: "The architecture review took two weeks and saved us the rewrite we had budgeted a year for.", name: "Marcus Bell", title: "VP Engineering, Northwind Payments" },
+      { text: "Our juniors still quote Alex's code review comments. They taught more than any course we paid for.", name: "Sofia Lindqvist", title: "Head of Engineering, Brightline Labs" },
     ],
     hoursPerWeek: 16,
     photo: "/imagery/craftsman.png",
@@ -51,16 +71,20 @@ const members: Member[] = [
       { label: "PostgreSQL", years: 14 },
       { label: "React", years: 9 },
       { label: "Event sourcing", years: 7 },
+      { label: "Kafka", years: 5 },
     ],
     industries: [
       { label: "Fintech", years: 8 },
       { label: "B2B software", years: 6 },
       { label: "E-commerce", years: 3 },
+      { label: "Logistics", years: 2 },
     ],
     faq: [
       { question: "What kind of engagement suits you best?", answer: "Architecture reviews, and lead-engineer roles on products that need to last: a clear goal, a small team and room to simplify." },
       { question: "Do you work with an existing team?", answer: "Yes. Most engagements pair me with the client's engineers, and the handover starts in the first week, not the last." },
       { question: "How soon can you start?", answer: "Reviews can usually start within two weeks. Longer roles are booked from Q2 2027." },
+      { question: "Do you work remotely?", answer: "Mostly. I visit the team in person for the first week and for each milestone review; the rest is remote from Lisbon (UTC+0)." },
+      { question: "What does an architecture review cost?", answer: "A fixed fee for two weeks, agreed before we start. You get the written report and a walkthrough with your team." },
     ],
     profile: {
       background: { kind: "preset", preset: "foil-grain" },
@@ -78,16 +102,105 @@ const members: Member[] = [
           ],
           main: [
             { type: "about" },
+            { type: "quote", text: "Boring architecture is a gift to the people who maintain it after you." },
             { type: "columns", columns: [[{ type: "technologies" }], [{ type: "industries" }]] },
             { type: "featured-work", work: "multitenant-saas-platform" },
             { type: "testimonials" },
-            { type: "faq" },
             { type: "collaborators" },
           ],
         },
-        { kind: "works", template: "single", aside: [], main: [{ type: "works-grid" }] },
-        { kind: "insights", template: "single", aside: [], main: [{ type: "insights-list" }] },
-        { kind: "experience", template: "sidebar-main", aside: [{ type: "skills" }], main: [{ type: "experience" }] },
+        {
+          kind: "principles",
+          label: "How I work",
+          template: "single",
+          aside: [],
+          main: [
+            {
+              type: "principles",
+              heading: "Principles",
+              items: [
+                { title: "Boring is a feature", description: "Pick the well-understood tool. Novelty has to earn its place with a measured gain, not a conference talk." },
+                { title: "The team owns the code", description: "I write code to be handed over. If your engineers cannot change it without me, I have not finished." },
+                { title: "Tests describe behaviour", description: "A test suite is the specification nobody has to keep in sync by hand. Test what the system does, not how." },
+                { title: "Small steps, always shippable", description: "Every change goes to production behind a flag or not at all. Big-bang releases hide risk until it is expensive." },
+                { title: "Write the decision down", description: "Short architecture decision records, in the repository, next to the code they explain." },
+                { title: "Say no early", description: "A clear no in week one costs less than a quiet yes that becomes a rewrite in month six." },
+              ],
+            },
+            { type: "quote", text: "Make it work, make it right, make it fast — and stop when it is fast enough." },
+            {
+              type: "columns",
+              columns: [
+                [
+                  { type: "text", heading: "On code review", body: "Reviews are where a team learns. I review for clarity first, correctness second and style never: the formatter handles style. Every comment says why, and the best ones are questions." },
+                  { type: "ladder" },
+                ],
+                [
+                  { type: "text", heading: "On mentoring", body: "Apprentices pair with me on real client work from their first week. We agree on one skill to grow each month and review it together on Friday afternoons." },
+                  { type: "media", image: "/imagery/musashi.png", caption: "Do nothing which is of no use. — Miyamoto Musashi" },
+                ],
+              ],
+            },
+          ],
+        },
+        {
+          kind: "approach",
+          template: "sidebar-main",
+          aside: [
+            { type: "open-to-engagements", text: "Two-week architecture reviews can start within a fortnight." },
+            {
+              type: "steps",
+              heading: "A review in brief",
+              items: [
+                { title: "Read", description: "Code, docs and incident history." },
+                { title: "Interview", description: "Six to ten people, an hour each." },
+                { title: "Report", description: "Findings ranked by cost of delay." },
+              ],
+            },
+            { type: "faq", heading: "Before we start", items: [
+              { question: "What do you need from us?", answer: "Read access to the repositories and an hour with each of the people who build and run the system." },
+              { question: "Do you sign an NDA?", answer: "Always, before the first call if you prefer." },
+            ] },
+          ],
+          main: [
+            {
+              type: "steps",
+              heading: "How an engagement runs",
+              items: [
+                { title: "Discover", description: "A week with the team and the code: what hurts, what works and what the business needs next." },
+                { title: "Decide", description: "A short written plan with the trade-offs named, agreed with the people who will live with it." },
+                { title: "Build", description: "Pairing with your engineers on the hardest part first, shipping every week behind flags." },
+                { title: "Hand over", description: "Runbooks, decision records and a last month where your team leads and I review." },
+              ],
+            },
+            { type: "video", heading: "Inside the guild", src: "/imagery/ccg-hero_video.webm", caption: "How guild craftsmen work alongside client teams." },
+            {
+              type: "gallery",
+              heading: "From the workshop",
+              images: [
+                { image: "/imagery/watchmaking.webp", caption: "Precision over speed" },
+                { image: "/imagery/swordsmith.webp", caption: "Forged, then tempered" },
+                { image: "/imagery/violin.webp", caption: "Finish is a habit" },
+              ],
+            },
+            { type: "text", heading: "What you get", body: "A working system your team understands, the written decisions behind it and engineers who have shipped the hard part themselves. No slide decks, no lock-in." },
+            { type: "faq" },
+          ],
+        },
+        { kind: "works", template: "single", aside: [], main: [{ type: "featured-work", work: "multitenant-saas-platform" }, { type: "works-grid" }] },
+        { kind: "insights", label: "Writing", template: "single", aside: [], main: [{ type: "insights-list" }] },
+        {
+          kind: "experience",
+          template: "sidebar-main",
+          aside: [{ type: "stats" }, { type: "skills" }, { type: "ladder" }],
+          main: [{ type: "experience" }, { type: "columns", columns: [[{ type: "technologies" }], [{ type: "industries" }]] }, { type: "testimonials" }],
+        },
+        {
+          kind: "activity",
+          template: "sidebar-main",
+          aside: [{ type: "collaborators" }, { type: "links" }],
+          main: [{ type: "activity" }, { type: "media", image: "/imagery/craftsmen.png", caption: "The software craft's code review circle, autumn 2026." }],
+        },
       ],
     },
   },

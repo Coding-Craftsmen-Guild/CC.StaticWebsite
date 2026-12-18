@@ -5,6 +5,8 @@ import type { Ladder, LadderAxis, Member, MemberProfile, ProfileBlock, ProfileTa
 
 const tabLabels: Record<ProfileTabKind, string> = {
   overview: "Overview",
+  principles: "Principles",
+  approach: "Approach",
   works: "Works",
   insights: "Insights",
   experience: "Experience",

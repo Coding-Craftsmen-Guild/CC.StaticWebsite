@@ -35,10 +35,13 @@ const ProfileTabs: React.FC<ProfileTabsProps> = ({ label, items, children }) => 
     setShown(pathname);
   }
 
-  // When the bar is stuck, bring the start of the new tab up under it.
+  // When the bar is stuck, bring the start of the new tab up under it. Only on a tab change:
+  // on arrival the page starts at its top (the banner), wherever the previous page was scrolled.
+  const arrived = useRef(pathname);
   useEffect(() => {
     const frame = frameRef.current;
-    if (!frame) return;
+    if (!frame || arrived.current === pathname) return;
+    arrived.current = "";
     const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--spacing-header")) || 0;
     const top = frame.getBoundingClientRect().top;
     if (top < header) window.scrollTo({ top: window.scrollY + top - header });
